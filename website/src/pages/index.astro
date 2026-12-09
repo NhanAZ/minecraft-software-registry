@@ -19,23 +19,25 @@ const unknownCount = statistics.lifecycle.unknown ?? 0;
 
 <SiteLayout title="A field guide to Minecraft software" description="Browse evidence-backed Minecraft server software, proxies, protocol bridges, and historical projects.">
   <section class="page-wrap">
-    <div class="field-guide hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">A community field guide</p>
-        <h1>Find the software behind your Minecraft stack.</h1>
-        <p class="lede">Browse server software, proxies, protocol bridges, and tools through a compact directory built from public evidence.</p>
-        <p>Every record links to its sources. Unknown information stays visible as unknown. Activity scores describe observations, not software quality.</p>
-        <div class="hero-actions">
-          <ore-button href={sitePath("explore/")} color="primary" variant="hero">Explore software</ore-button>
-          <a class="button-link secondary" href={sitePath("open-data/")}>Read the data</a>
+    <section aria-label="Introduction">
+      <ore-container class="field-guide hero-grid" variant="light">
+        <div class="hero-copy">
+          <p class="eyebrow">A community field guide</p>
+          <h1>Find the software behind your Minecraft stack.</h1>
+          <p class="lede">Browse server software, proxies, protocol bridges, and tools through a compact directory built from public evidence.</p>
+          <p>Every record links to its sources. Unknown information stays visible as unknown. Activity scores describe observations, not software quality.</p>
+          <div class="hero-actions">
+            <ore-button href={sitePath("explore/")} color="primary" variant="hero">Explore software</ore-button>
+            <ore-button href={sitePath("open-data/")} color="secondary">Read the data</ore-button>
+          </div>
         </div>
-      </div>
-      <aside class="catalog-note" aria-label="Current snapshot">
-        <strong>{records.length} sourced project records</strong>
-        <p>Initial scope covers Java Edition, Bedrock Edition, proxies, and protocol bridges.</p>
-        <p class="quiet-meta">Last successful metrics sync<br /><time>{freshLabel}</time></p>
-      </aside>
-    </div>
+        <aside class="catalog-note" aria-label="Current snapshot">
+          <strong>{records.length} sourced project records</strong>
+          <p>Initial scope covers Java Edition, Bedrock Edition, proxies, and protocol bridges.</p>
+          <p class="quiet-meta">Last successful metrics sync<br /><time>{freshLabel}</time></p>
+        </aside>
+      </ore-container>
+    </section>
 
     <div class="stats-strip" aria-label="Registry counts">
       <div class="stat-cell"><strong>{statistics.uniqueSoftware}</strong><span>unique software records</span></div>
@@ -63,10 +65,10 @@ const unknownCount = statistics.lifecycle.unknown ?? 0;
     <section style="margin-top:3.5rem" aria-labelledby="paths-title">
       <div class="section-heading"><h2 id="paths-title">Ways into the registry</h2></div>
       <div class="software-grid">
-        <article class="software-card"><h3><a href={sitePath("rankings/")}>Understand the rankings</a></h3><p>See the formula, coverage, and reasons a project may not receive an official rank.</p></article>
-        <article class="software-card"><h3><a href={sitePath("archive/")}>Explore project history</a></h3><p>Discontinued projects are preserved. Dormant and unknown are distinct states.</p></article>
-        <article class="software-card"><h3><a href={sitePath("open-data/")}>Use open data</a></h3><p>Read the manifest, schemas, compact index, and per-project JSON.</p></article>
-        <article class="software-card"><h3><a href={sitePath("about/")}>Learn how entries are reviewed</a></h3><p>Policies explain inclusion, lineage, provenance, and project boundaries.</p></article>
+        <ore-card class="path-card"><div class="ore-card-body"><div class="ore-card-caption"><h3 class="ore-card-title"><a href={sitePath("rankings/")}>Understand the rankings</a></h3><p class="ore-card-description">See the formula, coverage, and reasons a project may not receive an official rank.</p></div></div></ore-card>
+        <ore-card class="path-card"><div class="ore-card-body"><div class="ore-card-caption"><h3 class="ore-card-title"><a href={sitePath("archive/")}>Explore project history</a></h3><p class="ore-card-description">Discontinued projects are preserved. Dormant and unknown are distinct states.</p></div></div></ore-card>
+        <ore-card class="path-card"><div class="ore-card-body"><div class="ore-card-caption"><h3 class="ore-card-title"><a href={sitePath("open-data/")}>Use open data</a></h3><p class="ore-card-description">Read the manifest, schemas, compact index, and per-project JSON.</p></div></div></ore-card>
+        <ore-card class="path-card"><div class="ore-card-body"><div class="ore-card-caption"><h3 class="ore-card-title"><a href={sitePath("about/")}>Learn how entries are reviewed</a></h3><p class="ore-card-description">Policies explain inclusion, lineage, provenance, and project boundaries.</p></div></div></ore-card>
       </div>
     </section>
   </section>

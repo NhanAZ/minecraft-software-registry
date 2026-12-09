@@ -65,7 +65,7 @@ const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value
         <section class="detail-section" aria-labelledby="metrics-title">
           <h2 id="metrics-title">Observed project metrics</h2>
           <p class="quiet-meta">Latest successful snapshot {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}. A missing value is not zero.</p>
-          <div class="data-table-wrap"><table>
+          <ore-table class="data-table-wrap" variant="striped"><table>
             <caption class="visually-hidden">Observed metrics with source, status, and observation date.</caption>
             <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Observed</th><th scope="col">Method</th></tr></thead>
             <tbody>
@@ -74,7 +74,7 @@ const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value
               <tr><th scope="row">Latest release</th><td>{displayMetric("latestReleaseTag")}</td><td>{displayDate(metricValues.latestReleaseTag?.observedAt)}</td><td>{metricValues.latestReleaseTag?.method ?? "No observation"}</td></tr>
               <tr><th scope="row">Repository push time</th><td>{displayMetric("repoPushedAt", displayDate)}</td><td>{displayDate(metricValues.repoPushedAt?.observedAt)}</td><td>Limited proxy only. Not treated as meaningful activity.</td></tr>
             </tbody>
-          </table></div>
+          </table></ore-table>
         </section>
 
         <section class="detail-section" aria-labelledby="score-title">
@@ -93,9 +93,9 @@ const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value
 
         {directions.length > 0 && <section class="detail-section" aria-labelledby="compatibility-title">
           <h2 id="compatibility-title">Edition direction</h2>
-          <div class="data-table-wrap"><table><thead><tr><th scope="col">Client</th><th scope="col">Server</th><th scope="col">Status</th></tr></thead><tbody>
+          <ore-table class="data-table-wrap" variant="striped"><table><thead><tr><th scope="col">Client</th><th scope="col">Server</th><th scope="col">Status</th></tr></thead><tbody>
             {directions.map((direction: any) => <tr><td>{readable(direction.clientEdition)}</td><td>{readable(direction.serverEdition)}</td><td>{readable(direction.status)}</td></tr>)}
-          </tbody></table></div>
+          </tbody></table></ore-table>
           <p class="quiet-meta">Compatibility assertions cite sources on this page. Missing versions do not mean unsupported.</p>
         </section>}
 

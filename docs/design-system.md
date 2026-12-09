@@ -1,53 +1,61 @@
 # Design system
 
-The interface is a software field guide. OreUI's real Web Components provide
-Minecraft's block and bevel cues. The registry's tables and long descriptions
-stay quiet and readable.
+The site uses [OreUI](https://katorly.dev/OreUI/) as its actual component and
+visual foundation. The dark stone surfaces, green primary actions, square
+corners, and stepped highlights keep the interface close to OreUI. Registry
+content remains readable at ordinary system-text sizes.
 
-## Tokens
+## Theme and typography
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#15211B` | Main text on light surfaces. |
-| `--paper` | `#F3F5EE` | Warm neutral page surface. |
-| `--moss` | `#315B3B` | Primary actions and links. |
-| `--leaf` | `#A5C86A` | Small emphasis and focus details. |
-| `--stone` | `#7C8578` | Secondary text and quiet borders. |
-| `--night` | `#1C2922` | Dark header and dark-theme surfaces. |
+| `--paper` | `#1E1E1F` | Page background. |
+| `--surface` | `#313233` | Raised panels, cards, and data rows. |
+| `--ore-color-primary-background` | `#3C8527` | OreUI primary controls. |
+| `--ore-color-focus-ring` | `#FFE866` | Keyboard focus. |
+| `--ink` | `#F4F6F9` | Main text. |
+| `--leaf` | `#A0E081` | Links and small emphasis. |
 
-The typography uses system UI fonts. OreUI's bundled Minecraft fonts have an
-unknown license, so they are removed from the output. Headings use compact
-weight and scale. Long-form descriptions use ordinary sentence case and a
-comfortable line length.
+The bundled Minecraft fonts have an unknown license. The build copies OreUI's
+stylesheet while removing its font faces and references, and uses system UI
+fonts for the components. This avoids shipping font files whose reuse terms
+are unclear. Long descriptions stay in sentence case and use a comfortable
+reading width.
 
-## Layout concept
+## OreUI components
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│ Registry name       Explore  Rankings  Archive  Open data   │
-├─────────────────────────────────────────────────────────────┤
-│ SOFTWARE FIELD GUIDE                                         │
-│ Find the tool that fits your Minecraft stack.                 │
-│ [Search name, project, or capability]  [Browse software]     │
-├───────────────────────────┬─────────────────────────────────┤
-│ Edition / category filters│ Recently reviewed records       │
-│ Lifecycle / language      │ Name, role, status, evidence    │
-├───────────────────────────┴─────────────────────────────────┤
-│ Snapshot date and data limitations                           │
-└─────────────────────────────────────────────────────────────┘
-```
+The shared Astro layout imports OreUI's packaged stylesheet (from a generated,
+font-sanitized copy) and registers the Web Components used by the site:
 
-Content is left aligned with a bounded reading width. Directory controls sit
-beside results on wide screens and above them on mobile. Tables scroll within
-their own region at narrow widths. The memorable element is an OreUI framed
-search panel. Repeated cards, noisy textures, and pixel fonts for long text are
-avoided.
+- `ore-navbar` for the primary navigation.
+- `ore-button` for primary actions and form submission.
+- `ore-container` for the home introduction and directory filters.
+- `ore-card` for software records and entry-point cards.
+- `ore-tag` for lifecycle, edition, category, and language labels.
+- `ore-textfield` for the directory search field.
+- `ore-table` for score, methodology, and relationship tables.
 
-## Component rules
+Theme colors are overrides of OreUI's public CSS variables, so the built-in
+bevels, pressed states, focus treatments, and component behavior stay intact.
+Native `select` elements remain in the directory filters for browser-native
+keyboard and form behavior; their colors follow the same dark theme.
 
-- Use OreUI buttons, text fields, tags, and tables when they improve a native
-  control. Keep labels and keyboard behavior explicit.
-- Use status text and a distinct icon or shape. Color alone never encodes state.
-- Cards show name, summary, category, edition, lifecycle, and a short lineage
-  note. Detailed evidence belongs on the software page.
-- Buttons say what action they perform. A visible button or link must work.
+## Layout and content rules
+
+- Keep the main content left aligned with a bounded reading width.
+- Place directory filters beside results on wide screens and above them on
+  smaller screens. Tables scroll inside their component at narrow widths.
+- Cards show project name, summary, status, edition, category, and available
+  languages. Detailed evidence belongs on the software page.
+- Use visible status text; color and the small status marker are supplementary.
+- Buttons and links say what action they perform. Keep labels and keyboard
+  behavior explicit.
+- Activity scores describe observations. They must not read as software
+  quality, safety, or performance ratings.
+
+## Licensing
+
+OreUI is distributed under MPL-2.0. Its notice is published with the site.
+Project CSS uses OreUI through its package and overrides supported CSS tokens;
+the source component files are not modified. See [licensing notes](../DATA_LICENSE.md)
+and [frontend implementation](frontend.md).

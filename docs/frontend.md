@@ -16,7 +16,10 @@ another service at runtime. External project text is escaped by Astro. Allow
 only HTTPS links from curated sources. User filters are query parameters and
 never reach a server.
 
-OreUI's package styles are processed before build. Its unknown-license Minecraft
-fonts are removed and replaced with system font stacks. Its MPL notice is
-included in the published site. See the architecture decision and
-[dependency notes](dependencies.md).
+OreUI's actual Web Components provide shared navigation, cards, containers,
+buttons, tags, text input, and tables. The package stylesheet is prepared
+before build; font faces with unclear reuse terms are removed and replaced by
+system font stacks. The site's dark theme overrides OreUI's public design
+tokens, and the package's MPL notice is included in publication. See [design
+system](design-system.md), the architecture decision, and [dependency
+notes](dependencies.md).

@@ -28,7 +28,7 @@ const coverageLabel = (value: number) => `${Math.round(value * 100)}%`;
 
     <section style="margin-top:2rem" aria-labelledby="score-table-title">
       <div class="section-heading"><h2 id="score-table-title">Observed score coverage</h2></div>
-      {scores.length > 0 ? <div class="data-table-wrap"><table>
+      {scores.length > 0 ? <ore-table class="data-table-wrap" variant="striped"><table>
         <caption class="visually-hidden">Score completeness and rank eligibility for each project.</caption>
         <thead><tr><th scope="col">Software</th><th scope="col">Category</th><th scope="col">Coverage</th><th scope="col">Score</th><th scope="col">Rank status</th></tr></thead>
         <tbody>{scores.map((score) => {
@@ -41,7 +41,7 @@ const coverageLabel = (value: number) => `${Math.round(value * 100)}%`;
             <td>{score.rankEligible ? <StatusTag value="active" label="Rank eligible" /> : score.rankReason}</td>
           </tr>;
         })}</tbody>
-      </table></div> : <div class="empty-state"><p>No score records are available yet.</p></div>}
+      </table></ore-table> : <div class="empty-state"><p>No score records are available yet.</p></div>}
     </section>
 
     <section class="prose" style="margin-top:3rem">

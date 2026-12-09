@@ -14,7 +14,7 @@ const scores = getGenerated<any>("rankings/basic-v1.json");
       <p class="quiet-meta">Scores are calculated as of {displayDate(scores.asOf)}. The weights are initial design defaults and are not calibrated against a representative ecosystem dataset.</p>
     </header>
 
-    <div class="data-table-wrap"><table>
+    <ore-table class="data-table-wrap" variant="striped"><table>
       <thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Transform</th><th scope="col">Freshness</th></tr></thead>
       <tbody>
         <tr><th scope="row">Qualifying project-specific activity</th><td>45</td><td>Half-life decay, 90 days</td><td>14 days</td></tr>
@@ -23,7 +23,7 @@ const scores = getGenerated<any>("rankings/basic-v1.json");
         <tr><th scope="row">GitHub forks</th><td>10</td><td>Log normalization, cap 2,000</td><td>3 days</td></tr>
         <tr><th scope="row">Verified project age</th><td>10</td><td>Log normalization, cap 1,826 days</td><td>Curated source review</td></tr>
       </tbody>
-    </table></div>
+    </table></ore-table>
 
     <h2>Coverage and eligibility</h2>
     <p>Every input must be present and fresh for 100 percent coverage. At 80 percent or more, the site may show the observed contribution and possible range as provisional. Below that, the score is withheld as insufficient data. Missing values are never silently reweighted or converted to zero.</p>

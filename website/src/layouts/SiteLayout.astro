@@ -15,7 +15,7 @@ const repoUrl = repositoryUrl();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -26,19 +26,20 @@ const repoUrl = repositoryUrl();
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="wordmark" href={sitePath("/")} aria-label="Minecraft Software Registry home">
+      <ore-navbar class="header-inner" aria-label="Primary navigation">
+        <a class="ore-navbar-start wordmark" href={sitePath("/")} aria-label="Minecraft Software Registry home">
           <span class="wordmark-mark" aria-hidden="true">M</span>
           <span>Minecraft<br /><strong>Software Registry</strong></span>
         </a>
-        <nav aria-label="Primary navigation">
-          <a href={sitePath("explore/")}>Explore</a>
-          <a href={sitePath("rankings/")}>Rankings</a>
-          <a href={sitePath("archive/")}>Archive</a>
-          <a href={sitePath("open-data/")}>Open data</a>
-          <a href={sitePath("licenses/")}>Licenses</a>
-        </nav>
-      </div>
+        <span class="ore-navbar-title">Community registry</span>
+        <div class="ore-navbar-actions">
+          <a class="ore-navbar-action" href={sitePath("explore/")}><span class="ore-navbar-action-label">Explore</span></a>
+          <a class="ore-navbar-action" href={sitePath("rankings/")}><span class="ore-navbar-action-label">Rankings</span></a>
+          <a class="ore-navbar-action" href={sitePath("archive/")}><span class="ore-navbar-action-label">Archive</span></a>
+          <a class="ore-navbar-action" href={sitePath("open-data/")}><span class="ore-navbar-action-label">Open data</span></a>
+          <a class="ore-navbar-action" href={sitePath("licenses/")}><span class="ore-navbar-action-label">Licenses</span></a>
+        </div>
+      </ore-navbar>
     </header>
     <div class="independent-notice" role="note">
       An independent community registry. Not affiliated with Mojang or Microsoft.
@@ -57,7 +58,12 @@ const repoUrl = repositoryUrl();
     </footer>
     <script>
       import "oreui-web/button";
+      import "oreui-web/card";
+      import "oreui-web/container";
+      import "oreui-web/navbar";
+      import "oreui-web/table";
       import "oreui-web/tag";
+      import "oreui-web/textfield";
     </script>
   </body>
 </html>

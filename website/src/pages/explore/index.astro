@@ -25,31 +25,32 @@ const statuses = ["active", "maintained", "on-hold", "dormant", "presumed-abando
     </header>
 
     <div class="directory-layout">
-      <aside class="filter-panel" aria-labelledby="filter-title">
-        <h2 id="filter-title">Filter the directory</h2>
-        <form id="directory-form" method="get" action="./">
-          <div class="filter-field directory-search">
-            <label for="software-search">Search software</label>
-            <input class="search-input" id="software-search" type="search" name="q" placeholder="Name, alias, or capability" autocomplete="off" />
-          </div>
-          <div class="filter-field">
-            <label for="edition-filter">Edition</label>
-            <select id="edition-filter"><option value="">All editions</option>{editions.map((edition) => <option value={edition}>{readable(edition)}</option>)}</select>
-          </div>
-          <div class="filter-field">
-            <label for="category-filter">Category</label>
-            <select id="category-filter"><option value="">All categories</option>{categories.map((category) => <option value={category}>{readable(category)}</option>)}</select>
-          </div>
-          <div class="filter-field">
-            <label for="status-filter">Development status</label>
-            <select id="status-filter"><option value="">All statuses</option>{statuses.map((status) => <option value={status}>{readable(status)}</option>)}</select>
-          </div>
-          <div class="filter-field">
-            <label for="sort-filter">Sort results</label>
-            <select id="sort-filter"><option value="name">Name, A to Z</option><option value="stars">GitHub stars, when collected</option></select>
-          </div>
-          <ore-button type="submit" color="primary">Apply filters</ore-button>
-        </form>
+      <aside aria-labelledby="filter-title">
+        <ore-container class="filter-panel" variant="dark">
+          <h2 id="filter-title">Filter the directory</h2>
+          <form id="directory-form" method="get" action="./">
+            <div class="filter-field directory-search">
+              <ore-textfield class="search-input" id="software-search" type="search" name="q" label="Search software" placeholder="Name, alias, or capability" autocomplete="off"></ore-textfield>
+            </div>
+            <div class="filter-field">
+              <label for="edition-filter">Edition</label>
+              <select id="edition-filter"><option value="">All editions</option>{editions.map((edition) => <option value={edition}>{readable(edition)}</option>)}</select>
+            </div>
+            <div class="filter-field">
+              <label for="category-filter">Category</label>
+              <select id="category-filter"><option value="">All categories</option>{categories.map((category) => <option value={category}>{readable(category)}</option>)}</select>
+            </div>
+            <div class="filter-field">
+              <label for="status-filter">Development status</label>
+              <select id="status-filter"><option value="">All statuses</option>{statuses.map((status) => <option value={status}>{readable(status)}</option>)}</select>
+            </div>
+            <div class="filter-field">
+              <label for="sort-filter">Sort results</label>
+              <select id="sort-filter"><option value="name">Name, A to Z</option><option value="stars">GitHub stars, when collected</option></select>
+            </div>
+            <ore-button type="submit" color="primary">Apply filters</ore-button>
+          </form>
+        </ore-container>
       </aside>
 
       <div>
@@ -66,7 +67,7 @@ const statuses = ["active", "maintained", "on-hold", "dormant", "presumed-abando
   </section>
   <script>
     const form = document.querySelector<HTMLFormElement>("#directory-form");
-    const queryInput = document.querySelector<HTMLInputElement>("#software-search");
+    const queryInput = document.querySelector<HTMLElement & { value: string }>("#software-search");
     const edition = document.querySelector<HTMLSelectElement>("#edition-filter");
     const category = document.querySelector<HTMLSelectElement>("#category-filter");
     const status = document.querySelector<HTMLSelectElement>("#status-filter");
