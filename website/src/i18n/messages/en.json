@@ -535,5 +535,1052 @@
     "youer": {
       "summary": "A NeoForge hybrid server implementing Paper and Purpur APIs for Minecraft Java Edition."
     }
+  },
+  "scoreReasons": {
+    "ranked": "Eligible with full fresh metric coverage. The score is not a software quality or lifecycle rating.",
+    "provisional": "Provisionally ranked from {coverage}% of metric weight. Missing inputs are excluded and remaining weights are rescaled.",
+    "insufficient-data": "Not ranked because fresh metric coverage is only {coverage}%.",
+    "not-applicable": "Not applicable: this profile requires a verified primary GitHub repository."
+  },
+  "recordContent": {
+    "ableunion-pocketmine-mp": {
+      "listingReason": "AbleUnion PocketMine-MP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The repository identifies the project as an AbleUnion PocketMine-MP fork."
+      ]
+    },
+    "adventure": {
+      "listingReason": "Adventure is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "allay": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "alphamc": {
+      "listingReason": "AlphaMC is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "altay": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "Altay maintains its own PHP Bedrock server identity, code changes, and versioned releases based on PocketMine-MP."
+      ]
+    },
+    "amber": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "Amber identifies itself as a multiversion PocketMine-MP fork and publishes its own protocol and server ecosystem."
+      ]
+    },
+    "amp": {
+      "listingReason": "AMP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "arclight": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Current repository commits remain visible, though the latest published release is older. No maintainer end-of-support notice was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "atlauncher": {
+      "listingReason": "ATLauncher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "atmospe": {
+      "listingReason": "Its README identifies an edited PocketMine-MP server with modified world generation, additional biomes, and an artifact build path. It is retained as a specific historical fork, not as a popularity-ranked alternative.",
+      "lifecycleReason": "The latest code work checked is dated 2017-11-17; later repository changes update the README. The project README points to CircleCI .phar artifacts, and Bedrock Wiki lists AtmosPE as discontinued. No maintainer statement gives a formal discontinuation date.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The README identifies AtmosPE as an edited PocketMine-MP version with a modified generator, additional biomes, and claimed performance changes."
+      ]
+    },
+    "axolotl-pm": {
+      "listingReason": "Axolotl-PM is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "Official migration documentation identifies Axolotl-PM as an actively maintained fork continuing from PMMP version 5.44.3.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Axolotl-PM continues the project after the original PMMP team stopped updates and starts its version sequence at 5.45.0."
+      ]
+    },
+    "basalt": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "bdsx": {
+      "listingReason": "BDSX is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bedrock-dedicated-server": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Mojang publishes current Bedrock Dedicated Server downloads and release notes. The official download channel is current for Bedrock 1.26.60.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bedrock-powder": {
+      "listingReason": "BedrockPowder is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "better-altay": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "BetterAltay documents its PocketMine-MP lineage and maintains its own server changes and releases.",
+        "BetterAltay also identifies Altay as an upstream and documents its own compatibility and feature changes."
+      ]
+    },
+    "betterpmmp": {
+      "listingReason": "The archived jv2w repository documents concrete PocketMine-MP performance and gameplay changes. A separate same-named project now exists, but the repositories do not document a transfer or common ownership; this record remains scoped to the archived repository until that lineage is verified.",
+      "lifecycleReason": "The primary jv2w repository was archived by its owner on 2026-08-18; its latest substantive code activity was 2026-08-10. A separate BetterPMMP account created a new repository on 2026-11-03, calls itself actively developed, and has current server commits and releases, but neither repository states that it is a transfer or the same software lineage. The old record's lifecycle therefore remains unresolved pending identity evidence.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The README identifies BetterPMMP as a PMMP 5.44.3 derivative with its own performance, gameplay and quality-of-life changes.",
+        "The README presents BetterPMMP as a continuation after PocketMine-MP was archived."
+      ]
+    },
+    "blackbirdmc": {
+      "listingReason": "BlackBirdMC is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bluelight": {
+      "listingReason": "BlueLight is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bukkitpe": {
+      "listingReason": "BukkitPE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bungeecord": {
+      "listingReason": "BungeeCord has a public repository, documented use and precompiled builds, and a distinct multi-server proxy role.",
+      "lifecycleReason": "The maintainers published current Minecraft 26.4 support and the primary repository has current commits.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "canarymod": {
+      "listingReason": "CanaryMod is a documented historical server wrapper with a distinct plugin framework; this record is the CanaryModTeam fork of CanaryRecode, not the unrelated modern gameplay mod also called Canary.",
+      "lifecycleReason": "The latest project code change is a substantive Attributes API overhaul dated 2020-05-07. The repository remains public, and no maintainer end-of-life statement was found, so the record is dormant rather than discontinued.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The repository is a fork under CanaryModTeam and contains its own server wrapper and library implementation."
+      ]
+    },
+    "catserver": {
+      "listingReason": "CatServer has an official project site, source repository, and distinct Forge plus Bukkit/Spigot server builds for multiple Minecraft versions.",
+      "lifecycleReason": "The official site and repository still provide usable builds for Minecraft 1.12.2, 1.16.5, and 1.18.2. The latest confirmed substantive default-branch fix is dated 2024-04-21; no official discontinuation notice was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cenisys": {
+      "listingReason": "Cenisys is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "Cenisys identifies GitLab as its canonical repository; the latest commit there is dated 2016-11-26. The GitHub CenisysPro README explicitly calls itself a mirror and directs contributions to GitLab. Bedrock Wiki lists Cenisys as discontinued, but no maintainer discontinuation date was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "chorus": {
+      "listingReason": "This Rust project has a distinct official repository and build path from the older Kotlin project with the same name.",
+      "lifecycleReason": "The current Rust Chorus repository has recent project activity. The former Kotlin project is archived and documents the move to this Rust implementation.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cleanroom": {
+      "listingReason": "Cleanroom has a current release path, a distinct Forge continuation, and documented client, server, and mod development workflows.",
+      "lifecycleReason": "The official repository publishes ongoing releases and current development documentation. Its current game compatibility is intentionally limited to Minecraft 1.12.2; that version range does not mean development is stopped.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The project describes itself as a continuation of Forge that now includes its own loader, APIs, toolchain, and modernization work for Minecraft 1.12.2."
+      ]
+    },
+    "clearsky": {
+      "listingReason": "ClearSky is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The README describes ClearSky as a distinct PocketMine-MP fork with its own server changes."
+      ]
+    },
+    "cloudburst-nukkit": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "The original Nukkit README identifies CloudburstMC/Nukkit as the maintained project."
+      ]
+    },
+    "cloudburst-server": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "Cloudburst is maintained as a separate Bedrock-first server project derived from Cloudburst Nukkit."
+      ]
+    },
+    "coreminepe": {
+      "listingReason": "CoreminePE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "craftbukkit": {
+      "listingReason": "CraftBukkit is a distinct runnable Bukkit-compatible server artifact with an official build path documented by SpigotMC, even though source and patch management share its BuildTools pipeline.",
+      "lifecycleReason": "The official SpigotMC BuildTools documentation still describes compiling CraftBukkit and provides the current build path. CraftBukkit is excluded from GitHub-only metric cohorts because its source is not hosted in a public GitHub repository.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "crafty-controller": {
+      "listingReason": "Crafty Controller is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cuberite": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The repository remains public and documents the 1.7 EOL release. The latest observed human commit is over 180 days old and no current supported Minecraft release was found. The project is dormant rather than formally discontinued.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "curseforge-app": {
+      "listingReason": "CurseForge App is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "devmine": {
+      "listingReason": "DevMine is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dirtserver": {
+      "listingReason": "DirtServer is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dragmine": {
+      "listingReason": "The repository describes a Bedrock server, includes a PHP Composer project and shell startup script, and published a 1.3-dev release. It is retained as a historical server implementation.",
+      "lifecycleReason": "The latest default-branch code commit checked is dated 2018-06-15; the project published a 1.3-dev release on 2018-06-18. Bedrock Wiki lists DragMine as discontinued. No later project maintenance or maintainer end-of-life statement was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dragonfly": {
+      "listingReason": "Dragonfly has a public repository, documented run and library paths, and a distinct Go-based Bedrock server role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and recent repository development is visible, though no meaningful release within the last 30 days was confirmed.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "dragonproxy": {
+      "listingReason": "DragonProxy is a distinct historical cross-edition proxy with a public release history and an explicit maintainer hand-off from Dragonet.",
+      "lifecycleReason": "The Dragonet maintainer explicitly marked the project discontinued and recommended DragonProxy. The DragonProxy repository is archived and its releases document support for Bedrock 1.5-era clients.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dualnova": {
+      "listingReason": "DualNova is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "element-zero": {
+      "listingReason": "Element Zero is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "elywing": {
+      "listingReason": "Elywing is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "endako": {
+      "listingReason": "Endako is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "endstone": {
+      "listingReason": "Endstone has a public repository, documented installation, and a distinct Bedrock server runtime with a plugin API.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "eskobe": {
+      "listingReason": "EskoBE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "README describes extra compatibility for older PocketMine and Altay APIs."
+      ]
+    },
+    "extropy": {
+      "listingReason": "Extropy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "fabric-loader": {
+      "listingReason": "Fabric Loader has a public repository, official installation and development documentation, and a distinct mod-loading role.",
+      "lifecycleReason": "Fabric Loader publishes current releases and official installation documentation. The most recent release is from October 2026, with no end-of-support statement.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "fabric-loom": {
+      "listingReason": "Fabric Loom is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "floodgate": {
+      "listingReason": "Floodgate has a public repository, official setup documentation, and a distinct account-authentication role used with Geyser.",
+      "lifecycleReason": "The project remains part of the maintained GeyserMC ecosystem. The latest observed project activity is within the 180-day review window.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Floodgate supplies Bedrock account authentication for supported Geyser setups and does not replace Geyser."
+      ]
+    },
+    "folia": {
+      "listingReason": "Folia has a public repository, documented server build, and a sourced region-based multithreading difference from Paper.",
+      "lifecycleReason": "The PaperMC repository and release channel show current project commits.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Folia groups nearby chunks into independent regions and ticks those regions on separate threads."
+      ]
+    },
+    "forgegradle": {
+      "listingReason": "ForgeGradle is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "freven": {
+      "listingReason": "Freven is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "ftb-app": {
+      "listingReason": "FTB App is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gale": {
+      "listingReason": "Gale is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gate-proxy": {
+      "listingReason": "Gate is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gdlauncher-carbon": {
+      "listingReason": "GDLauncher Carbon is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gdlauncher": {
+      "listingReason": "GDLauncher Legacy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The README states that this project is no longer active and identifies a replacement or successor.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "genisys": {
+      "listingReason": "Genisys is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "genisyspro": {
+      "listingReason": "GenisysPro is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "geyser": {
+      "listingReason": "Geyser has a public primary repository, official setup and download links, and a distinct Bedrock-to-Java protocol translation purpose.",
+      "lifecycleReason": "Geyser has current project commits and documents current Java and Bedrock protocol support.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "glowstone": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The latest named human commit fixes server setup behavior and was published in December 2026. The old release tag does not override current project work.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gomine": {
+      "listingReason": "GoMine is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gomint": {
+      "listingReason": "GoMint is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "greenfrogmcbe": {
+      "listingReason": "GreenFrogMCBE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "hmcl": {
+      "listingReason": "Hello Minecraft! Launcher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "hydracon": {
+      "listingReason": "Hydracon is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "imagicalmine": {
+      "listingReason": "ImagicalMine is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "itzg-docker-minecraft-server": {
+      "listingReason": "Docker Minecraft Server is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "jenisys3": {
+      "listingReason": "Jenisys3 is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "jsprismarine": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "jukeboxmc": {
+      "listingReason": "JukeBoxMC is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "leafmcbe": {
+      "listingReason": "LeafMCBE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "leaves": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The primary repository has recent project commits and its own release history.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Leaves identifies itself as a Paper fork that aims to repair vanilla gameplay properties and publishes its own server builds."
+      ]
+    },
+    "leveryl": {
+      "listingReason": "Leveryl is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "levilamina": {
+      "listingReason": "The project has an official source and documents a usable path for its mod-loader role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "likemp": {
+      "listingReason": "LikeMP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "limonite": {
+      "listingReason": "Limonite is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "litecore": {
+      "listingReason": "LiteCore is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "liteloader": {
+      "listingReason": "The official LiteLoader site publishes installers and version-specific downloads, and the original developer documents its compatibility and source-use terms.",
+      "lifecycleReason": "The official download page lists releases only through Minecraft 1.12.2 and retains the historical 1.5.2-1.12.2 download catalog. No official end-of-life announcement was found, so the project is listed as dormant rather than discontinued.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "luckperms": {
+      "listingReason": "LuckPerms has a public repository, documented downloads and build instructions, and a distinct server permissions role across multiple platforms.",
+      "lifecycleReason": "The primary repository has recent project commits and official product documentation.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "lumi": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and recent repository development is visible, though no meaningful release within the last 30 days was confirmed.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "Lumi documents its Nukkit-MOT base and its own protocol coverage and added vanilla features."
+      ]
+    },
+    "magma": {
+      "listingReason": "Magma-Neo is a credible hybrid-server project, but its official README says installation guidance will follow when a ready release exists; a usable server path is not yet verified.",
+      "lifecycleReason": "The repository has no recent human development within 180 days and no current supported-release evidence. No maintainer announcement of discontinuation was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "magmablock": {
+      "listingReason": "MagmaBlock is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mc-router": {
+      "listingReason": "mc-router is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcprotocollib": {
+      "listingReason": "MCProtocolLib is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcsm": {
+      "listingReason": "MCSManager is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcupdater": {
+      "listingReason": "MCUpdater is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The old application repository says it is no longer active and directs users to the MCUpdater workspace. The workspace repository contains current project code and was updated in September 2026.",
+      "historyReasons": [
+        "The original MCUpdater application repository states that current project work moved to the workspace repository."
+      ],
+      "relationshipSummaries": []
+    },
+    "minecraft-forge": {
+      "listingReason": "The project has an official source and documents a usable path for its mod-loader role.",
+      "lifecycleReason": "The Forge repository has current code activity and current Minecraft mod development documentation.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-java-server": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Mojang continues to distribute the official Java server and publish current Java release information.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-launcher": {
+      "listingReason": "Minecraft Launcher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-protocol": {
+      "listingReason": "minecraft-protocol is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minejs": {
+      "listingReason": "MineJS is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minestom": {
+      "listingReason": "The project has an official source and documents a usable path for its general-library role.",
+      "lifecycleReason": "The project published a current release and commits in December 2026.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minet": {
+      "listingReason": "MiNET is a distinct C# Bedrock server with a documented build path and first-party protocol authentication tests against current Bedrock Dedicated Server versions.",
+      "lifecycleReason": "The default branch contains protocol support for BDS 1.26.60.30 on 2026-10-17 and a macOS startup fix on 2026-10-20. First-party documentation records a real-client authentication and spawn check on BDS 1.26.40 in August 2026. Bedrock Wiki's discontinued label is retained as a conflicting historical source, not treated as current status.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mineturtle": {
+      "listingReason": "MineTurtle is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mirai": {
+      "listingReason": "Mirai is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The latest human-authored default-branch maintenance change found is the 2025-10-10 GitHub Actions update; later default-branch changes through 2026-04-22 are Dependabot updates. The README still calls Mirai under development but not production-ready, while Bedrock Wiki lists it as discontinued. No maintainer statement ending the project was found, so dormant is more precise than discontinued.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "modrinth-app": {
+      "listingReason": "Modrinth App is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "multicraft": {
+      "listingReason": "Multicraft is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "multimc": {
+      "listingReason": "MultiMC is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nekomine-mp": {
+      "listingReason": "NekoMine-MP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "neoforge": {
+      "listingReason": "NeoForge has a public repository, official user and developer documentation, and a distinct Java Edition modding role.",
+      "lifecycleReason": "NeoForge has current project commits and official releases for current Minecraft Java versions.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nethergames-pocketmine-mp": {
+      "listingReason": "This PocketMine-MP fork adds multi-protocol Bedrock handling, including protocol-specific block item IDs and translation. Its branch has project-specific code changes, so it is recorded separately from upstream.",
+      "lifecycleReason": "The stable branch contains human-authored protocol-specific code fixes dated 2026-12-08. The source list calls the project discontinued, but that label is not treated as a verdict for this independently maintained fork. The NetherGames game service and this software repository are separate lifecycle subjects.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The NetherGames fork adds multi-protocol support and protocol-specific block item handling; its repository identifies pmmp/PocketMine-MP as the parent."
+      ]
+    },
+    "netherserv": {
+      "listingReason": "The repository description identifies an MCPE server and the source includes a .NET Framework project, a Windows Forms application, and RakNet protocol handlers. No release or maintainer usage instructions were found, so it remains a historical watchlist record.",
+      "lifecycleReason": "The default branch contains only initial project commits from 2016-05-06; no release or subsequent maintenance was found. Bedrock Wiki lists NetherServ as discontinued, but no maintainer end-of-life statement or date was located.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "netrex": {
+      "listingReason": "Netrex is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nodemine": {
+      "listingReason": "NodeMine is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nukkit-mot": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": [
+        "Nukkit-MOT maintains its own multi-version support and NetEase client compatibility on a Nukkit codebase."
+      ]
+    },
+    "nukkit-petterim1-edition": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "numerous-alpaca": {
+      "listingReason": "The project has its own JavaScript Bedrock server code, a documented `npm install && node app.js` run path, and a historical public test server. Its documented protocol is old, so it is retained as a historical implementation.",
+      "lifecycleReason": "The last server-feature work on the default branch dates to 2016-06-18; the last human default-branch maintenance change checked is a CI update from 2020-12-04. The README documents Pocket Edition 0.14.3. Later 2026 branches update CI or dependencies without changing server protocol support, and Bedrock Wiki lists the project as discontinued. No exact maintainer discontinuation date was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "opentouch": {
+      "listingReason": "OpenTouch is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "paper": {
+      "listingReason": "Paper has a public primary repository, official downloads, and documented server setup. Its distinct implementation is useful alongside its documented Spigot upstream relationship.",
+      "lifecycleReason": "Paper has current project commits and official downloads for current Minecraft Java versions.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "A PaperMC issue describes Paper as a Spigot fork. Paper's official project description and documentation identify its own gameplay fixes and server distribution."
+      ]
+    },
+    "paperweight": {
+      "listingReason": "paperweight is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pcl2": {
+      "listingReason": "Plain Craft Launcher 2 is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "piemc": {
+      "listingReason": "PieMC is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pocketmine-mp": {
+      "listingReason": "PocketMine-MP has a public historical repository, documented server and plugin usage, and a distinct Bedrock server role.",
+      "lifecycleReason": "The PMMP team ended official updates for new Minecraft versions. The repository was archived on 2026-07-09 and the final release was 5.44.3 for Bedrock 1.26.30.",
+      "historyReasons": [
+        "The PMMP team announced that it would provide no further updates and archived its repository."
+      ],
+      "relationshipSummaries": []
+    },
+    "pocketmine-plus-plus-legacy": {
+      "listingReason": "PocketMinePlusPlus Legacy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pocketnode": {
+      "listingReason": "PocketNode is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "podrum": {
+      "listingReason": "Podrum is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powerallay": {
+      "listingReason": "The repository contains an identifiable TypeScript Bedrock server and package scripts for build and start, but its README gives no setup guidance and it has no published releases. It remains on the watchlist until a runnable server path is verified.",
+      "lifecycleReason": "The last server-feature commit found on the default branch is dated 2023-07-24. GitHub's recent push timestamp comes from separate Renovate dependency branches; those changes are not merged into the server branch, and no releases are published. Bedrock Wiki lists the project as discontinued, but no maintainer end-of-life date was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powernukkit": {
+      "listingReason": "PowerNukkit is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powernukkitx": {
+      "listingReason": "PowerNukkitX has a public repository, documented setup, and a distinct Java-based Bedrock server implementation.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "prism-launcher": {
+      "listingReason": "Prism Launcher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Prism is a separately maintained launcher fork with its own releases and distribution."
+      ]
+    },
+    "prismarine-0-12": {
+      "listingReason": "Prismarine 0.12 is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pufferfish": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The latest project commit only updates upstream Paper from December 2025. No subsequent project release or maintenance work was found in the current repository.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Pufferfish identifies itself as a Paper fork and maintains performance and server-management changes of its own."
+      ]
+    },
+    "pufferpanel": {
+      "listingReason": "PufferPanel is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pumpkin": {
+      "listingReason": "Pumpkin has official source, documentation and downloadable server builds for a distinct multi-edition Rust server implementation.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "purpur": {
+      "listingReason": "Purpur has a public repository, documented downloads, and a sourced feature and configurability difference from Paper.",
+      "lifecycleReason": "Purpur has current project commits synchronized with current Paper changes and publishes independent server releases.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Purpur describes itself as built on Paper and documents additional configurability and gameplay features."
+      ]
+    },
+    "quilt-loader": {
+      "listingReason": "The project has an official source and documents a usable path for its mod-loader role.",
+      "lifecycleReason": "The project has recent repository activity and current official loader documentation, though no release inside the last 30 days was verified.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "rift": {
+      "listingReason": "The fork provides a concrete 1.13.1 and 1.13.2 port path and install instructions distinct from the original Rift repository.",
+      "lifecycleReason": "The fork's latest code change is dated 2019-05-10, and its own README limits the forked ports to Minecraft 1.13.1 and 1.13.2. The repository is public and no formal end-of-life statement was found.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "This fork documents additional 1.13.1 and 1.13.2 ports and installation instructions."
+      ]
+    },
+    "rockit-lms": {
+      "listingReason": "Rockit LMS is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "saddle": {
+      "listingReason": "Saddle is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "selery": {
+      "listingReason": "Selery is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "serenity": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The Bedrock Wiki lists the project as active, but the latest observed repository activity was October 2026 and no later release was found. Preserve the conflict as dormant pending a current protocol check.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "shadepe": {
+      "listingReason": "ShadePE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "specter": {
+      "listingReason": "Specter is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "spidermine": {
+      "listingReason": "The public repository contains a distinct Android application project and Java server, world, and network source. No release, setup guide, or reusable license grant was verified, so it is preserved as a historical watchlist record.",
+      "lifecycleReason": "The repository's latest named commit checked is dated 2014-03-01. It has no published releases or later maintenance, and Bedrock Wiki lists SpiderMine as discontinued. No maintainer discontinuation statement was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "spigot": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The official Spigot site and BuildTools documentation remain available and current. The project has no public GitHub repository for comparable repository metrics.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Spigot's official installation documentation describes it as a CraftBukkit fork with additional optimizations and features."
+      ]
+    },
+    "spongeforge": {
+      "listingReason": "SpongeForge is an independently identifiable server integration with its own releases and documented migration to the current Sponge repository.",
+      "lifecycleReason": "The maintainers call this repository obsolete and state that modern 1.16+ development continues in the Sponge repository. The repository was archived in 2024, but that archive date is not treated as the project discontinuation date.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "The archived Forge-specific repository directs modern 1.16+ development to Sponge's current repository."
+      ]
+    },
+    "spongevanilla": {
+      "listingReason": "SpongeVanilla is a documented historical server implementation with an archived source repository and preserved releases.",
+      "lifecycleReason": "The maintainers mark this repository obsolete and archive it; their README says modern development continues in the Sponge repository. The archive date is not treated as a project discontinuation date.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "starrysky": {
+      "listingReason": "StarrySky is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "steadfast-hybrid": {
+      "listingReason": "The repository description identifies a polyglot MCPE server for protocol builds 20–25, but no README, release, or runnable setup was verified. Its distinct historical source is retained on the watchlist with that limitation visible.",
+      "lifecycleReason": "The repository's latest source commit checked is dated 2015-05-17. The available description marks the server incomplete, and Bedrock Wiki lists it as discontinued. No maintainer end-of-life statement was found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "steadfast2": {
+      "listingReason": "SteadFast2 is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "synapsenet": {
+      "listingReason": "SynapseNet is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "t-star": {
+      "listingReason": "T-STAR is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "technic-launcher": {
+      "listingReason": "Technic Launcher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "tenet": {
+      "listingReason": "The official Mohist site documents a repository transfer, and the destination is a distinct, usable Tenet server repository with its own current version branch.",
+      "lifecycleReason": "Mohist's official site says updates paused during the January 2025 transfer, but the transferred TiangongCraft/Tenet project is independently active: its November 2026 commits fix server behavior and update Forge to 47.4.29. The new owner's lifecycle is separate from the former Mohist organization.",
+      "historyReasons": [
+        "The official Mohist site states that ownership and copyright were sold in January 2025 and that the repository moved to the URL now redirected to TiangongCraft/Tenet."
+      ],
+      "relationshipSummaries": []
+    },
+    "thermos": {
+      "listingReason": "Thermos is a distinct historical KCauldron fork with documented fixes and optimizations, a usable build path, and an explicit maintainer statement that development ended.",
+      "lifecycleReason": "The maintainer explicitly states that Thermos is no longer developed. GitHub archived the repository in 2019; the archive date is not used as a project discontinuation date.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Thermos identifies itself as a KCauldron fork and documents additional performance, protection, and Spigot patches for Minecraft 1.7.10."
+      ]
+    },
+    "tiny-remapper": {
+      "listingReason": "Tiny Remapper is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "travertine": {
+      "listingReason": "Travertine is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository is archived and its documentation targets historical Minecraft protocols, with no current release or support path found.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "vanillamine": {
+      "listingReason": "VanillaMine is a separately named PocketMine-MP fork with a documented release channel, vanilla gameplay implementation, Bedrock compatibility and plugin continuity.",
+      "lifecycleReason": "The official site publishes VanillaMine 5.49.0 for Bedrock 1.26.70 on December 9, 2026. Official docs describe its vanilla gameplay, install path, and PocketMine-MP 5 plugin compatibility.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "VanillaMine is a distinct PocketMine-MP fork that implements vanilla world generation, mobs, redstone and Bedrock gameplay while retaining PMMP 5 plugin compatibility.",
+        "The official site describes VanillaMine as a continuation of PocketMine-MP 5 after the original team ended updates."
+      ]
+    },
+    "vedrock": {
+      "listingReason": "The official README identifies Vedrock as Bedrock server software and describes developer setup, but does not yet document a complete runnable-server path.",
+      "lifecycleReason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
+      "historyReasons": [
+        "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row."
+      ],
+      "relationshipSummaries": []
+    },
+    "velocity": {
+      "listingReason": "Velocity has a public primary repository, an official project page, and documented setup and build instructions for a distinct proxy role.",
+      "lifecycleReason": "Velocity has current project commits and publishes releases for current Minecraft Java versions.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "viaproxy": {
+      "listingReason": "ViaProxy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "viaversion": {
+      "listingReason": "ViaVersion has a public repository, official installation guidance, and a distinct protocol translation role across supported Java server platforms.",
+      "lifecycleReason": "ViaVersion has current commits and current releases for supported Minecraft server versions.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "voxelwind": {
+      "listingReason": "Voxelwind is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "waterfall": {
+      "listingReason": "Waterfall is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+      "lifecycleReason": "The README states that this project is no longer active and identifies a replacement or successor.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "youer": {
+      "listingReason": "The project has an official source and documents a usable path for its server-software role.",
+      "lifecycleReason": "The primary Youer repository has current commits and project documentation.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Youer integrates NeoForge mod support with Paper and Purpur server APIs."
+      ]
+    }
   }
 }

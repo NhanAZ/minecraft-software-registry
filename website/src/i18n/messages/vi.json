@@ -535,5 +535,1052 @@
     "youer": {
       "summary": "Máy chủ Java hybrid NeoForge triển khai API Paper và Purpur."
     }
+  },
+  "scoreReasons": {
+    "ranked": "Đủ điều kiện xếp hạng với dữ liệu chỉ số mới đầy đủ. Điểm số không đánh giá chất lượng hay vòng đời phần mềm.",
+    "provisional": "Được xếp hạng tạm thời với dữ liệu chiếm {coverage}% trọng số chỉ số. Đầu vào còn thiếu được bỏ qua và trọng số còn lại được phân bổ lại.",
+    "insufficient-data": "Chưa được xếp hạng vì dữ liệu chỉ số mới chỉ bao phủ {coverage}%.",
+    "not-applicable": "Không áp dụng: hồ sơ này yêu cầu kho GitHub chính đã được xác minh."
+  },
+  "recordContent": {
+    "ableunion-pocketmine-mp": {
+      "listingReason": "AbleUnion PocketMine-MP được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Kho mã xác định dự án là một fork của AbleUnion PocketMine-MP."
+      ]
+    },
+    "adventure": {
+      "listingReason": "Adventure được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "allay": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "alphamc": {
+      "listingReason": "AlphaMC được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "altay": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "Altay duy trì một máy chủ Bedrock bằng PHP với danh tính riêng, các thay đổi mã và những bản phát hành theo phiên bản dựa trên PocketMine-MP."
+      ]
+    },
+    "amber": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "Amber tự xác định là fork PocketMine-MP hỗ trợ nhiều phiên bản, đồng thời phát hành giao thức và hệ sinh thái máy chủ riêng."
+      ]
+    },
+    "amp": {
+      "listingReason": "AMP được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "arclight": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Kho mã vẫn có commit dự án gần đây, dù bản phát hành mới nhất đã cũ hơn. Không tìm thấy thông báo kết thúc hỗ trợ từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "atlauncher": {
+      "listingReason": "ATLauncher được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "atmospe": {
+      "listingReason": "README mô tả một máy chủ PocketMine-MP đã chỉnh sửa, có bộ tạo thế giới và quần xã bổ sung cùng quy trình tạo artifact. Dự án được giữ lại như một fork lịch sử riêng, không phải lựa chọn được xếp hạng theo độ phổ biến.",
+      "lifecycleReason": "Lần chỉnh sửa mã gần nhất được kiểm tra có ngày 2017-11-17; các thay đổi kho mã về sau chỉ cập nhật README. README trỏ tới artifact .phar trên CircleCI và Bedrock Wiki ghi AtmosPE là đã ngừng phát triển. Không có phát biểu của maintainer nêu ngày ngừng chính thức.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "README xác định AtmosPE là phiên bản PocketMine-MP đã chỉnh sửa, có bộ tạo thế giới thay đổi, thêm quần xã và các cải thiện hiệu năng được dự án nêu."
+      ]
+    },
+    "axolotl-pm": {
+      "listingReason": "Axolotl-PM được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Tài liệu di chuyển chính thức xác định Axolotl-PM là fork đang được duy trì, tiếp nối từ phiên bản PMMP 5.44.3.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Axolotl-PM tiếp tục dự án sau khi nhóm PMMP ban đầu ngừng cập nhật và bắt đầu chuỗi phiên bản riêng từ 5.45.0."
+      ]
+    },
+    "basalt": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "bdsx": {
+      "listingReason": "BDSX được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bedrock-dedicated-server": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Mojang hiện phát hành bản tải Bedrock Dedicated Server và ghi chú phát hành. Kênh tải chính thức đang có bản dành cho Bedrock 1.26.60.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bedrock-powder": {
+      "listingReason": "BedrockPowder được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "better-altay": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "BetterAltay ghi rõ quan hệ kế thừa từ PocketMine-MP và duy trì các thay đổi cùng bản phát hành máy chủ riêng.",
+        "BetterAltay cũng xác định Altay là upstream và ghi lại những thay đổi riêng về khả năng tương thích cùng tính năng."
+      ]
+    },
+    "betterpmmp": {
+      "listingReason": "Kho mã đã lưu trữ của jv2w ghi lại các thay đổi cụ thể về hiệu năng và lối chơi của PocketMine-MP. Hiện có một dự án khác trùng tên, nhưng hai kho mã không ghi nhận việc chuyển giao hay chung chủ sở hữu; bản ghi này tiếp tục giới hạn ở kho mã đã lưu trữ cho đến khi xác minh được nguồn gốc.",
+      "lifecycleReason": "Chủ sở hữu đã lưu trữ kho mã jv2w chính vào 2026-08-18; hoạt động mã đáng kể gần nhất là 2026-08-10. Một tài khoản BetterPMMP riêng tạo kho mã mới vào 2026-11-03, tự mô tả là đang phát triển và có commit cùng bản phát hành máy chủ gần đây. Tuy nhiên, không kho mã nào cho biết đây là dự án được chuyển giao hay cùng dòng phát triển. Vì vậy vòng đời của bản ghi cũ vẫn chưa được kết luận cho đến khi có bằng chứng xác nhận danh tính.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "README mô tả BetterPMMP là nhánh phát sinh từ PMMP 5.44.3 với các thay đổi riêng về hiệu năng, lối chơi và tiện ích sử dụng.",
+        "README giới thiệu BetterPMMP là dự án tiếp nối sau khi PocketMine-MP được lưu trữ."
+      ]
+    },
+    "blackbirdmc": {
+      "listingReason": "BlackBirdMC được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bluelight": {
+      "listingReason": "BlueLight được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bukkitpe": {
+      "listingReason": "BukkitPE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "bungeecord": {
+      "listingReason": "BungeeCord có kho mã công khai, cách sử dụng và bản dựng sẵn được tài liệu hóa, cùng vai trò riêng là proxy kết nối nhiều máy chủ.",
+      "lifecycleReason": "Maintainer đã phát hành hỗ trợ Minecraft 26.4 và kho mã chính có commit gần đây.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "canarymod": {
+      "listingReason": "CanaryMod là bộ bọc máy chủ lịch sử có framework plugin riêng; bản ghi này là fork CanaryRecode do CanaryModTeam phát triển, không phải mod lối chơi hiện đại khác cũng mang tên Canary.",
+      "lifecycleReason": "Thay đổi mã mới nhất của dự án là đợt cải tổ đáng kể cho Attributes API vào 2020-05-07. Kho mã vẫn công khai và không có tuyên bố kết thúc dự án từ maintainer, nên trạng thái phù hợp là ít hoạt động thay vì đã ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Kho mã là fork thuộc CanaryModTeam và chứa phần triển khai riêng cho bộ bọc máy chủ cùng thư viện."
+      ]
+    },
+    "catserver": {
+      "listingReason": "CatServer có trang dự án chính thức, kho mã nguồn và các bản dựng máy chủ Forge kết hợp Bukkit/Spigot riêng cho nhiều phiên bản Minecraft.",
+      "lifecycleReason": "Trang chính thức và kho mã vẫn cung cấp bản dựng có thể sử dụng cho Minecraft 1.12.2, 1.16.5 và 1.18.2. Bản sửa lỗi đáng kể gần nhất trên nhánh mặc định được xác nhận vào 2024-04-21; không tìm thấy thông báo chính thức về việc ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cenisys": {
+      "listingReason": "Cenisys được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Cenisys xác định GitLab là kho mã chính thức; commit gần nhất tại đó có ngày 2016-11-26. README của GitHub CenisysPro nêu rõ đây là bản sao và hướng người đóng góp về GitLab. Bedrock Wiki ghi Cenisys là đã ngừng phát triển, nhưng không tìm thấy ngày ngừng do maintainer công bố.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "chorus": {
+      "listingReason": "Dự án Rust này có kho mã và quy trình build chính thức riêng, tách biệt với dự án Kotlin cũ trùng tên.",
+      "lifecycleReason": "Kho mã Chorus viết bằng Rust hiện có hoạt động dự án gần đây. Dự án Kotlin trước đây đã được lưu trữ và ghi nhận việc chuyển sang cách triển khai Rust này.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cleanroom": {
+      "listingReason": "Cleanroom có kênh phát hành hiện hành, là nhánh tiếp nối Forge với hướng phát triển riêng, đồng thời có quy trình phát triển client, máy chủ và mod được tài liệu hóa.",
+      "lifecycleReason": "Kho mã chính thức tiếp tục phát hành và cung cấp tài liệu phát triển hiện hành. Khả năng tương thích với game hiện được giới hạn có chủ đích ở Minecraft 1.12.2; giới hạn phiên bản này không có nghĩa là dự án đã ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Dự án tự mô tả là phần tiếp nối Forge, nay có loader, API và toolchain riêng cùng các cải tiến hiện đại hóa cho Minecraft 1.12.2."
+      ]
+    },
+    "clearsky": {
+      "listingReason": "ClearSky được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "README mô tả ClearSky là một fork PocketMine-MP riêng với các thay đổi máy chủ của chính dự án."
+      ]
+    },
+    "cloudburst-nukkit": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "README Nukkit bản gốc xác định CloudburstMC/Nukkit là dự án đang được duy trì."
+      ]
+    },
+    "cloudburst-server": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "Cloudburst được duy trì như một dự án máy chủ ưu tiên Bedrock riêng, phát sinh từ Cloudburst Nukkit."
+      ]
+    },
+    "coreminepe": {
+      "listingReason": "CoreminePE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "craftbukkit": {
+      "listingReason": "CraftBukkit là artifact máy chủ tương thích Bukkit có thể chạy độc lập, với quy trình build chính thức được SpigotMC tài liệu hóa, dù việc quản lý mã nguồn và bản vá dùng chung pipeline BuildTools.",
+      "lifecycleReason": "Tài liệu BuildTools chính thức của SpigotMC vẫn hướng dẫn biên dịch CraftBukkit và cung cấp quy trình build hiện hành. CraftBukkit không nằm trong nhóm chỉ số giới hạn ở GitHub vì mã nguồn không được lưu trữ trên kho GitHub công khai.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "crafty-controller": {
+      "listingReason": "Crafty Controller được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "cuberite": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Kho mã vẫn công khai và có tài liệu về bản phát hành EOL cho 1.7. Commit do con người thực hiện gần nhất đã hơn 180 ngày và không tìm thấy bản Minecraft hiện tại còn được hỗ trợ. Dự án ít hoạt động, chưa có thông báo chính thức ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "curseforge-app": {
+      "listingReason": "CurseForge App được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "devmine": {
+      "listingReason": "DevMine được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dirtserver": {
+      "listingReason": "DirtServer được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dragmine": {
+      "listingReason": "Kho mã mô tả một máy chủ Bedrock, có dự án PHP dùng Composer, script khởi chạy shell và từng phát hành bản 1.3-dev. Bản ghi được giữ lại như một triển khai máy chủ lịch sử.",
+      "lifecycleReason": "Commit mã gần nhất trên nhánh mặc định được kiểm tra có ngày 2018-06-15; dự án phát hành bản 1.3-dev vào 2018-06-18. Bedrock Wiki ghi DragMine là đã ngừng phát triển. Không tìm thấy hoạt động duy trì sau đó hay tuyên bố kết thúc dự án từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dragonfly": {
+      "listingReason": "Dragonfly có kho mã công khai, tài liệu về cách chạy và dùng thư viện, cùng vai trò riêng là máy chủ Bedrock viết bằng Go.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án đang hoạt động và có thể thấy hoạt động phát triển gần đây trong kho mã, dù chưa xác minh được bản phát hành đáng kể nào trong 30 ngày qua.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "dragonproxy": {
+      "listingReason": "DragonProxy là proxy lịch sử riêng kết nối các phiên bản Minecraft khác nhau, có lịch sử phát hành công khai và được maintainer chuyển giao rõ ràng từ Dragonet.",
+      "lifecycleReason": "Maintainer Dragonet tuyên bố dự án đã ngừng phát triển và đề xuất DragonProxy. Kho mã DragonProxy đã được lưu trữ; ghi chú phát hành cho biết hỗ trợ client Bedrock thuộc thời kỳ 1.5.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "dualnova": {
+      "listingReason": "DualNova được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "element-zero": {
+      "listingReason": "Element Zero được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "elywing": {
+      "listingReason": "Elywing được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "endako": {
+      "listingReason": "Endako được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "endstone": {
+      "listingReason": "Endstone có kho mã công khai, hướng dẫn cài đặt và runtime máy chủ Bedrock riêng kèm API plugin.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "eskobe": {
+      "listingReason": "EskoBE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "README mô tả khả năng tương thích bổ sung với các API PocketMine và Altay đời cũ."
+      ]
+    },
+    "extropy": {
+      "listingReason": "Extropy được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "fabric-loader": {
+      "listingReason": "Fabric Loader có kho mã công khai, tài liệu chính thức về cài đặt và phát triển, cùng vai trò riêng là nạp mod.",
+      "lifecycleReason": "Fabric Loader có các bản phát hành hiện hành và tài liệu cài đặt chính thức. Bản phát hành mới nhất được ghi nhận vào tháng 10 năm 2026; không có thông báo kết thúc hỗ trợ.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "fabric-loom": {
+      "listingReason": "Fabric Loom được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "floodgate": {
+      "listingReason": "Floodgate có kho mã công khai, tài liệu thiết lập chính thức và vai trò riêng trong xác thực tài khoản khi dùng cùng Geyser.",
+      "lifecycleReason": "Dự án vẫn thuộc hệ sinh thái GeyserMC đang được duy trì. Hoạt động dự án gần nhất được ghi nhận nằm trong khoảng rà soát 180 ngày.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Floodgate cung cấp xác thực tài khoản Bedrock cho các cấu hình Geyser được hỗ trợ; Floodgate không thay thế Geyser."
+      ]
+    },
+    "folia": {
+      "listingReason": "Folia có kho mã công khai, hướng dẫn build máy chủ và khác biệt về đa luồng dựa trên region so với Paper đã được nguồn dẫn xác nhận.",
+      "lifecycleReason": "Kho mã và kênh phát hành PaperMC cho thấy dự án có commit hiện hành.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Folia gom các chunk ở gần nhau thành những region độc lập và tick từng region trên các luồng riêng."
+      ]
+    },
+    "forgegradle": {
+      "listingReason": "ForgeGradle được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "freven": {
+      "listingReason": "Freven được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "ftb-app": {
+      "listingReason": "FTB App được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gale": {
+      "listingReason": "Gale được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gate-proxy": {
+      "listingReason": "Gate được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gdlauncher-carbon": {
+      "listingReason": "GDLauncher Carbon được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gdlauncher": {
+      "listingReason": "GDLauncher Legacy được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "README cho biết dự án không còn hoạt động và nêu một dự án thay thế hoặc kế nhiệm.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "genisys": {
+      "listingReason": "Genisys được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "genisyspro": {
+      "listingReason": "GenisysPro được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "geyser": {
+      "listingReason": "Geyser có kho mã chính công khai, liên kết thiết lập và tải xuống chính thức, cùng mục đích riêng là chuyển đổi giao thức Bedrock sang Java.",
+      "lifecycleReason": "Geyser có commit dự án hiện hành và tài liệu hỗ trợ giao thức Java, Bedrock hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "glowstone": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Commit gần nhất do một người cụ thể thực hiện sửa hành vi thiết lập máy chủ và được công bố vào tháng 12 năm 2026. Tag bản phát hành cũ không phủ nhận hoạt động dự án hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gomine": {
+      "listingReason": "GoMine được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "gomint": {
+      "listingReason": "GoMint được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "greenfrogmcbe": {
+      "listingReason": "GreenFrogMCBE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "hmcl": {
+      "listingReason": "Hello Minecraft! Launcher được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "hydracon": {
+      "listingReason": "Hydracon được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "imagicalmine": {
+      "listingReason": "ImagicalMine được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "itzg-docker-minecraft-server": {
+      "listingReason": "Docker Minecraft Server được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "jenisys3": {
+      "listingReason": "Jenisys3 được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "jsprismarine": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "jukeboxmc": {
+      "listingReason": "JukeBoxMC được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "leafmcbe": {
+      "listingReason": "LeafMCBE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "leaves": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Kho mã chính có commit dự án gần đây và lịch sử phát hành riêng.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Leaves tự xác định là fork Paper nhằm khôi phục một số đặc tính lối chơi vanilla và phát hành bản dựng máy chủ riêng."
+      ]
+    },
+    "leveryl": {
+      "listingReason": "Leveryl được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "levilamina": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò bộ nạp mod.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "likemp": {
+      "listingReason": "LikeMP được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "limonite": {
+      "listingReason": "Limonite được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "litecore": {
+      "listingReason": "LiteCore được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "liteloader": {
+      "listingReason": "Trang LiteLoader chính thức cung cấp installer và bản tải theo phiên bản; nhà phát triển gốc cũng ghi rõ điều khoản tương thích và sử dụng mã nguồn.",
+      "lifecycleReason": "Trang tải chính thức chỉ liệt kê các bản phát hành đến Minecraft 1.12.2 và vẫn lưu danh mục tải lịch sử từ 1.5.2 đến 1.12.2. Không tìm thấy thông báo chính thức kết thúc dự án, nên trạng thái được ghi là ít hoạt động thay vì đã ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "luckperms": {
+      "listingReason": "LuckPerms có kho mã công khai, tài liệu tải xuống và build, cùng vai trò riêng là quản lý quyền máy chủ trên nhiều nền tảng.",
+      "lifecycleReason": "Kho mã chính có commit dự án gần đây và tài liệu sản phẩm chính thức.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "lumi": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án đang hoạt động và có thể thấy hoạt động phát triển gần đây trong kho mã, dù chưa xác minh được bản phát hành đáng kể nào trong 30 ngày qua.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "Lumi ghi rõ nền tảng Nukkit-MOT cùng phạm vi giao thức và các tính năng vanilla được bổ sung."
+      ]
+    },
+    "magma": {
+      "listingReason": "Magma-Neo là một dự án máy chủ hybrid có cơ sở, nhưng README chính thức cho biết hướng dẫn cài đặt sẽ được bổ sung khi có bản phát hành sẵn sàng; hiện chưa xác minh được quy trình sử dụng máy chủ.",
+      "lifecycleReason": "Kho mã không có hoạt động phát triển gần đây do con người thực hiện trong 180 ngày và cũng chưa có bằng chứng về bản phát hành còn được hỗ trợ. Không tìm thấy thông báo ngừng dự án từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "magmablock": {
+      "listingReason": "MagmaBlock được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mc-router": {
+      "listingReason": "mc-router được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcprotocollib": {
+      "listingReason": "MCProtocolLib được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcsm": {
+      "listingReason": "MCSManager được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mcupdater": {
+      "listingReason": "MCUpdater được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho ứng dụng cũ cho biết dự án không còn hoạt động và hướng người dùng sang workspace MCUpdater. Kho mã của workspace có mã dự án hiện hành và được cập nhật vào tháng 9 năm 2026.",
+      "historyReasons": [
+        "Kho ứng dụng MCUpdater ban đầu cho biết công việc hiện tại của dự án đã chuyển sang kho workspace."
+      ],
+      "relationshipSummaries": []
+    },
+    "minecraft-forge": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò bộ nạp mod.",
+      "lifecycleReason": "Kho mã Forge có hoạt động phát triển hiện hành và tài liệu phát triển mod Minecraft mới.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-java-server": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Mojang tiếp tục phân phối máy chủ Java chính thức và công bố thông tin hiện hành về các bản Java.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-launcher": {
+      "listingReason": "Minecraft Launcher được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minecraft-protocol": {
+      "listingReason": "minecraft-protocol được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minejs": {
+      "listingReason": "MineJS được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minestom": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò thư viện dùng chung.",
+      "lifecycleReason": "Dự án phát hành phiên bản mới và có commit trong tháng 12 năm 2026.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "minet": {
+      "listingReason": "MiNET là máy chủ Bedrock riêng viết bằng C#, có quy trình build được tài liệu hóa và các bài kiểm tra xác thực giao thức do chính dự án thực hiện trên những phiên bản Bedrock Dedicated Server hiện hành.",
+      "lifecycleReason": "Nhánh mặc định bổ sung hỗ trợ giao thức BDS 1.26.60.30 vào 2026-10-17 và sửa khởi chạy trên macOS vào 2026-10-20. Tài liệu của dự án ghi nhận đã kiểm tra đăng nhập và vào thế giới bằng client thật trên BDS 1.26.40 vào tháng 8 năm 2026. Nhãn đã ngừng phát triển trên Bedrock Wiki được giữ lại như một nguồn lịch sử mâu thuẫn, không dùng làm kết luận hiện trạng.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mineturtle": {
+      "listingReason": "MineTurtle được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "mirai": {
+      "listingReason": "Mirai được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Thay đổi bảo trì gần nhất do con người thực hiện trên nhánh mặc định được tìm thấy là cập nhật GitHub Actions vào 2025-10-10; các thay đổi sau đó đến 2026-04-22 là bản cập nhật Dependabot. README vẫn gọi Mirai là đang phát triển nhưng chưa sẵn sàng cho môi trường production, trong khi Bedrock Wiki ghi đã ngừng phát triển. Không có thông báo chấm dứt dự án từ maintainer, nên ít hoạt động chính xác hơn đã ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "modrinth-app": {
+      "listingReason": "Modrinth App được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "multicraft": {
+      "listingReason": "Multicraft được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "multimc": {
+      "listingReason": "MultiMC được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nekomine-mp": {
+      "listingReason": "NekoMine-MP được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "neoforge": {
+      "listingReason": "NeoForge có kho mã công khai, tài liệu chính thức cho người dùng và nhà phát triển, cùng vai trò riêng trong việc mod Minecraft Java Edition.",
+      "lifecycleReason": "NeoForge có commit dự án hiện hành và các bản phát hành chính thức cho những phiên bản Minecraft Java hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nethergames-pocketmine-mp": {
+      "listingReason": "Fork PocketMine-MP này bổ sung xử lý Bedrock đa giao thức, gồm ID vật phẩm block và bản dịch riêng theo giao thức. Nhánh có các thay đổi mã đặc thù, vì vậy được ghi nhận tách biệt với upstream.",
+      "lifecycleReason": "Nhánh stable có các bản sửa mã giao thức do con người thực hiện vào 2026-12-08. Danh sách nguồn gọi dự án là đã ngừng phát triển, nhưng nhãn đó không được xem là kết luận cho fork đang được duy trì độc lập này. Dịch vụ game NetherGames và kho mã phần mềm này là hai đối tượng vòng đời khác nhau.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Fork NetherGames bổ sung hỗ trợ đa giao thức và xử lý vật phẩm block riêng theo giao thức; kho mã xác định pmmp/PocketMine-MP là dự án gốc."
+      ]
+    },
+    "netherserv": {
+      "listingReason": "Phần mô tả kho mã xác định đây là máy chủ MCPE; mã nguồn gồm dự án .NET Framework, ứng dụng Windows Forms và bộ xử lý giao thức RakNet. Không tìm thấy bản phát hành hay hướng dẫn sử dụng từ maintainer, nên bản ghi được giữ trong danh sách theo dõi lịch sử.",
+      "lifecycleReason": "Nhánh mặc định chỉ có các commit khởi tạo từ 2016-05-06; không tìm thấy bản phát hành hay hoạt động bảo trì sau đó. Bedrock Wiki ghi NetherServ là đã ngừng phát triển, nhưng không tìm được tuyên bố hoặc ngày kết thúc từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "netrex": {
+      "listingReason": "Netrex được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nodemine": {
+      "listingReason": "NodeMine được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "nukkit-mot": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": [
+        "Nukkit-MOT duy trì hỗ trợ nhiều phiên bản và khả năng tương thích với client NetEase trên nền mã Nukkit."
+      ]
+    },
+    "nukkit-petterim1-edition": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "numerous-alpaca": {
+      "listingReason": "Dự án có mã máy chủ Bedrock bằng JavaScript riêng, hướng dẫn chạy `npm install && node app.js` và một máy chủ thử nghiệm công khai trong quá khứ. Giao thức được tài liệu hóa đã cũ, nên bản ghi được giữ như một triển khai lịch sử.",
+      "lifecycleReason": "Thay đổi tính năng máy chủ gần nhất trên nhánh mặc định có ngày 2016-06-18; cập nhật bảo trì do con người thực hiện gần nhất được kiểm tra là thay đổi CI ngày 2020-12-04. README ghi Pocket Edition 0.14.3. Các nhánh năm 2026 chỉ cập nhật CI hoặc dependency, không thay đổi hỗ trợ giao thức máy chủ; Bedrock Wiki ghi dự án đã ngừng phát triển. Không tìm thấy ngày kết thúc chính xác từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "opentouch": {
+      "listingReason": "OpenTouch được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "paper": {
+      "listingReason": "Paper có kho mã chính công khai, trang tải chính thức và hướng dẫn thiết lập máy chủ. Bản triển khai riêng này có giá trị bên cạnh quan hệ upstream Spigot được tài liệu hóa.",
+      "lifecycleReason": "Paper có commit dự án hiện hành và trang tải chính thức cho các phiên bản Minecraft Java hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Một issue của PaperMC mô tả Paper là fork Spigot. Mô tả dự án và tài liệu chính thức của Paper nêu các bản sửa lối chơi cùng bản phân phối máy chủ riêng."
+      ]
+    },
+    "paperweight": {
+      "listingReason": "paperweight được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pcl2": {
+      "listingReason": "Plain Craft Launcher 2 được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "piemc": {
+      "listingReason": "PieMC được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pocketmine-mp": {
+      "listingReason": "PocketMine-MP có kho mã lịch sử công khai, hướng dẫn sử dụng máy chủ và plugin, cùng vai trò riêng là máy chủ Bedrock.",
+      "lifecycleReason": "Nhóm PMMP chấm dứt cập nhật chính thức cho các phiên bản Minecraft mới. Kho mã được lưu trữ vào 2026-07-09 và bản phát hành cuối là 5.44.3 cho Bedrock 1.26.30.",
+      "historyReasons": [
+        "Nhóm PMMP thông báo sẽ không phát hành cập nhật nào nữa và đã lưu trữ kho mã."
+      ],
+      "relationshipSummaries": []
+    },
+    "pocketmine-plus-plus-legacy": {
+      "listingReason": "PocketMinePlusPlus Legacy được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pocketnode": {
+      "listingReason": "PocketNode được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "podrum": {
+      "listingReason": "Podrum được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powerallay": {
+      "listingReason": "Kho mã có máy chủ Bedrock TypeScript xác định được cùng script package để build và chạy, nhưng README không hướng dẫn thiết lập và chưa có bản phát hành. Bản ghi vẫn nằm trong danh sách theo dõi cho đến khi xác minh được cách chạy máy chủ.",
+      "lifecycleReason": "Commit tính năng máy chủ gần nhất tìm thấy trên nhánh mặc định có ngày 2023-07-24. Dấu thời gian push gần đây của GitHub đến từ các nhánh dependency Renovate riêng; thay đổi đó chưa được gộp vào nhánh máy chủ và dự án chưa phát hành bản nào. Bedrock Wiki ghi dự án đã ngừng phát triển, nhưng không tìm thấy ngày kết thúc do maintainer công bố.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powernukkit": {
+      "listingReason": "PowerNukkit được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "powernukkitx": {
+      "listingReason": "PowerNukkitX có kho mã công khai, hướng dẫn thiết lập và triển khai máy chủ Bedrock bằng Java với vai trò riêng.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "prism-launcher": {
+      "listingReason": "Prism Launcher được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Prism là fork launcher được duy trì riêng, có bản phát hành và kênh phân phối riêng."
+      ]
+    },
+    "prismarine-0-12": {
+      "listingReason": "Prismarine 0.12 được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pufferfish": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Commit dự án mới nhất chỉ cập nhật upstream Paper từ tháng 12 năm 2025. Không tìm thấy bản phát hành hay hoạt động bảo trì riêng nào sau đó trong kho mã hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Pufferfish tự xác định là fork Paper và duy trì các thay đổi riêng về hiệu năng cùng quản lý máy chủ."
+      ]
+    },
+    "pufferpanel": {
+      "listingReason": "PufferPanel được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "pumpkin": {
+      "listingReason": "Pumpkin có nguồn chính thức, tài liệu và bản dựng máy chủ tải được cho một triển khai Rust riêng hỗ trợ nhiều phiên bản Minecraft.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "purpur": {
+      "listingReason": "Purpur có kho mã công khai, tài liệu tải xuống và khác biệt về tính năng cùng khả năng cấu hình so với Paper được nguồn dẫn xác nhận.",
+      "lifecycleReason": "Purpur có commit dự án hiện hành đồng bộ với các thay đổi Paper mới và phát hành bản máy chủ riêng.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Purpur mô tả mình được xây dựng trên Paper và tài liệu hóa thêm các tùy chọn cấu hình cùng tính năng lối chơi."
+      ]
+    },
+    "quilt-loader": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò bộ nạp mod.",
+      "lifecycleReason": "Dự án có hoạt động kho mã gần đây và tài liệu loader chính thức hiện hành, dù chưa xác minh được bản phát hành nào trong 30 ngày qua.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "rift": {
+      "listingReason": "Fork này cung cấp quy trình chuyển riêng sang Minecraft 1.13.1 và 1.13.2 cùng hướng dẫn cài đặt, khác với kho Rift gốc.",
+      "lifecycleReason": "Thay đổi mã gần nhất của fork có ngày 2019-05-10; README riêng giới hạn các bản chuyển thể ở Minecraft 1.13.1 và 1.13.2. Kho mã vẫn công khai và không tìm thấy tuyên bố chính thức kết thúc dự án.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Fork này ghi lại các bản chuyển thể bổ sung cho Minecraft 1.13.1 và 1.13.2 cùng hướng dẫn cài đặt."
+      ]
+    },
+    "rockit-lms": {
+      "listingReason": "Rockit LMS được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "saddle": {
+      "listingReason": "Saddle được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "selery": {
+      "listingReason": "Selery được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "serenity": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án đang hoạt động, nhưng hoạt động kho mã gần nhất được quan sát là tháng 10 năm 2026 và không tìm thấy bản phát hành nào mới hơn. Giữ nguyên mâu thuẫn nguồn và xếp ít hoạt động cho đến khi kiểm tra giao thức hiện tại.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "shadepe": {
+      "listingReason": "ShadePE được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "specter": {
+      "listingReason": "Specter được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "spidermine": {
+      "listingReason": "Kho mã công khai có một dự án ứng dụng Android riêng cùng mã nguồn máy chủ, thế giới và mạng viết bằng Java. Chưa xác minh được bản phát hành, hướng dẫn thiết lập hay quyền cấp phép tái sử dụng, nên bản ghi được lưu trong danh sách theo dõi lịch sử.",
+      "lifecycleReason": "Commit mới nhất có tên tác giả được kiểm tra có ngày 2014-03-01. Dự án không có bản phát hành hay bảo trì sau đó và Bedrock Wiki ghi SpiderMine đã ngừng phát triển. Không tìm thấy tuyên bố ngừng dự án từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "spigot": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Trang Spigot và tài liệu BuildTools chính thức vẫn hoạt động và được cập nhật. Dự án không có kho GitHub công khai để so sánh các chỉ số kho mã.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Tài liệu cài đặt chính thức của Spigot mô tả đây là fork CraftBukkit với các tối ưu hóa và tính năng bổ sung."
+      ]
+    },
+    "spongeforge": {
+      "listingReason": "SpongeForge là tích hợp máy chủ độc lập, có bản phát hành riêng và tài liệu chuyển sang kho Sponge hiện hành.",
+      "lifecycleReason": "Maintainer gọi kho mã này là lỗi thời và cho biết quá trình phát triển hiện đại từ phiên bản 1.16 trở lên tiếp tục trong kho Sponge. Kho mã được lưu trữ vào năm 2024, nhưng ngày lưu trữ không được xem là ngày dự án ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Kho mã dành riêng cho Forge đã lưu trữ hướng người dùng sang kho Sponge hiện tại để theo dõi phát triển từ phiên bản 1.16 trở lên."
+      ]
+    },
+    "spongevanilla": {
+      "listingReason": "SpongeVanilla là một triển khai máy chủ lịch sử có kho mã đã lưu trữ và các bản phát hành được bảo tồn.",
+      "lifecycleReason": "Maintainer đánh dấu kho mã này đã lỗi thời và lưu trữ nó; README cho biết phát triển hiện đại tiếp tục trong kho Sponge. Ngày lưu trữ không được xem là ngày dự án ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "starrysky": {
+      "listingReason": "StarrySky được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "steadfast-hybrid": {
+      "listingReason": "Mô tả kho mã xác định đây là máy chủ MCPE đa ngôn ngữ cho các bản giao thức 20–25, nhưng chưa xác minh được README, bản phát hành hay quy trình chạy. Nguồn mã lịch sử riêng biệt vẫn được giữ trong danh sách theo dõi và nêu rõ giới hạn này.",
+      "lifecycleReason": "Commit mã nguồn gần nhất được kiểm tra có ngày 2015-05-17. Phần mô tả hiện có ghi máy chủ chưa hoàn thiện và Bedrock Wiki xếp dự án vào diện đã ngừng phát triển. Không tìm thấy tuyên bố kết thúc dự án từ maintainer.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "steadfast2": {
+      "listingReason": "SteadFast2 được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "synapsenet": {
+      "listingReason": "SynapseNet được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "t-star": {
+      "listingReason": "T-STAR được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "technic-launcher": {
+      "listingReason": "Technic Launcher được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Trang chính thức có trang tải sản phẩm hiện hành cùng tài liệu về ứng dụng dành riêng cho Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "tenet": {
+      "listingReason": "Trang Mohist chính thức ghi nhận việc chuyển kho mã; đích chuyển là kho Tenet máy chủ riêng, có thể sử dụng và có nhánh phiên bản hiện hành.",
+      "lifecycleReason": "Trang Mohist chính thức cho biết cập nhật tạm dừng trong đợt chuyển giao vào tháng 1 năm 2025. Tuy nhiên, dự án TiangongCraft/Tenet nhận chuyển giao vẫn hoạt động độc lập: commit tháng 11 năm 2026 sửa hành vi máy chủ và cập nhật Forge lên 47.4.29. Vòng đời của chủ sở hữu mới được tách biệt với tổ chức Mohist trước đây.",
+      "historyReasons": [
+        "Trang Mohist chính thức cho biết quyền sở hữu và bản quyền được bán vào tháng 1 năm 2025; kho mã được chuyển sang URL hiện chuyển hướng đến TiangongCraft/Tenet."
+      ],
+      "relationshipSummaries": []
+    },
+    "thermos": {
+      "listingReason": "Thermos là fork KCauldron lịch sử riêng, có các bản sửa lỗi và tối ưu hóa được ghi nhận, quy trình build sử dụng được và tuyên bố rõ ràng từ maintainer rằng quá trình phát triển đã kết thúc.",
+      "lifecycleReason": "Maintainer xác nhận rõ Thermos không còn được phát triển. GitHub lưu trữ kho mã vào năm 2019; ngày này không được xem là ngày dự án ngừng phát triển.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Thermos xác định mình là fork KCauldron và ghi lại các bản vá hiệu năng, bảo vệ và Spigot bổ sung cho Minecraft 1.7.10."
+      ]
+    },
+    "tiny-remapper": {
+      "listingReason": "Tiny Remapper được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "travertine": {
+      "listingReason": "Travertine được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã đã được lưu trữ và tài liệu chỉ đề cập các giao thức Minecraft lịch sử; không tìm thấy bản phát hành hay quy trình hỗ trợ hiện hành.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "vanillamine": {
+      "listingReason": "VanillaMine là fork PocketMine-MP có tên riêng, kênh phát hành và triển khai lối chơi vanilla được tài liệu hóa, tương thích Bedrock và tiếp tục hỗ trợ plugin.",
+      "lifecycleReason": "Trang chính thức phát hành VanillaMine 5.49.0 cho Bedrock 1.26.70 vào ngày 9 tháng 12 năm 2026. Tài liệu chính thức mô tả lối chơi vanilla, cách cài đặt và khả năng tương thích với plugin PocketMine-MP 5.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "VanillaMine là fork PocketMine-MP riêng, triển khai tạo thế giới vanilla, mob, redstone và lối chơi Bedrock trong khi vẫn tương thích plugin PMMP 5.",
+        "Trang chính thức mô tả VanillaMine là dự án tiếp nối PocketMine-MP 5 sau khi nhóm ban đầu ngừng cập nhật."
+      ]
+    },
+    "vedrock": {
+      "listingReason": "README chính thức xác định Vedrock là phần mềm máy chủ Bedrock và mô tả cách thiết lập cho nhà phát triển, nhưng chưa có quy trình hoàn chỉnh để chạy máy chủ.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đang hoạt động và kho mã công khai cho thấy có phát triển hoặc phát hành gần đây. Vòng đời này áp dụng cho chính dự án, không áp dụng cho upstream hay các fork.",
+      "historyReasons": [
+        "Đã rà soát vòng đời dựa trên bằng chứng hiện có trong kho mã và mục tương ứng trên Bedrock Wiki."
+      ],
+      "relationshipSummaries": []
+    },
+    "velocity": {
+      "listingReason": "Velocity có kho mã chính công khai, trang dự án chính thức cùng hướng dẫn thiết lập và build cho vai trò proxy riêng.",
+      "lifecycleReason": "Velocity có commit dự án hiện hành và phát hành phiên bản cho các bản Minecraft Java hiện tại.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "viaproxy": {
+      "listingReason": "ViaProxy được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Kho mã ghi nhận hoạt động dự án gần đây cùng bản phát hành hoặc tài liệu hiện hành về vai trò của phần mềm trong Minecraft.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "viaversion": {
+      "listingReason": "ViaVersion có kho mã công khai, hướng dẫn cài đặt chính thức và vai trò riêng là chuyển đổi giao thức trên các nền tảng máy chủ Java được hỗ trợ.",
+      "lifecycleReason": "ViaVersion có commit và bản phát hành hiện hành cho các phiên bản máy chủ Minecraft được hỗ trợ.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "voxelwind": {
+      "listingReason": "Voxelwind được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "Bedrock Wiki ghi dự án là đã ngừng phát triển. README và kho mã vẫn được lưu làm bằng chứng lịch sử. Mốc hoạt động gần đây chỉ là tín hiệu để rà soát, không phải bằng chứng kết luận vòng đời.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "waterfall": {
+      "listingReason": "Waterfall được đưa vào danh mục vì kho mã và tài liệu dự án xác lập vai trò riêng trong hệ sinh thái phần mềm Minecraft. Việc đưa vào danh mục không phụ thuộc độ phổ biến.",
+      "lifecycleReason": "README cho biết dự án không còn hoạt động và nêu một dự án thay thế hoặc kế nhiệm.",
+      "historyReasons": [],
+      "relationshipSummaries": []
+    },
+    "youer": {
+      "listingReason": "Dự án có nguồn chính thức và hướng dẫn sử dụng được xác minh cho vai trò phần mềm máy chủ.",
+      "lifecycleReason": "Kho mã Youer chính có commit hiện hành và tài liệu dự án.",
+      "historyReasons": [],
+      "relationshipSummaries": [
+        "Youer tích hợp hỗ trợ mod NeoForge với các API máy chủ Paper và Purpur."
+      ]
+    }
   }
 }

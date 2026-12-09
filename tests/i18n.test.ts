@@ -63,3 +63,47 @@ test("every software summary has an English source and a distinct Vietnamese tra
     assert.notEqual(vietnameseRecords[record.id].summary, englishRecords[record.id].summary, `${record.id} is translated`);
   }
 });
+
+test("curated detail reasons and relationship summaries are localized for every software record", () => {
+  const recordsDirectory = join(root, "data", "software");
+  const sourceRecords = readdirSync(recordsDirectory).filter((file) => file.endsWith(".json")).map((file) =>
+    JSON.parse(readFileSync(join(recordsDirectory, file), "utf8")) as {
+      id: string;
+      listing: { reason: string };
+      lifecycle: { reason: string; history: { reason: string }[] };
+      relationships: { differenceSummary: string }[];
+    },
+  );
+  const englishRecords = dictionaries.en.recordContent as Record<string, {
+    listingReason: string;
+    lifecycleReason: string;
+    historyReasons: string[];
+    relationshipSummaries: string[];
+  }>;
+  const vietnameseRecords = dictionaries.vi.recordContent as typeof englishRecords;
+  assert.deepEqual(Object.keys(englishRecords).sort(), sourceRecords.map((record) => record.id).sort());
+  assert.deepEqual(Object.keys(vietnameseRecords).sort(), sourceRecords.map((record) => record.id).sort());
+
+  for (const source of sourceRecords) {
+    const en = englishRecords[source.id];
+    const vi = vietnameseRecords[source.id];
+    assert.equal(en.listingReason, source.listing.reason, `${source.id} English listing reason stays canonical`);
+    assert.equal(en.lifecycleReason, source.lifecycle.reason, `${source.id} English lifecycle reason stays canonical`);
+    assert.deepEqual(en.historyReasons, source.lifecycle.history.map((event) => event.reason ?? ""), `${source.id} English history stays canonical`);
+    assert.deepEqual(en.relationshipSummaries, source.relationships.map((relation) => relation.differenceSummary ?? ""), `${source.id} English relationships stay canonical`);
+    for (const [field, sourceValues, translatedValues] of [
+      ["listing reason", [source.listing.reason], [vi.listingReason]],
+      ["lifecycle reason", [source.lifecycle.reason], [vi.lifecycleReason]],
+      ["history reason", source.lifecycle.history.map((event) => event.reason ?? ""), vi.historyReasons],
+      ["relationship summary", source.relationships.map((relation) => relation.differenceSummary ?? ""), vi.relationshipSummaries],
+    ] as const) {
+      assert.equal(translatedValues.length, sourceValues.length, `${source.id} ${field} array shape`);
+      sourceValues.forEach((value, index) => {
+        if (value) {
+          assert.ok(translatedValues[index].trim(), `${source.id} ${field} ${index} is translated`);
+          assert.notEqual(translatedValues[index], value, `${source.id} ${field} ${index} is not left in English`);
+        }
+      });
+    }
+  }
+});

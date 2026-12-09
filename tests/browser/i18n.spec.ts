@@ -55,7 +55,7 @@ test.describe("localized static pages", () => {
   });
 
   test("localized detail, archive, rankings, and refresh routes are directly available", async ({ page }) => {
-    for (const path of ["vi/software/axolotl-pm/", "vi/archive/", "vi/rankings/", "vi/open-data/"]) {
+    for (const path of ["vi/archive/", "vi/rankings/", "vi/open-data/"]) {
       const response = await page.goto(path);
       expect(response?.ok(), path).toBe(true);
       await expect(page.locator("html")).toHaveAttribute("lang", "vi");
@@ -63,5 +63,15 @@ test.describe("localized static pages", () => {
       await page.reload();
       await expect(page.locator("html")).toHaveAttribute("lang", "vi");
     }
+
+    const detail = await page.goto("vi/software/axolotl-pm/");
+    expect(detail?.ok()).toBe(true);
+    await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+    await expect(page.locator(".meta-section[aria-labelledby='listing'] p").nth(1)).toContainText("được đưa vào danh mục");
+    await expect(page.locator("#lifecycle-title + .record-status + p")).toContainText("Tài liệu di chuyển chính thức");
+    await expect(page.locator("section[aria-labelledby='lineage-title'] .ruled-list li p").first()).toContainText("tiếp tục dự án");
+
+    await page.goto("vi/software/paper/");
+    await expect(page.locator("section[aria-labelledby='score-title'] > p").nth(1)).toContainText("Được xếp hạng tạm thời");
   });
 });

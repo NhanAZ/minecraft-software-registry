@@ -12,7 +12,7 @@ import { message, pagePath } from "../../i18n";
 interface Props {
   record?: import("../../lib/data").SourceRecord;
   identities?: Record<string, string>;
-  downstream?: { id: string; name: string; type: string; difference: string }[];
+  downstream?: { id: string; name: string; type: string; relationshipIndex: number }[];
   id?: string;
   locale?: import("../../i18n").Locale;
 }
@@ -20,13 +20,13 @@ interface Props {
 export function getStaticPaths() {
   const records = getRecords();
   const identities = Object.fromEntries(records.map((record) => [record.id, record.name]));
-  const incoming = new Map<string, { id: string; name: string; type: string; difference: string }[]>();
+  const incoming = new Map<string, { id: string; name: string; type: string; relationshipIndex: number }[]>();
   for (const source of records) {
-    for (const relation of source.relationships) {
+    for (const [relationshipIndex, relation] of source.relationships.entries()) {
       const id = relation.target.softwareId;
       if (!id) continue;
       const children = incoming.get(id) ?? [];
-      children.push({ id: source.id, name: source.name, type: relation.type, difference: relation.differenceSummary });
+      children.push({ id: source.id, name: source.name, type: relation.type, relationshipIndex });
       incoming.set(id, children);
     }
   }
@@ -40,8 +40,8 @@ const allRecords = getRecords();
 const record = Astro.props.record ?? allRecords.find((item) => item.id === (Astro.props.id ?? Astro.params.id));
 if (!record) throw new Error(`Software record not found for ${String(Astro.props.id ?? Astro.params.id)}`);
 const identities = Astro.props.identities ?? Object.fromEntries(allRecords.map((item) => [item.id, item.name]));
-const downstream = Astro.props.downstream ?? allRecords.flatMap((source) => source.relationships.flatMap((relation) => relation.target.softwareId === record.id
-  ? [{ id: source.id, name: source.name, type: relation.type, difference: relation.differenceSummary }]
+const downstream = Astro.props.downstream ?? allRecords.flatMap((source) => source.relationships.flatMap((relation, relationshipIndex) => relation.target.softwareId === record.id
+  ? [{ id: source.id, name: source.name, type: relation.type, relationshipIndex }]
   : []));
 const locale = Astro.props.locale === "vi" ? "vi" : "en";
 const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
@@ -142,7 +142,7 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
         <section class="meta-section" aria-labelledby="listing">
           <h3 id="listing">{t("pages.software.listing")}</h3>
           <p><strong>{label(record.listing.level, locale)}</strong></p>
-          <p>{record.listing.reason}</p>
+          <p>{t(`recordContent.${record.id}.listingReason`)}</p>
           <p class="note">{displayDate(record.listing.reviewedAt, locale)} {t("pages.software.reviewed")} {record.listing.policyVersion}. <a href={pagePath(locale, "policies/")}>{record.listing.ruleIds.join(", ")}</a></p>
           {curatedSource && <p><a href={curatedSource}>{t("pages.software.curatedSource")}</a></p>}
         </section>
@@ -152,7 +152,7 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
         <section aria-labelledby="lifecycle-title">
           <h2 id="lifecycle-title">{t("pages.software.lifecycle")}</h2>
           <p class="record-status"><strong>{label(lifecycle.status, locale)}</strong> <span class="note">{t("pages.software.confidence", { level: label(lifecycle.confidence, locale) })}</span></p>
-          <p>{lifecycle.reason}<Citations ids={lifecycle.sourceIds} known={sources} locale={locale} /></p>
+          <p>{t(`recordContent.${record.id}.lifecycleReason`)}<Citations ids={lifecycle.sourceIds} known={sources} locale={locale} /></p>
           <dl class="facts">
             <dt>{t("pages.software.meaningfulActivity")}</dt><dd>{displayDate(lifecycle.lastMeaningfulActivity, locale)}</dd>
             {lifecycle.discontinuedAt && <><dt>{t("pages.software.discontinued")}</dt><dd>{displayDate(lifecycle.discontinuedAt, locale)}</dd></>}
@@ -163,8 +163,8 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
           {lifecycle.history.length > 0 && <>
             <h3>{t("pages.software.history")}</h3>
             <ol class="ruled-list">
-              {lifecycle.history.map((event) => <li><strong>{label(event.event, locale)}</strong> <span class="note">{displayDate(event.date, locale)}</span>
-                <p>{event.reason}<Citations ids={event.sourceIds} known={sources} locale={locale} /></p></li>)}
+              {lifecycle.history.map((event, index) => <li><strong>{label(event.event, locale)}</strong> <span class="note">{displayDate(event.date, locale)}</span>
+                <p>{t(`recordContent.${record.id}.historyReasons.${index}`)}<Citations ids={event.sourceIds} known={sources} locale={locale} /></p></li>)}
             </ol>
           </>}
         </section>
@@ -187,18 +187,18 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
           {record.relationships.length === 0 && downstream.length === 0 && <p>{t("pages.software.noRelationships")}</p>}
           {record.relationships.length > 0 && <>
             <h3>{t("pages.software.outgoing")}</h3>
-            <ul class="ruled-list">{record.relationships.map((relation) => {
+            <ul class="ruled-list">{record.relationships.map((relation, index) => {
               const id = relation.target.softwareId;
               const name = id ? identities[id] : relation.target.url;
               const href = id ? (name ? pagePath(locale, `software/${id}/`) : undefined) : httpsUrl(relation.target.url);
               return <li><strong>{label(relation.type, locale)}</strong> {href ? <a href={href}>{name}</a> : name ?? id}<Citations ids={relation.sourceIds} known={sources} locale={locale} />
-                <p>{relation.differenceSummary}</p></li>;
+                <p>{t(`recordContent.${record.id}.relationshipSummaries.${index}`)}</p></li>;
             })}</ul>
           </>}
           {downstream.length > 0 && <>
             <h3>{t("pages.software.incoming")}</h3>
             <ul class="ruled-list">{downstream.map((relation) =>
-              <li><a href={pagePath(locale, `software/${relation.id}/`)}>{relation.name}</a> <span>{label(relation.type, locale).toLowerCase()} {record.name}</span><p>{relation.difference}</p></li>)}
+              <li><a href={pagePath(locale, `software/${relation.id}/`)}>{relation.name}</a> <span>{label(relation.type, locale).toLowerCase()} {record.name}</span><p>{t(`recordContent.${relation.id}.relationshipSummaries.${relation.relationshipIndex}`)}</p></li>)}
             </ul>
           </>}
         </section>
@@ -233,7 +233,7 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
           {score ? <>
             <p class="record-status"><strong>{score.score !== null ? `${decimal.format(score.score)} / 100` : score.status === "not-applicable" ? t("recordUi.notApplicable") : t("recordUi.scoreWithheld")}</strong>
               <span class="note">{t("pages.software.freshCoverage", { coverage: Math.round(score.coverage * 100) })}</span></p>
-            <p>{score.rankReason}</p>
+            <p>{t(`scoreReasons.${score.status}`, { coverage: Math.round(score.coverage * 100) })}</p>
             <p class="note">{t("pages.software.profile", { profile: score.profile, methodology: score.methodologyVersion, date: displayDate(score.asOf, locale) })}</p>
             {score.components.length > 0 && <TableRegion label={t("pages.software.scoreComponents")}><table class="detail-table">
               <caption class="visually-hidden">{t("pages.software.scoreInputs")}</caption>
@@ -258,8 +258,8 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
                 <h3>{label(source.type, locale)} <code>{source.id}</code></h3>
                 <p>{href ? <a href={href}>{source.url}</a> : source.url}</p>
                 <p class="note">{t("pages.software.checked", { date: displayDate(source.checkedAt, locale) })}</p>
-                <ul>{source.claims.map((claim) => <li>{claim}</li>)}</ul>
-                {source.note && <p class="note">{source.note}</p>}
+                <ul lang="en">{source.claims.map((claim) => <li>{claim}</li>)}</ul>
+                {source.note && <p class="note" lang="en">{source.note}</p>}
               </li>;
             })}
           </ul>
