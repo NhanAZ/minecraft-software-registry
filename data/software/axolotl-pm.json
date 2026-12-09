@@ -21,7 +21,13 @@
     "historical",
     "bedrock"
   ],
-  "sourceAvailability": "source-available",
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "axolotl-pm-license"
+    ]
+  },
   "maturity": "unknown",
   "listing": {
     "level": "independent",
@@ -89,7 +95,16 @@
       "type": "repository",
       "checkedAt": "2026-12-09",
       "claims": [
-        "The public repository identifies Axolotl-PM as Bedrock server software."
+        "The public repository identifies Axolotl-PM as Bedrock server software and labels its license LGPL-3.0."
+      ]
+    },
+    {
+      "id": "axolotl-pm-license",
+      "url": "https://github.com/axolotl-pm/PocketMine-MP/blob/stable/LICENSE",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository includes the GNU Lesser General Public License version 3, matching its LGPL-3.0 declaration."
       ]
     },
     {
