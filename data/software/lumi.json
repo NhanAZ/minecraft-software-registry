@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lumi",
+  "name": "Lumi",
+  "aliases": [],
+  "summary": "A Java server for Minecraft Bedrock Edition, forked from Nukkit-MOT and focused on multiversion support.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "lumi-primary",
+      "lumi-docs",
+      "lumi-downloads"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "docs": {
+      "url": "https://docs.lumi.su/en-US",
+      "sourceId": "lumi-docs"
+    },
+    "downloads": {
+      "url": "https://dl.lumi.su/",
+      "sourceId": "lumi-downloads"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/KoshakMineDEV/Lumi",
+        "role": "primary",
+        "sourceId": "lumi-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "nukkit-mot"
+      },
+      "sourceIds": [
+        "lumi-primary"
+      ],
+      "differenceSummary": "Lumi documents its Nukkit-MOT base and its own protocol coverage and added vanilla features."
+    }
+  ],
+  "sources": [
+    {
+      "id": "lumi-primary",
+      "url": "https://github.com/KoshakMineDEV/Lumi",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository describes Lumi as high-performance extensible Bedrock server software."
+      ]
+    },
+    {
+      "id": "lumi-docs",
+      "url": "https://docs.lumi.su/en-US",
+      "type": "official-docs",
+      "claims": [
+        "The maintainers describe Lumi as a Nukkit replacement and a fork based on Nukkit-MOT.",
+        "The documentation describes multiversion support and added vanilla features."
+      ],
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "lumi-downloads",
+      "url": "https://dl.lumi.su/",
+      "type": "release",
+      "claims": [
+        "The project download site publishes runnable Lumi server JAR builds."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

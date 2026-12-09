@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "magma",
+  "name": "Magma",
+  "aliases": [
+    "Magma-Neo"
+  ],
+  "summary": "A NeoForge hybrid Java server that combines mod support with Bukkit plugin compatibility.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "watchlist",
+    "reason": "Magma-Neo is a credible hybrid-server project, but its official README says installation guidance will follow when a ready release exists; a usable server path is not yet verified.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "unknown",
+    "repositoryState": "public",
+    "sourceIds": [
+      "magma-primary",
+      "magma-docs"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://magmafoundation.org/",
+      "sourceId": "magma-primary"
+    },
+    "docs": {
+      "url": "https://github.com/magmafoundation/magma-site/blob/main/content/docs/index.mdx",
+      "sourceId": "magma-docs"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/magmafoundation/Magma-Neo",
+        "role": "primary",
+        "sourceId": "magma-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "magma-primary",
+      "url": "https://github.com/magmafoundation/Magma-Neo",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official organization describes Magma-Neo as a NeoForge and Spigot hybrid server project."
+      ]
+    },
+    {
+      "id": "magma-docs",
+      "url": "https://github.com/magmafoundation/magma-site/blob/main/content/docs/index.mdx",
+      "type": "official-docs",
+      "claims": [
+        "The project documentation describes Magma as a hybrid server running NeoForge mods and Bukkit plugins.",
+        "The official README says installation guidance will follow once a ready release exists."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

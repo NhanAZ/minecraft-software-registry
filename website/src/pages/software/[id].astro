@@ -14,7 +14,7 @@ const { record } = Astro.props;
 const score = scoreMap.get(record.id) as any;
 const directions = record.compatibility?.directions ?? [];
 const metricValues = snapshot.records[record.id] ?? {};
-const repository = record.links.repositories.find((item: any) => item.role === "primary");
+const repository = (record.links.repositories ?? []).find((item: any) => item.role === "primary");
 const displayMetric = (key: string, format: (value: any) => string = (value) => String(value)) => {
   const metric = metricValues[key];
   return metric?.status === "ok" && metric.value !== null ? format(metric.value) : "Not observed";

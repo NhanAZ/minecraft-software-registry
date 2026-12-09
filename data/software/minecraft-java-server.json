@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "minecraft-java-server",
+  "name": "Minecraft Java Edition Server",
+  "aliases": [
+    "Vanilla Java Server",
+    "Official Java Server"
+  ],
+  "summary": "Mojang's official downloadable server JAR for hosting Minecraft Java Edition multiplayer.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "vanilla-based",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "closed-source",
+  "pricing": "free",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "unknown",
+    "sourceIds": [
+      "minecraft-java-server-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://www.minecraft.net/en-us/download/server",
+      "sourceId": "minecraft-java-server-primary"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "minecraft-java-server-primary",
+      "url": "https://www.minecraft.net/en-us/download/server",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Mojang provides the official Minecraft Java Edition server download.",
+        "The setup instructions explain how to run the downloadable server JAR using Java.",
+        "The official page states that the server software is free to download."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

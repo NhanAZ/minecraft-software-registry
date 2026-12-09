@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "youer",
+  "name": "Youer",
+  "aliases": [],
+  "summary": "A NeoForge hybrid server implementing Paper and Purpur APIs for Minecraft Java Edition.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "youer-primary",
+      "youer-download"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://mohistmc.com/downloadSoftware?project=youer&projectVersion=1.21.1",
+      "sourceId": "youer-download"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/MohistMC/Youer",
+        "role": "primary",
+        "sourceId": "youer-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "extends",
+      "target": {
+        "softwareId": "paper"
+      },
+      "sourceIds": [
+        "youer-primary"
+      ],
+      "differenceSummary": "Youer integrates NeoForge mod support with Paper and Purpur server APIs."
+    }
+  ],
+  "sources": [
+    {
+      "id": "youer-primary",
+      "url": "https://github.com/MohistMC/Youer",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Youer as a NeoForge hybrid server implementing Paper and Purpur APIs.",
+        "The README documents its mod-loader and plugin API integration."
+      ]
+    },
+    {
+      "id": "youer-download",
+      "url": "https://mohistmc.com/downloadSoftware?project=youer&projectVersion=1.21.1",
+      "type": "official-site",
+      "claims": [
+        "The official MohistMC download page provides Youer hybrid server software."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

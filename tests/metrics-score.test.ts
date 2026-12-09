@@ -86,6 +86,17 @@ test("cohorts below the configured size cannot show ordinal ranks", async () => 
   assert.equal(cohort.entries[0].rank, null);
 });
 
+test("records without a GitHub repository are unranked and score as not applicable", async () => {
+  const { record, snapshot } = scoreFixture();
+  const recordWithoutRepository = { ...record, links: {} };
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+  const score = calculateBasicScore(recordWithoutRepository, snapshot, profile, snapshot.asOf);
+  assert.equal(score.status, "not-applicable");
+  assert.equal(score.rankEligible, false);
+  assert.equal(score.score, null);
+  assert.match(score.rankReason, /verified GitHub primary repository/);
+});
+
 test("metric snapshot checksum detects tampering and missing files only bootstrap empty state", async () => {
   const snapshot = makeEmptySnapshot("2026-12-09", ["fixture"]);
   assert.equal(await verifySnapshot(snapshot), true);

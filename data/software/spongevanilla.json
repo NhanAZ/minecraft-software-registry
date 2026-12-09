@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spongevanilla",
+  "name": "SpongeVanilla",
+  "aliases": [],
+  "summary": "A historical standalone SpongeAPI implementation created by patching the Vanilla Java server.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "vanilla-based",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "SpongeVanilla is a documented historical server implementation with an archived source repository and preserved releases.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The maintainers marked this repository obsolete and archived it. Their README says modern development continues in the Sponge repository.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": "2024-02-27",
+    "availability": "available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "spongevanilla-primary",
+      "sponge-docs"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "downloads": {
+      "url": "https://github.com/SpongePowered/SpongeVanilla/releases",
+      "sourceId": "spongevanilla-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/SpongePowered/SpongeVanilla",
+        "role": "primary",
+        "sourceId": "spongevanilla-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "spongevanilla-primary",
+      "url": "https://github.com/SpongePowered/SpongeVanilla",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README describes SpongeVanilla as a standalone implementation of SpongeAPI for Vanilla Minecraft.",
+        "The maintainers marked this repository obsolete and archived it on 2024-02-27.",
+        "The README directs modern-version development to the Sponge repository."
+      ]
+    },
+    {
+      "id": "sponge-docs",
+      "url": "https://docs.spongepowered.org/stable/en/server/getting-started/implementations/spongevanilla.html",
+      "type": "official-docs",
+      "claims": [
+        "The documentation describes SpongeVanilla as a standalone SpongeAPI implementation created by patching the Vanilla Minecraft server."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

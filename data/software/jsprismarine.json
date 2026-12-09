@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "jsprismarine",
+  "name": "JSPrismarine",
+  "aliases": [],
+  "summary": "A TypeScript server for Minecraft Bedrock Edition with documented nightly builds and a source-based run path.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "TypeScript"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "MPL-2.0",
+    "sourceIds": [
+      "jsprismarine-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "jsprismarine-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://jsprismarine.org/",
+      "sourceId": "jsprismarine-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/JSPrismarine/JSPrismarine",
+        "role": "primary",
+        "sourceId": "jsprismarine-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "jsprismarine-primary",
+      "url": "https://github.com/JSPrismarine/JSPrismarine",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes JSPrismarine as a dedicated Minecraft Bedrock server written in TypeScript.",
+        "The README documents nightly builds and a source-based build and run path.",
+        "The repository identifies MPL-2.0 licensing and states that stable releases are not yet available."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

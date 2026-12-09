@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "leaves",
+  "name": "Leaves",
+  "aliases": [],
+  "summary": "A Paper fork focused on fixing selected vanilla gameplay properties, with its own builds and documentation.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "vanilla-based",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "leaves-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://leavesmc.org/",
+      "sourceId": "leaves-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/LeavesMC/Leaves",
+        "role": "primary",
+        "sourceId": "leaves-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "paper"
+      },
+      "sourceIds": [
+        "leaves-primary"
+      ],
+      "differenceSummary": "Leaves identifies itself as a Paper fork that aims to repair vanilla gameplay properties and publishes its own server builds."
+    }
+  ],
+  "sources": [
+    {
+      "id": "leaves-primary",
+      "url": "https://github.com/LeavesMC/Leaves",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Leaves as a Paper fork aimed at repairing broken vanilla properties.",
+        "The README documents server downloads, building, and project documentation."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

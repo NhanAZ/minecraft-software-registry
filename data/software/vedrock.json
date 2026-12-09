@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vedrock",
+  "name": "Vedrock",
+  "aliases": [],
+  "summary": "An early-development Minecraft Bedrock server project written in V.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "V"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "vedrock-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "watchlist",
+    "reason": "The official README identifies Vedrock as Bedrock server software and describes developer setup, but does not yet document a complete runnable-server path.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "unknown",
+    "repositoryState": "public",
+    "sourceIds": [
+      "vedrock-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "docs": {
+      "url": "https://bedrock-v.github.io/vedrock-docs/main.html",
+      "sourceId": "vedrock-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/bedrock-v/Vedrock",
+        "role": "primary",
+        "sourceId": "vedrock-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "vedrock-primary",
+      "url": "https://github.com/bedrock-v/Vedrock",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Vedrock as Minecraft Bedrock server software written in V.",
+        "The README describes the project as early development and documents dependency setup and module use, but not a complete runnable-server path.",
+        "The repository identifies LGPL-3.0 licensing."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

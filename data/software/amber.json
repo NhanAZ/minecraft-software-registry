@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "amber",
+  "name": "Amber",
+  "aliases": [],
+  "summary": "A multiversion Bedrock server fork of PocketMine-MP, maintained within an open-source server ecosystem.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "amber-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "amber-primary",
+      "amber-org"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://github.com/Amber-PM",
+      "sourceId": "amber-org"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/Amber-PM/Amber",
+        "role": "primary",
+        "sourceId": "amber-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "amber-primary"
+      ],
+      "differenceSummary": "Amber identifies itself as a multiversion PocketMine-MP fork and publishes its own protocol and server ecosystem."
+    }
+  ],
+  "sources": [
+    {
+      "id": "amber-primary",
+      "url": "https://github.com/Amber-PM/Amber",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes Amber as lightweight, feature-rich multiversion Bedrock server software.",
+        "The repository identifies LGPL-3.0 licensing."
+      ]
+    },
+    {
+      "id": "amber-org",
+      "url": "https://github.com/Amber-PM",
+      "type": "official-site",
+      "claims": [
+        "The project organization describes Amber as a PocketMine-MP fork and documents its related Bedrock ecosystem."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

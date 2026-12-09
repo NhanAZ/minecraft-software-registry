@@ -110,7 +110,7 @@ async function checkRegistryIntegrity(records: JsonObject[], manifest: JsonObjec
       if (prior && prior !== record.id) failures.push(`identity "${identity}" is shared by ${prior} and ${record.id}`);
       nameOwners.set(identity, record.id);
     }
-    if (!record.editions.includes(record.primaryEdition)) failures.push(`${record.id}: primaryEdition must be in editions`);
+    if (!hasValidPrimaryEdition(record)) failures.push(`${record.id}: primaryEdition must match the listed editions`);
     if (!record.categories.includes(record.primaryCategory)) failures.push(`${record.id}: primaryCategory must be in categories`);
     for (const edition of record.editions) if (!allowedEditions.has(edition)) failures.push(`${record.id}: unknown edition ${edition}`);
     for (const category of record.categories) if (!allowedCategories.has(category)) failures.push(`${record.id}: unknown category ${category}`);
@@ -136,7 +136,7 @@ async function checkRegistryIntegrity(records: JsonObject[], manifest: JsonObjec
         }
       }
     }
-    for (const repository of record.links.repositories) {
+    for (const repository of record.links.repositories ?? []) {
       const parsed = new URL(repository.url);
       let identity = `${parsed.hostname.toLowerCase()}${parsed.pathname.replace(/\/$/, "").replace(/\.git$/, "")}`.toLowerCase();
       if (parsed.hostname.toLowerCase() === "github.com") identity = `github.com${parsed.pathname.replace(/\/$/, "").replace(/\.git$/, "")}`.toLowerCase();
@@ -172,13 +172,19 @@ export function assertNoFailures(failures: string[]): void {
 }
 
 export function getProjectRepository(record: JsonObject): { owner: string; repo: string } | null {
-  const primary = record.links.repositories.find((item: JsonObject) => item.role === "primary");
+  const primary = (record.links.repositories ?? []).find((item: JsonObject) => item.role === "primary");
   if (!primary) return null;
   const url = new URL(primary.url);
   if (url.hostname !== "github.com") return null;
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts.length !== 2 || !/^[A-Za-z0-9_.-]+$/.test(parts[0]) || !/^[A-Za-z0-9_.-]+$/.test(parts[1])) return null;
   return { owner: parts[0], repo: parts[1].replace(/\.git$/, "") };
+}
+
+export function hasValidPrimaryEdition(record: JsonObject): boolean {
+  if (record.primaryEdition !== "multi-edition") return record.editions.includes(record.primaryEdition);
+  const concreteEditions = record.editions.filter((edition: string) => !["unknown", "edition-independent", "multi-edition"].includes(edition));
+  return concreteEditions.length > 1;
 }
 
 export function repositoryUrl(record: JsonObject): string | null {

@@ -4,6 +4,7 @@ import { assertNoFailures, getProjectRepository, loadRegistry, repositoryUrl, re
 import { emptyRecordMetrics, makeEmptySnapshot, sealSnapshot, snapshotPath, verifySnapshot, type MetricSnapshot } from "./lib/metrics.ts";
 import { collectGitHubMetrics, fetchGitHubJson } from "./lib/github.ts";
 import { resolveSiteConfig, sitePath } from "./lib/site.ts";
+import { rotateRepositoryBatch } from "./lib/rotation.ts";
 
 const args = new Set(process.argv.slice(2));
 const modeIndex = process.argv.indexOf("--mode");
@@ -43,7 +44,8 @@ snapshot.errors = [];
 if (mode !== "publish") {
   const due = mode === "full-refresh" || snapshot.lastSuccessfulSync?.slice(0, 10) !== asOf;
   if (due) {
-    for (const { record, repository, source } of repos.slice(0, Math.floor(maxRequests / 2))) {
+    const batch = rotateRepositoryBatch(repos, asOf, Math.floor(maxRequests / 2));
+    for (const { record, repository, source } of batch) {
       const result = await collectGitHubMetrics({
         owner: repository.owner,
         repo: repository.repo,

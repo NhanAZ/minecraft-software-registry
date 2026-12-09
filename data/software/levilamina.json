@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "levilamina",
+  "name": "LeviLamina",
+  "aliases": [
+    "LiteLoaderBDS"
+  ],
+  "summary": "An unofficial Bedrock Dedicated Server mod loader with APIs and development support for C++ mods.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "mod-loader"
+  ],
+  "primaryCategory": "mod-loader",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "loader"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its mod-loader role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "levilamina-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "docs": {
+      "url": "https://docs.levimc.org/LeviLamina/",
+      "sourceId": "levilamina-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/LiteLDev/LeviLamina",
+        "role": "primary",
+        "sourceId": "levilamina-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "levilamina-primary",
+      "url": "https://github.com/LiteLDev/LeviLamina",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes LeviLamina as an unofficial mod loader for Minecraft Bedrock Edition and the Bedrock Dedicated Server.",
+        "The repository documents a public API and support for C++ mod development.",
+        "The project identifies itself as the successor to LiteLoaderBDS."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

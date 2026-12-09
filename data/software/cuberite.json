@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cuberite",
+  "name": "Cuberite",
+  "aliases": [],
+  "summary": "A C++ Minecraft server compatible with Java Edition clients, with a Lua plugin API and documented protocol range.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "C++",
+    "Lua"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "cuberite-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "cuberite-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://cuberite.org/",
+      "sourceId": "cuberite-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/cuberite/cuberite",
+        "role": "primary",
+        "sourceId": "cuberite-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "cuberite-primary",
+      "url": "https://github.com/cuberite/cuberite",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Cuberite as a C++ multiplayer server compatible with Java Edition clients.",
+        "The README documents a Lua plugin API, build instructions, and support for Java client versions 1.8 through 1.12.2.",
+        "The repository identifies Apache License 2.0."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

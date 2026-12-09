@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nukkit-petterim1-edition",
+  "name": "Nukkit PetteriM1 Edition",
+  "aliases": [],
+  "summary": "A Java Bedrock server project publishing versioned builds and protocol compatibility updates.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "nukkit-petterim1-edition-primary",
+      "pm1e-releases"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "downloads": {
+      "url": "https://github.com/PetteriM1/NukkitPetteriM1Edition/releases",
+      "sourceId": "pm1e-releases"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/PetteriM1/NukkitPetteriM1Edition",
+        "role": "primary",
+        "sourceId": "nukkit-petterim1-edition-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "nukkit-petterim1-edition-primary",
+      "url": "https://github.com/PetteriM1/NukkitPetteriM1Edition",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project provides Java server software for Minecraft Bedrock Edition."
+      ]
+    },
+    {
+      "id": "pm1e-releases",
+      "url": "https://github.com/PetteriM1/NukkitPetteriM1Edition/releases",
+      "type": "release",
+      "claims": [
+        "The official releases publish runnable server JAR files and document Bedrock protocol compatibility changes."
+      ],
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

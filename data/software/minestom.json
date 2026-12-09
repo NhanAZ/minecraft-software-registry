@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "minestom",
+  "name": "Minestom",
+  "aliases": [],
+  "summary": "A Java library and API for developers who want to build custom Minecraft server software.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "general-library"
+  ],
+  "primaryCategory": "general-library",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "minestom-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The project has an official source and documents a usable path for its general-library role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "minestom-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://minestom.net/",
+      "sourceId": "minestom-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/Minestom/Minestom",
+        "role": "primary",
+        "sourceId": "minestom-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "minestom-primary",
+      "url": "https://github.com/Minestom/Minestom",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Minestom as a Java library for creating custom Minecraft server software.",
+        "The README documents installing Minestom as a dependency and building an application with its API.",
+        "The repository identifies Apache-2.0 licensing."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

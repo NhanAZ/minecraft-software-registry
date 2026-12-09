@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pumpkin",
+  "name": "Pumpkin",
+  "aliases": [],
+  "summary": "A Rust Minecraft server that allows Java and Bedrock clients to join the same world with official builds.",
+  "editions": [
+    "java",
+    "bedrock"
+  ],
+  "primaryEdition": "multi-edition",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [
+    "cross-play"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "pumpkin-site"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Pumpkin has official source, documentation and downloadable server builds for a distinct multi-edition Rust server implementation.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "pumpkin-primary",
+      "pumpkin-site",
+      "pumpkin-docs"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://pumpkinmc.org/",
+      "sourceId": "pumpkin-site"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/Pumpkin-MC/Pumpkin",
+        "role": "primary",
+        "sourceId": "pumpkin-primary"
+      }
+    ],
+    "docs": {
+      "url": "https://docs.pumpkinmc.org/",
+      "sourceId": "pumpkin-docs"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "pumpkin-primary",
+      "url": "https://github.com/Pumpkin-MC/Pumpkin",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official project repository provides the source for Pumpkin server software."
+      ]
+    },
+    {
+      "id": "pumpkin-site",
+      "url": "https://pumpkinmc.org/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The maintainers describe Pumpkin as a Rust Minecraft server for Java and Bedrock clients.",
+        "The official site describes the project as early development and identifies GPL-3.0 licensing."
+      ]
+    },
+    {
+      "id": "pumpkin-docs",
+      "url": "https://docs.pumpkinmc.org/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official documentation covers setup and Java and Bedrock networking."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

@@ -63,7 +63,7 @@ function deriveInput(component: Component, record: any, snapshot: MetricSnapshot
 }
 
 export function calculateBasicScore(record: any, snapshot: MetricSnapshot, profile: Profile, asOf: string) {
-  const githubPrimary = record.links.repositories.some((item: any) => item.role === "primary" && new URL(item.url).hostname === "github.com");
+  const githubPrimary = (record.links.repositories ?? []).some((item: any) => item.role === "primary" && new URL(item.url).hostname === "github.com");
   if (!githubPrimary) {
     return { softwareId: record.id, profile: profile.profile, methodologyVersion: profile.methodologyVersion, asOf, coverage: 0, status: "not-applicable", score: null, minimum: 0, maximum: 100, rankEligible: false, rankReason: "The basic-v1 profile requires a verified GitHub primary repository.", components: [] };
   }

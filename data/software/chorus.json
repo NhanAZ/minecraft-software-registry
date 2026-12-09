@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "chorus",
+  "name": "Chorus",
+  "aliases": [],
+  "summary": "A Minecraft Bedrock server written in Rust, built on bedrock-rs and Bevy ECS.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "chorus-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "This Rust project has a distinct official repository and build path from the older Kotlin project with the same name.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "chorus-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/bedrock-crustaceans/Chorus",
+        "role": "primary",
+        "sourceId": "chorus-primary"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "chorus-primary",
+      "url": "https://github.com/bedrock-crustaceans/Chorus",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Chorus as Minecraft Bedrock server software written in Rust.",
+        "The README documents a Cargo build path and describes its bedrock-rs and Bevy ECS foundations.",
+        "The repository identifies Apache-2.0 licensing."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

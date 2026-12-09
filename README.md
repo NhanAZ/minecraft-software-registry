@@ -11,11 +11,24 @@ server extensions, and protocol libraries first. It preserves useful historical
 records and distinguishes unknown lifecycle data from unsupported software.
 Popularity is a discovery and activity signal. It is not a measure of quality.
 
-The current seed contains 15 projects with public primary sources across Java
-and Bedrock servers, proxies, protocol tooling, mod loaders, and server
-extensions. Lifecycle status remains `unknown` until editorially reviewed.
-Automated observations are not editorial decisions. No metrics are checked
-into the curated dataset.
+The catalog contains 45 unique records across Java and Bedrock server software,
+proxies, bridges, mod loaders, libraries, and server extensions. Twenty records
+are grouped under Bedrock, 21 under Java, and four cover multiple editions.
+Within the server-software category, 19 records are Bedrock-primary, 13 are
+Java-primary, and one is multi-edition. This is a broad catalog, not an
+exhaustive inventory of every historical fork or tool.
+
+The Bedrock Wiki's Active Software list was used as a discovery checklist; its
+listed projects are represented in the catalog, including Bedrock-specific
+tools. Two candidates across the broader catalog currently use the `watchlist`
+level because their official sources do not yet establish a complete runnable
+server path.
+
+Lifecycle status remains `unknown` until editorially reviewed, except where
+official evidence supports a specific historical status. Automated observations
+are not editorial decisions. Records without a public GitHub primary repository
+remain visible and are marked not applicable for GitHub-based scoring. No
+metrics are checked into the curated dataset.
 
 ## Work locally
 

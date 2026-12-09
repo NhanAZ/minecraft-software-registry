@@ -11,6 +11,11 @@ Pages source, and the `PAGES_ENABLED=true` repository variable enables the
 deploy job. The first manual publish completed on 2026-12-09. Scheduled runs
 and the quarterly Issue workflow still need routine monitoring.
 
+The GitHub collector is capped at 60 API requests per run, or up to 30 primary
+repositories. It rotates the selected batch by UTC date so larger catalogs
+continue receiving observations. Projects without a GitHub primary repository
+stay in the catalog and are not sent to the GitHub collector.
+
 The quarterly workflow has not been manually dispatched in GitHub. Its local
 dry run passed without creating an Issue. The daily schedule is configured to
 catch up if a scheduled check is delayed or missed.
@@ -64,7 +69,9 @@ run CI before publishing.
 ## Regular review
 
 - Review security and dependency alerts, license notices, and Action pins.
-- Check `dist` size and API budgets in workflow summaries.
+- Check `dist` size and API budgets in workflow summaries. The current catalog
+  has 42 GitHub primary repositories, so the normal daily collector takes more
+  than one day to cover every repository.
 - Review candidate items and quarterly audit checklists. Candidates do not
   change editorial records automatically.
 - Confirm Pages, Actions schedules, repository permissions, and custom domain

@@ -26,5 +26,6 @@ Astro uses `BASE_PATH` and `SITE_URL` when provided. The default Actions build
 infers a root or repository path from GitHub context. The same config supports
 local root builds, project sites, and an owner-configured custom domain.
 
-The owner has not enabled GitHub Pages in repository settings. Workflows are
-prepared but have not been run in GitHub from this checkout.
+GitHub Pages is configured to publish through Actions, and the public site has
+been deployed. Repository settings are external state, so verify Pages and
+workflow permissions again after a repository transfer or recreation.

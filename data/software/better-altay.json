@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "better-altay",
+  "name": "BetterAltay",
+  "aliases": [],
+  "summary": "A PHP Bedrock server fork of PocketMine-MP and Altay with its own releases and compatibility changes.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "better-altay-primary"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "better-altay-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "downloads": {
+      "url": "https://github.com/BetterAltayBedrock/BetterAltay/releases",
+      "sourceId": "better-altay-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/BetterAltayBedrock/BetterAltay",
+        "role": "primary",
+        "sourceId": "better-altay-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "better-altay-primary"
+      ],
+      "differenceSummary": "BetterAltay documents its PocketMine-MP lineage and maintains its own server changes and releases."
+    },
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "altay"
+      },
+      "sourceIds": [
+        "better-altay-primary"
+      ],
+      "differenceSummary": "BetterAltay also identifies Altay as an upstream and documents its own compatibility and feature changes."
+    }
+  ],
+  "sources": [
+    {
+      "id": "better-altay-primary",
+      "url": "https://github.com/BetterAltayBedrock/BetterAltay",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README describes BetterAltay as a fork of PocketMine-MP and Altay for Minecraft Bedrock Edition.",
+        "The project documents its own releases and supported Bedrock versions.",
+        "The repository identifies LGPL-3.0 licensing."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

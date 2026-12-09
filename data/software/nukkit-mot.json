@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nukkit-mot",
+  "name": "Nukkit-MOT",
+  "aliases": [],
+  "summary": "A Java Bedrock server fork of Nukkit with multi-version support, NetEase client compatibility, and downloadable builds.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The project has an official source and documents a usable path for its server-software role.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "nukkit-mot-primary"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://mot.dev/",
+      "sourceId": "nukkit-mot-primary"
+    },
+    "downloads": {
+      "url": "https://github.com/MemoriesOfTime/Nukkit-MOT/releases",
+      "sourceId": "nukkit-mot-primary"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/MemoriesOfTime/Nukkit-MOT",
+        "role": "primary",
+        "sourceId": "nukkit-mot-primary"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "cloudburst-nukkit"
+      },
+      "sourceIds": [
+        "nukkit-mot-primary"
+      ],
+      "differenceSummary": "Nukkit-MOT maintains its own multi-version support and NetEase client compatibility on a Nukkit codebase."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nukkit-mot-primary",
+      "url": "https://github.com/MemoriesOfTime/Nukkit-MOT",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project describes Nukkit-MOT as a fork of Nukkit.",
+        "The README documents Java installation, downloadable builds, and running the server.",
+        "The README describes multi-version and NetEase client support."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}
