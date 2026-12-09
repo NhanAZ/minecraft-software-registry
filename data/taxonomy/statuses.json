@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "kind": "statuses",
+  "values": [
+    {"id": "active", "name": "Active", "description": "Recent meaningful project activity or other strong evidence of active development."},
+    {"id": "maintained", "name": "Maintained", "description": "The project is supported or patched when needed, without requiring frequent releases."},
+    {"id": "on-hold", "name": "On hold", "description": "A maintainer has stated that work is temporarily paused."},
+    {"id": "dormant", "name": "Dormant", "description": "A review threshold was passed without sufficient evidence of maintenance or discontinuation."},
+    {"id": "presumed-abandoned", "name": "Presumed abandoned", "description": "A long inactivity threshold and at least two independent additional signals support this provisional conclusion."},
+    {"id": "discontinued", "name": "Discontinued", "description": "A maintainer or equivalent strong evidence confirms the project ended."},
+    {"id": "unknown", "name": "Unknown", "description": "Evidence is insufficient, conflicting, or not yet reviewed."}
+  ]
+}

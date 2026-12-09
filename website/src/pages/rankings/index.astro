@@ -1,0 +1,54 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import StatusTag from "../../components/StatusTag.astro";
+import { getRecords, getScores } from "../../lib/data";
+import { sitePath, readable, displayDate } from "../../lib/urls";
+const records = getRecords();
+const output = getScores();
+const byId = new Map(records.map((record) => [record.id, record]));
+const scores = [...output.scores].sort((a, b) => Number(b.score ?? -1) - Number(a.score ?? -1) || a.softwareId.localeCompare(b.softwareId));
+const eligible = scores.filter((score) => score.rankEligible);
+const coverageLabel = (value: number) => `${Math.round(value * 100)}%`;
+---
+
+<SiteLayout title="Rankings" description="Read versioned Minecraft software activity scores with coverage and eligibility limits.">
+  <section class="page-wrap">
+    <header class="page-intro">
+      <p class="eyebrow">Basic profile {output.methodologyVersion}</p>
+      <h1>Rankings with their limits in view.</h1>
+      <p class="lede">These scores combine observed activity, release recency, GitHub stars and forks, and verified project age. They are not quality, safety, or performance ratings.</p>
+      <p class="quiet-meta">As of {displayDate(output.asOf)}. A cohort needs three fully eligible records before it displays ranks.</p>
+    </header>
+
+    <div class="callout warning">
+      <strong>{eligible.length} records are currently eligible for a cohort rank.</strong>
+      <p>Official ranks require fresh inputs, 100 percent coverage, independent listing, and an active or maintained editorial lifecycle status. Unknown values are not converted to zero.</p>
+      <p><a href={sitePath("scoring/")}>Read the full formula and caveats</a></p>
+    </div>
+
+    <section style="margin-top:2rem" aria-labelledby="score-table-title">
+      <div class="section-heading"><h2 id="score-table-title">Observed score coverage</h2></div>
+      {scores.length > 0 ? <div class="data-table-wrap"><table>
+        <caption class="visually-hidden">Score completeness and rank eligibility for each project.</caption>
+        <thead><tr><th scope="col">Software</th><th scope="col">Category</th><th scope="col">Coverage</th><th scope="col">Score</th><th scope="col">Rank status</th></tr></thead>
+        <tbody>{scores.map((score) => {
+          const record = byId.get(score.softwareId)!;
+          return <tr>
+            <td><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a></td>
+            <td>{readable(record.primaryCategory)}</td>
+            <td>{coverageLabel(score.coverage)}</td>
+            <td>{score.score === null ? "Withheld" : score.score.toFixed(1)}</td>
+            <td>{score.rankEligible ? <StatusTag value="active" label="Rank eligible" /> : score.rankReason}</td>
+          </tr>;
+        })}</tbody>
+      </table></div> : <div class="empty-state"><p>No score records are available yet.</p></div>}
+    </section>
+
+    <section class="prose" style="margin-top:3rem">
+      <h2>What the score measures</h2>
+      <p>The basic profile assigns 45 points to qualifying activity recency, 20 to official release recency, 15 to GitHub stars, 10 to GitHub forks, and 10 to verified project age. Every input has a freshness window and a public explanation.</p>
+      <h2>Why a record can be unranked</h2>
+      <p>A repository without a verified release channel or exact project start date may have incomplete coverage. A project with a complete score can still be excluded from current rankings when its lifecycle is unknown or it is a variant. Category and edition cohorts stay separate.</p>
+    </section>
+  </section>
+</SiteLayout>

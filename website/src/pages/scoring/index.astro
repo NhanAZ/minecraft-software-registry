@@ -1,0 +1,46 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGenerated } from "../../lib/data";
+import { sitePath, displayDate } from "../../lib/urls";
+const scores = getGenerated<any>("rankings/basic-v1.json");
+---
+
+<SiteLayout title="Scoring methodology" description="Read the deterministic basic-v1 activity score formula, inputs, eligibility, and limitations.">
+  <section class="page-wrap prose">
+    <header class="page-intro">
+      <p class="eyebrow">Methodology {scores.methodologyVersion}</p>
+      <h1>A score is an activity index.</h1>
+      <p class="lede">The basic profile combines recent project-specific activity, official release recency, GitHub stars and forks, and verified project age.</p>
+      <p class="quiet-meta">Scores are calculated as of {displayDate(scores.asOf)}. The weights are initial design defaults and are not calibrated against a representative ecosystem dataset.</p>
+    </header>
+
+    <div class="data-table-wrap"><table>
+      <thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Transform</th><th scope="col">Freshness</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qualifying project-specific activity</th><td>45</td><td>Half-life decay, 90 days</td><td>14 days</td></tr>
+        <tr><th scope="row">Official release recency</th><td>20</td><td>Half-life decay, 180 days</td><td>14 days</td></tr>
+        <tr><th scope="row">GitHub stars</th><td>15</td><td>Log normalization, cap 10,000</td><td>3 days</td></tr>
+        <tr><th scope="row">GitHub forks</th><td>10</td><td>Log normalization, cap 2,000</td><td>3 days</td></tr>
+        <tr><th scope="row">Verified project age</th><td>10</td><td>Log normalization, cap 1,826 days</td><td>Curated source review</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Coverage and eligibility</h2>
+    <p>Every input must be present and fresh for 100 percent coverage. At 80 percent or more, the site may show the observed contribution and possible range as provisional. Below that, the score is withheld as insufficient data. Missing values are never silently reweighted or converted to zero.</p>
+    <p>A current rank also requires an independent listing, active or maintained lifecycle, a compatible GitHub profile, fresh inputs, and at least three comparable records in a primary-category and edition cohort. Cross-category or cross-profile global ranks are not created.</p>
+
+    <h2>Formula</h2>
+    <p><code>N(x,c) = min(1, ln(1+x) / ln(1+c))</code> for capped counts. <code>R(d,h) = 2^(-d/h)</code> for elapsed days and a half-life. Future events and negative or non-finite inputs are invalid.</p>
+    <p>Repository push time is not used as meaningful activity. It is displayed as a limited observation only. Forks do not inherit upstream activity or popularity.</p>
+
+    <h2>Known limits</h2>
+    <ul>
+      <li>GitHub visibility favors projects that use GitHub.</li>
+      <li>Stars and forks measure attention, not quality or safety.</li>
+      <li>Release endpoints do not represent every official distribution channel.</li>
+      <li>Project age needs a verified day-precision start date.</li>
+      <li>The current seed has no qualifying activity or project-start observations. No production ranking is expected yet.</li>
+    </ul>
+    <p><a href={sitePath("api/v1/rankings/basic-v1.json")}>Read current score explanations</a>. The profile file is <code>scoring/profiles/basic-v1.json</code> in the source repository.</p>
+  </section>
+</SiteLayout>

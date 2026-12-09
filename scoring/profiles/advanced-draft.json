@@ -1,0 +1,19 @@
+{
+  "profile": "advanced-draft",
+  "methodologyVersion": "draft-0.1.0",
+  "experimental": true,
+  "officialLeaderboard": false,
+  "components": [
+    {"group": "development", "id": "activeWeeks180d", "weight": 10, "cap": 26},
+    {"group": "development", "id": "ownMeaningfulCommits180d", "weight": 10, "normalization": "log-cap-180"},
+    {"group": "development", "id": "activityRecency", "weight": 10, "halfLifeDays": 90},
+    {"group": "development", "id": "activeContributors180d", "weight": 5, "normalization": "log-cap-30"},
+    {"group": "maintenance", "id": "issueResolution", "weight": 10, "minimumSample": 5},
+    {"group": "maintenance", "id": "pullRequestResolution", "weight": 10, "minimumSample": 5},
+    {"group": "maintenance", "id": "releaseRecency", "weight": 10, "halfLifeDays": 180},
+    {"group": "community", "id": "githubStars", "weight": 15, "cap": 10000},
+    {"group": "community", "id": "githubForks", "weight": 10, "cap": 2000},
+    {"group": "longevity", "id": "verifiedAge", "weight": 10, "cap": 1826}
+  ],
+  "limitations": ["No official ranking until maintainers approve coverage and calibration.", "Issue and pull request resolution must use exact cohort semantics or remain missing.", "Own commits must exclude inherited upstream history."]
+}

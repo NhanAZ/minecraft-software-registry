@@ -1,0 +1,60 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import SoftwareCard from "../../components/SoftwareCard.astro";
+import { getRecords, getMetricState } from "../../lib/data";
+import { sitePath, displayDate } from "../../lib/urls";
+const records = getRecords();
+const archived = records.filter((record) => ["discontinued", "presumed-abandoned"].includes(record.lifecycle.status));
+const snapshot = getMetricState();
+---
+
+<SiteLayout title="Software archive" description="Browse discontinued and presumed-abandoned Minecraft software with clear lifecycle evidence.">
+  <section class="page-wrap">
+    <header class="page-intro">
+      <p class="eyebrow">History without a dead label</p>
+      <h1>Software archive</h1>
+      <p class="lede">This view contains discontinued and presumed-abandoned records from the same dataset. Dormant, on-hold, and unknown projects are not treated as discontinued.</p>
+      <p class="quiet-meta">Archive view generated from {records.length} unique records. Last successful metrics sync: {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}.</p>
+    </header>
+    <div class="filter-field" style="max-width:22rem;margin-bottom:1rem">
+      <label for="archive-status">Archive status</label>
+      <select id="archive-status">
+        <option value="archived" selected>Discontinued and presumed abandoned</option>
+        <option value="dormant">Dormant</option>
+        <option value="on-hold">On hold</option>
+        <option value="unknown">Unknown</option>
+        <option value="all">All lifecycle states</option>
+      </select>
+    </div>
+    <div class="software-grid" id="archive-results">
+      {records.map((record) => {
+        const inDefaultArchive = ["discontinued", "presumed-abandoned"].includes(record.lifecycle.status);
+        return <div data-archive-card data-status={record.lifecycle.status} hidden={!inDefaultArchive}><SoftwareCard record={record} stars="" /></div>;
+      })}
+    </div>
+    <div class="empty-state" id="archive-empty" hidden={archived.length !== 0}>
+      <h2>No records currently meet the archive filters</h2>
+      <p>No project in the initial dataset has a reviewed discontinued or presumed-abandoned status. Missing lifecycle evidence remains unknown.</p>
+      <p><a href={sitePath("explore/")}>Browse all records and lifecycle states</a></p>
+    </div>
+    <p class="notice-line" style="margin-top:1.5rem">Automated observations can create review candidates. They do not change canonical lifecycle states.</p>
+  </section>
+  <script>
+    const filter = document.querySelector<HTMLSelectElement>("#archive-status");
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-archive-card]"));
+    const emptyState = document.querySelector<HTMLElement>("#archive-empty");
+    function updateArchive() {
+      const value = filter?.value ?? "archived";
+      let visible = 0;
+      for (const item of items) {
+        const status = item.dataset.status ?? "unknown";
+        const match = value === "all" || value === "archived" && ["discontinued", "presumed-abandoned"].includes(status) || value === status;
+        item.hidden = !match;
+        if (match) visible += 1;
+      }
+      if (emptyState) emptyState.hidden = visible > 0;
+    }
+    filter?.addEventListener("change", updateArchive);
+    updateArchive();
+  </script>
+</SiteLayout>

@@ -1,0 +1,22 @@
+{
+  "profile": "basic-v1",
+  "methodologyVersion": "1.0.0",
+  "experimental": false,
+  "minCoverageForProvisional": 0.8,
+  "requiredCoverage": 1,
+  "minCohortSize": 3,
+  "ttlDays": {
+    "githubStars": 3,
+    "githubForks": 3,
+    "activityAgeDays": 14,
+    "latestReleasePublishedAt": 14,
+    "projectAgeDays": 3650
+  },
+  "components": [
+    {"id": "activityRecency", "weight": 45, "halfLifeDays": 90, "inputMetric": "activityAgeDays"},
+    {"id": "releaseRecency", "weight": 20, "halfLifeDays": 180, "inputMetric": "latestReleasePublishedAt"},
+    {"id": "githubStars", "weight": 15, "cap": 10000, "inputMetric": "githubStars"},
+    {"id": "githubForks", "weight": 10, "cap": 2000, "inputMetric": "githubForks"},
+    {"id": "projectAge", "weight": 10, "cap": 1826, "inputMetric": "projectAgeDays"}
+  ]
+}

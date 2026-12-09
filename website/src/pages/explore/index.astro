@@ -1,0 +1,104 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import SoftwareCard from "../../components/SoftwareCard.astro";
+import { getRecords, getMetricState } from "../../lib/data";
+import { displayDate, readable } from "../../lib/urls";
+
+const records = getRecords();
+const snapshot = getMetricState();
+const starLabel = (id: string) => {
+  const metric = snapshot.records[id]?.githubStars;
+  return metric?.status === "ok" && typeof metric.value === "number" ? String(metric.value) : "";
+};
+const categories = [...new Set(records.flatMap((record) => record.categories))].sort();
+const editions = [...new Set(records.flatMap((record) => record.editions))].sort();
+const statuses = ["active", "maintained", "on-hold", "dormant", "presumed-abandoned", "discontinued", "unknown"];
+---
+
+<SiteLayout title="Explore software" description="Search and filter the Minecraft software directory by edition, category, and lifecycle.">
+  <section class="page-wrap">
+    <header class="page-intro">
+      <p class="eyebrow">Software directory</p>
+      <h1>Explore software</h1>
+      <p class="lede">Search names, aliases, summaries, tags, and languages. Every result links to its evidence and raw record.</p>
+      <p class="quiet-meta">Metrics last synced {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}. Missing numbers do not hide a project.</p>
+    </header>
+
+    <div class="directory-layout">
+      <aside class="filter-panel" aria-labelledby="filter-title">
+        <h2 id="filter-title">Filter the directory</h2>
+        <form id="directory-form" method="get" action="./">
+          <div class="filter-field directory-search">
+            <label for="software-search">Search software</label>
+            <input class="search-input" id="software-search" type="search" name="q" placeholder="Name, alias, or capability" autocomplete="off" />
+          </div>
+          <div class="filter-field">
+            <label for="edition-filter">Edition</label>
+            <select id="edition-filter"><option value="">All editions</option>{editions.map((edition) => <option value={edition}>{readable(edition)}</option>)}</select>
+          </div>
+          <div class="filter-field">
+            <label for="category-filter">Category</label>
+            <select id="category-filter"><option value="">All categories</option>{categories.map((category) => <option value={category}>{readable(category)}</option>)}</select>
+          </div>
+          <div class="filter-field">
+            <label for="status-filter">Development status</label>
+            <select id="status-filter"><option value="">All statuses</option>{statuses.map((status) => <option value={status}>{readable(status)}</option>)}</select>
+          </div>
+          <div class="filter-field">
+            <label for="sort-filter">Sort results</label>
+            <select id="sort-filter"><option value="name">Name, A to Z</option><option value="stars">GitHub stars, when collected</option></select>
+          </div>
+          <ore-button type="submit" color="primary">Apply filters</ore-button>
+        </form>
+      </aside>
+
+      <div>
+        <p id="results-summary" class="results-summary" aria-live="polite">Showing {records.length} unique software records. Search and filters work in this browser.</p>
+        <div class="software-grid" id="software-results">
+          {records.map((record) => <SoftwareCard record={record} stars={starLabel(record.id)} />)}
+        </div>
+        <div class="empty-state" id="empty-results" hidden>
+          <h2>No matching software</h2>
+          <p>Clear a filter or search for another name, alias, category, or language.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#directory-form");
+    const queryInput = document.querySelector<HTMLInputElement>("#software-search");
+    const edition = document.querySelector<HTMLSelectElement>("#edition-filter");
+    const category = document.querySelector<HTMLSelectElement>("#category-filter");
+    const status = document.querySelector<HTMLSelectElement>("#status-filter");
+    const sort = document.querySelector<HTMLSelectElement>("#sort-filter");
+    const summary = document.querySelector<HTMLElement>("#results-summary");
+    const empty = document.querySelector<HTMLElement>("#empty-results");
+    const resultList = document.querySelector<HTMLElement>("#software-results");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-card]"));
+    const params = new URLSearchParams(location.search);
+    if (queryInput) queryInput.value = params.get("q") ?? "";
+
+    function updateResults() {
+      const term = (queryInput?.value ?? "").trim().toLocaleLowerCase();
+      const visible = cards.filter((card) => {
+        const matches = (!term || (card.dataset.search ?? "").includes(term))
+          && (!edition?.value || (card.dataset.editions ?? "").split(" ").includes(edition.value))
+          && (!category?.value || (card.dataset.categories ?? "").split(" ").includes(category.value))
+          && (!status?.value || card.dataset.status === status.value);
+        card.hidden = !matches;
+        return matches;
+      });
+      visible.sort((a, b) => sort?.value === "stars"
+        ? Number(b.dataset.stars || -1) - Number(a.dataset.stars || -1) || (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "")
+        : (a.dataset.name ?? "").localeCompare(b.dataset.name ?? ""));
+      for (const card of visible) resultList?.append(card);
+      if (summary) summary.textContent = `Showing ${visible.length} of ${cards.length} unique software records.`;
+      if (empty) empty.hidden = visible.length !== 0;
+    }
+
+    form?.addEventListener("submit", (event) => event.preventDefault());
+    form?.addEventListener("input", updateResults);
+    form?.addEventListener("change", updateResults);
+    updateResults();
+  </script>
+</SiteLayout>

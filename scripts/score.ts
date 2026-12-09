@@ -1,0 +1,21 @@
+import { writeFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { loadRegistry, assertNoFailures, readJson, registryRoot } from "./lib/registry.ts";
+import { loadSnapshotOrEmpty, snapshotPath } from "./lib/metrics.ts";
+import { calculateBasicScore, buildRankings } from "./lib/score-basic.ts";
+
+const args = process.argv.slice(2);
+const asOfIndex = args.indexOf("--as-of");
+const asOf = asOfIndex >= 0 ? args[asOfIndex + 1] : undefined;
+if (!asOf || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) throw new Error("Provide an explicit UTC date with --as-of YYYY-MM-DD.");
+const { records, failures } = await loadRegistry();
+assertNoFailures(failures);
+const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+const snapshot = await loadSnapshotOrEmpty(snapshotPath(), asOf, records.map((record) => record.id));
+const scores = records.map((record) => calculateBasicScore(record, snapshot, profile, asOf));
+const rankings = buildRankings(scores, records, profile.minCohortSize);
+const output = { profile: profile.profile, methodologyVersion: profile.methodologyVersion, asOf, scores, rankings };
+const target = join(registryRoot, ".generated", "scores.json");
+await mkdir(join(registryRoot, ".generated"), { recursive: true });
+await writeFile(target, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+console.log(JSON.stringify({ asOf, records: scores.length, status: Object.fromEntries(["ranked", "provisional", "insufficient-data", "not-applicable"].map((status) => [status, scores.filter((score) => score.status === status).length])) }, null, 2));

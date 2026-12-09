@@ -1,0 +1,61 @@
+---
+import "../styles/oreui.sanitized.css";
+import "../styles/global.css";
+import { sitePath } from "../lib/urls";
+import { repositoryUrl } from "../lib/data";
+const { title, description } = Astro.props as { title: string; description: string };
+const pageTitle = `${title} | Minecraft Software Registry`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const repoUrl = repositoryUrl();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
+    <title>{pageTitle}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href={sitePath("/")} aria-label="Minecraft Software Registry home">
+          <span class="wordmark-mark" aria-hidden="true">M</span>
+          <span>Minecraft<br /><strong>Software Registry</strong></span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href={sitePath("explore/")}>Explore</a>
+          <a href={sitePath("rankings/")}>Rankings</a>
+          <a href={sitePath("archive/")}>Archive</a>
+          <a href={sitePath("open-data/")}>Open data</a>
+        </nav>
+      </div>
+    </header>
+    <div class="independent-notice" role="note">
+      An independent community registry. Not affiliated with Mojang or Microsoft.
+    </div>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Factual project links and collected observations. No quality rating or official endorsement.</p>
+        <div class="footer-links">
+          <a href={sitePath("about/")}>About and privacy</a>
+          <a href={sitePath("open-data/")}>Schemas and data</a>
+          {repoUrl && <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Contribute</a>}
+        </div>
+      </div>
+    </footer>
+    <script>
+      import "oreui-web/button";
+      import "oreui-web/tag";
+    </script>
+  </body>
+</html>

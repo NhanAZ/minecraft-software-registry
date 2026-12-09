@@ -1,0 +1,23 @@
+{
+  "caseType": "illustrative-editorial-examples",
+  "evidenceIsHypothetical": true,
+  "cases": [
+    {"id": "small-independent-server", "scenario": "A new independent server has zero stars, runs, and has clear official sources.", "expected": "independent-eligible", "ruleIds": ["INC-001", "INC-002", "INC-003", "INC-004"]},
+    {"id": "readme-roadmap-prototype", "scenario": "A prototype has a credible README and roadmap but no demonstrated use path.", "expected": "watchlist", "ruleIds": ["INC-003", "INC-007"]},
+    {"id": "cosmetic-fork", "scenario": "A fork only changes its name, logo, and README.", "expected": "exclude-or-request-changes", "ruleIds": ["FRK-002", "FRK-003"]},
+    {"id": "narrow-useful-feature", "scenario": "A fork has one verified useful feature with narrow impact.", "expected": "variant-or-independent-after-review", "ruleIds": ["FRK-001", "FRK-003"]},
+    {"id": "legacy-protocol-fork", "scenario": "A usable fork maintains a protocol version the upstream dropped, with clear identity.", "expected": "independent-eligible", "ruleIds": ["FRK-001", "FRK-003", "FRK-006"]},
+    {"id": "recognized-successor", "scenario": "A fork succeeds a discontinued upstream and evidence clarifies project continuity.", "expected": "independent-or-same-identity-after-review", "ruleIds": ["IDN-001", "IDN-002", "FRK-004"]},
+    {"id": "popular-clone", "scenario": "A fork has 1,000 stars but no sourced difference from its upstream.", "expected": "exclude", "ruleIds": ["INC-004", "FRK-002", "FRK-003"]},
+    {"id": "closed-source-release", "scenario": "An official closed-source project has a public release and insufficient score metrics.", "expected": "eligible-and-unranked", "ruleIds": ["INC-002", "INC-003", "INC-004"]},
+    {"id": "archived-relocated-repository", "scenario": "An archived repository has an official successor repository with the same project identity.", "expected": "do-not-mark-discontinued-from-archive-alone", "ruleIds": ["IDN-003", "LIF-001"]},
+    {"id": "maintainer-discontinuation", "scenario": "A maintainer clearly announces the end of a project today.", "expected": "discontinued-after-review", "ruleIds": ["LIF-001", "LIF-005"]},
+    {"id": "stable-slow-project", "scenario": "A stable niche tool has no commit for two years but still has verified support in its promised scope.", "expected": "maintained-if-evidence-supports-it", "ruleIds": ["LIF-001", "LIF-006"]},
+    {"id": "one-inactivity-signal", "scenario": "A project is inactive but lacks two independent additional abandonment signals.", "expected": "dormant-or-unknown", "ruleIds": ["LIF-002"]},
+    {"id": "active-downstream", "scenario": "An upstream is discontinued while its downstream fork remains active.", "expected": "independent-lifecycles", "ruleIds": ["LIF-003", "FRK-006"]},
+    {"id": "historical-repository-gone", "scenario": "A vanished historical repository has credible sources establishing identity and purpose.", "expected": "historical-record-eligible", "ruleIds": ["INC-002", "ARC-003"]},
+    {"id": "api-404-or-timeout", "scenario": "A collector receives timeout or 404 for one API request.", "expected": "error-needs-review-preserve-value", "ruleIds": ["IDN-003", "LIF-001", "AUT-003"]},
+    {"id": "continuous-rename", "scenario": "An official rename or transfer preserves project identity.", "expected": "keep-stable-id-update-alias-and-links", "ruleIds": ["IDN-001"]},
+    {"id": "release-after-archive", "scenario": "An archived project later publishes a release.", "expected": "revival-candidate-not-auto-promoted", "ruleIds": ["LIF-005", "LIF-004"]}
+  ]
+}

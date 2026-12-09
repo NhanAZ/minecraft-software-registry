@@ -1,0 +1,54 @@
+import { existsSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
+import { resolve, join, relative } from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = resolve(".");
+const astroCli = join(root, "node_modules", "astro", "bin", "astro.mjs");
+if (!existsSync(astroCli) || !existsSync(join(root, ".generated", "api", "v1", "manifest.json"))) throw new Error("Run pnpm build before pnpm smoke so generated data and Astro are available.");
+const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "registry-smoke";
+const variants = [
+  { name: "root", basePath: "/", output: join(root, ".tmp", "smoke", "root") },
+  { name: "project", basePath: `/${repoName}`, output: join(root, ".tmp", "smoke", "project") },
+];
+for (const variant of variants) {
+  const environment = { ...process.env, BASE_PATH: variant.basePath, DIST_DIR: variant.output };
+  const generated = spawnSync(process.execPath, ["--experimental-strip-types", join(root, "scripts", "generate.ts")], {
+    cwd: root,
+    env: environment,
+    encoding: "utf8",
+    stdio: "inherit",
+  });
+  if (generated.status !== 0) throw new Error(`${variant.name} base-path generation failed with exit ${generated.status}.`);
+  const result = spawnSync(process.execPath, [astroCli, "build", "--root", "website"], {
+    cwd: root,
+    env: environment,
+    encoding: "utf8",
+    stdio: "inherit",
+  });
+  if (result.status !== 0) throw new Error(`${variant.name} base-path build failed with exit ${result.status}.`);
+  const htmlPath = join(variant.output, "index.html");
+  if (!existsSync(htmlPath)) throw new Error(`${variant.name} build did not emit the expected homepage at ${relative(root, htmlPath)}.`);
+  const html = await readFile(htmlPath, "utf8");
+  const expectedPath = variant.basePath === "/" ? "/explore" : `${variant.basePath}/explore`;
+  if (!html.includes(expectedPath) || !html.includes("Minecraft Software Registry")) throw new Error(`${variant.name} homepage is missing its base-aware directory link or project title.`);
+  const files: string[] = [];
+  await walk(variant.output, files);
+  const apiPath = files.find((file) => file.replaceAll("\\", "/").endsWith("/api/v1/manifest.json"));
+  const statePath = files.find((file) => file.replaceAll("\\", "/").endsWith("/api/v1/metrics-state.json"));
+  if (!apiPath || !statePath) throw new Error(`${variant.name} build did not emit the required static JSON API files.`);
+  const manifest = JSON.parse(await readFile(apiPath, "utf8"));
+  if (manifest.build.basePath !== variant.basePath) throw new Error(`${variant.name} generated manifest has the wrong basePath.`);
+  const state = JSON.parse(await readFile(statePath, "utf8"));
+  if (!Array.isArray(state.errors) || !state.integrity?.value) throw new Error(`${variant.name} metrics output is missing schema or integrity metadata.`);
+  if (files.some((file) => /\.(?:woff2?|ttf|otf|jar|exe|zip)$/i.test(file))) throw new Error(`${variant.name} output includes a prohibited font or binary asset.`);
+  console.log(`${variant.name} base-path smoke passed. API manifest=${relative(root, apiPath)}.`);
+}
+
+async function walk(path: string, files: string[]) {
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    const file = join(path, entry.name);
+    if (entry.isDirectory()) await walk(file, files);
+    else files.push(file);
+  }
+}

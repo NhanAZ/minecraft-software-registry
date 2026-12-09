@@ -1,0 +1,49 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGenerated, getRecords } from "../../lib/data";
+import { sitePath, displayDate } from "../../lib/urls";
+const records = getRecords();
+const manifest = getGenerated<any>("manifest.json");
+const { endpoints } = manifest.build;
+---
+
+<SiteLayout title="Open data" description="Access the registry manifest, schemas, software records, observations, scores, and policies as static files.">
+  <section class="page-wrap">
+    <header class="page-intro">
+      <p class="eyebrow">Machine-readable registry</p>
+      <h1>Open data, with provenance.</h1>
+      <p class="lede">The source dataset is versioned in Git. These files are static exports from the latest validated build.</p>
+      <p class="quiet-meta">Dataset {manifest.datasetVersion}. Metrics as of {displayDate(manifest.build.metricsAsOf)}. Source commit {manifest.build.sourceCommit ?? "local build"}.</p>
+    </header>
+
+    <section aria-labelledby="api-title">
+      <div class="section-heading"><h2 id="api-title">Static JSON endpoints</h2></div>
+      <ul class="endpoint-list">
+        <li><strong>Curated and generated manifest</strong><a href={sitePath("api/v1/manifest.json")}><code>{endpoints.manifest}</code></a></li>
+        <li><strong>Compact software index</strong><a href={sitePath("api/v1/index.json")}><code>{endpoints.index}</code></a></li>
+        <li><strong>Search index</strong><a href={sitePath("api/v1/search-index.json")}><code>{endpoints.searchIndex}</code></a></li>
+        <li><strong>Observation snapshot</strong><a href={sitePath("api/v1/metrics-state.json")}><code>{endpoints.metrics}</code></a></li>
+        <li><strong>Basic score explanations</strong><a href={sitePath("api/v1/rankings/basic-v1.json")}><code>{endpoints.rankings}</code></a></li>
+        <li><strong>Unique record statistics</strong><a href={sitePath("api/v1/statistics.json")}><code>{endpoints.statistics}</code></a></li>
+        <li><strong>Review candidates</strong><a href={sitePath("api/v1/review-candidates.json")}><code>{endpoints.reviewCandidates}</code></a></li>
+        <li><strong>Project record template</strong><a href={sitePath("api/v1/software/paper.json")}><code>{endpoints.software}</code></a></li>
+      </ul>
+    </section>
+
+    <section style="margin-top:2.5rem" aria-labelledby="schema-title">
+      <div class="section-heading"><h2 id="schema-title">Schemas and taxonomies</h2></div>
+      <ul class="endpoint-list">
+        {Object.entries(endpoints.schemas).map(([name, url]: [string, any]) => <li><strong>{name}</strong><a href={url}><code>{url}</code></a></li>)}
+        {Object.entries(manifest.taxonomy).map(([name, path]: [string, any]) => <li><strong>{name} taxonomy</strong><a href={sitePath(`/api/v1/taxonomy/${String(path).split("/").pop()}`)}><code>{sitePath(`/api/v1/taxonomy/${String(path).split("/").pop()}`)}</code></a></li>)}
+      </ul>
+    </section>
+
+    <section class="prose" style="margin-top:2.5rem">
+      <h2>Source-of-truth rules</h2>
+      <p>Canonical records are stored once in <code>data/software/</code>. Metrics and scores are generated observations. The website does not offer a dynamic query API and does not call GitHub from the browser.</p>
+      <p>{records.length} unique production records are currently listed. No software binaries or raw API payloads are mirrored here.</p>
+      <p>Dataset reuse licensing has not been confirmed. See <a href={sitePath("about/")}>licensing and governance notes</a> before redistributing this dataset.</p>
+      <p><a href={sitePath("llms.txt")}>Read the concise llms.txt discovery index</a></p>
+    </section>
+  </section>
+</SiteLayout>

@@ -1,0 +1,23 @@
+{
+  "datasetVersion": "0.1.0",
+  "schemaVersion": "1.0.0",
+  "seededAt": "2026-12-09",
+  "basePathConvention": "URLs are relative to the site base path",
+  "records": ["software/geyser.json", "software/paper.json", "software/velocity.json"],
+  "taxonomy": {
+    "editions": "taxonomy/editions.json",
+    "categories": "taxonomy/categories.json",
+    "statuses": "taxonomy/statuses.json",
+    "relationships": "taxonomy/relationships.json"
+  },
+  "policies": "../policies/README.md",
+  "schemas": {
+    "software": "../schemas/software.schema.json",
+    "taxonomy": "../schemas/taxonomy.schema.json",
+    "manifest": "../schemas/manifest.schema.json",
+    "metrics": "../schemas/metrics.schema.json",
+    "score": "../schemas/score.schema.json",
+    "reviewReport": "../schemas/review-report.schema.json"
+  },
+  "stableIds": ["geyser", "paper", "velocity"]
+}

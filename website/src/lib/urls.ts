@@ -1,0 +1,16 @@
+export function sitePath(path: string): string {
+  const base = (import.meta as ImportMeta & { env: { BASE_URL: string } }).env.BASE_URL.replace(/\/$/, "");
+  const clean = `/${path.split("/").filter(Boolean).join("/")}`;
+  return `${base}${clean}`;
+}
+
+export function displayDate(value: string | null | undefined): string {
+  if (!value) return "Not verified";
+  const parsed = new Date(value);
+  if (!Number.isFinite(parsed.valueOf())) return "Not verified";
+  return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(parsed);
+}
+
+export function readable(value: string): string {
+  return value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+}

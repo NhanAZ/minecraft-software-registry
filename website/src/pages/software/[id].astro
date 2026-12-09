@@ -1,0 +1,141 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import StatusTag from "../../components/StatusTag.astro";
+import { getRecords, getMetricState, getScores } from "../../lib/data";
+import { displayDate, readable, sitePath } from "../../lib/urls";
+
+const snapshot = getMetricState();
+const scoreOutput = getScores();
+const scoreMap = new Map(scoreOutput.scores.map((score: any) => [score.softwareId, score]));
+export function getStaticPaths() {
+  return getRecords().map((record) => ({ params: { id: record.id }, props: { record } }));
+}
+const { record } = Astro.props;
+const score = scoreMap.get(record.id) as any;
+const directions = record.compatibility?.directions ?? [];
+const metricValues = snapshot.records[record.id] ?? {};
+const repository = record.links.repositories.find((item: any) => item.role === "primary");
+const displayMetric = (key: string, format: (value: any) => string = (value) => String(value)) => {
+  const metric = metricValues[key];
+  return metric?.status === "ok" && metric.value !== null ? format(metric.value) : "Not observed";
+};
+const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value);
+---
+
+<SiteLayout title={record.name} description={record.summary}>
+  <article class="page-wrap">
+    <header class="page-intro">
+      <p class="eyebrow"><a href={sitePath("explore/")}>Explore software</a> / {readable(record.primaryCategory)}</p>
+      <div class="card-heading">
+        <div>
+          <h1>{record.name}</h1>
+          <p class="lede">{record.summary}</p>
+        </div>
+        <StatusTag value={record.lifecycle.status} />
+      </div>
+      <p class="quiet-meta">Record ID <code>{record.id}</code>. Last reviewed {displayDate(record.lastReviewedAt)}.</p>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section class="detail-section" aria-labelledby="overview-title">
+          <h2 id="overview-title">Overview</h2>
+          <p>{record.listing.reason}</p>
+          <p class="quiet-meta">Listing level <StatusTag value={record.listing.level} />. Reviewed under policy {record.listing.policyVersion}.</p>
+          <div class="hero-actions">
+            {repository && <a class="button-link" href={repository.url} target="_blank" rel="noopener noreferrer">Open primary repository</a>}
+            <a class="button-link secondary" href={sitePath(`/api/v1/software/${record.id}.json`)}>View raw JSON</a>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="lifecycle-title">
+          <h2 id="lifecycle-title">Development lifecycle</h2>
+          <p><StatusTag value={record.lifecycle.status} /> <span>Confidence: {readable(record.lifecycle.confidence)}.</span></p>
+          <p>{record.lifecycle.reason}</p>
+          <dl class="fact-list">
+            <dt>Last meaningful activity</dt><dd>{record.lifecycle.lastMeaningfulActivity ? displayDate(record.lifecycle.lastMeaningfulActivity) : "Not verified"}</dd>
+            <dt>Availability</dt><dd>{readable(record.lifecycle.availability ?? "unknown")}</dd>
+            <dt>Repository state</dt><dd>{readable(record.lifecycle.repositoryState ?? "unknown")}</dd>
+            <dt>Lifecycle review</dt><dd>{displayDate(record.lifecycle.reviewedAt)}</dd>
+          </dl>
+          <p class="quiet-meta">A push timestamp, score, or repository archive flag does not decide lifecycle status.</p>
+          {record.lifecycle.history.length > 0 && <ul class="source-list">{record.lifecycle.history.map((event: any) => <li><strong>{displayDate(event.date)}: {readable(event.event)}</strong><p>{event.reason}</p></li>)}</ul>}
+        </section>
+
+        <section class="detail-section" aria-labelledby="metrics-title">
+          <h2 id="metrics-title">Observed project metrics</h2>
+          <p class="quiet-meta">Latest successful snapshot {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}. A missing value is not zero.</p>
+          <div class="data-table-wrap"><table>
+            <caption class="visually-hidden">Observed metrics with source, status, and observation date.</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Observed</th><th scope="col">Method</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GitHub stars</th><td>{displayMetric("githubStars", numberFormat)}</td><td>{displayDate(metricValues.githubStars?.observedAt)}</td><td>{metricValues.githubStars?.method ?? "No observation"}</td></tr>
+              <tr><th scope="row">GitHub forks</th><td>{displayMetric("githubForks", numberFormat)}</td><td>{displayDate(metricValues.githubForks?.observedAt)}</td><td>{metricValues.githubForks?.method ?? "No observation"}</td></tr>
+              <tr><th scope="row">Latest release</th><td>{displayMetric("latestReleaseTag")}</td><td>{displayDate(metricValues.latestReleaseTag?.observedAt)}</td><td>{metricValues.latestReleaseTag?.method ?? "No observation"}</td></tr>
+              <tr><th scope="row">Repository push time</th><td>{displayMetric("repoPushedAt", displayDate)}</td><td>{displayDate(metricValues.repoPushedAt?.observedAt)}</td><td>Limited proxy only. Not treated as meaningful activity.</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="score-title">
+          <h2 id="score-title">Basic activity score</h2>
+          <p class="quiet-meta">Profile {score.profile}, methodology {score.methodologyVersion}, as of {displayDate(score.asOf)}.</p>
+          {score.status === "ranked" ? <div class="score-range"><strong>{score.score.toFixed(1)} / 100</strong><p>Complete score. {score.rankEligible ? "Eligible for a category and edition cohort." : score.rankReason}</p></div> : <div class="score-range"><strong>Score withheld</strong><p>{Math.round(score.coverage * 100)} percent input coverage. {score.rankReason}</p></div>}
+          <div class="score-bars">
+            {score.components.map((component: any) => <div class="score-row">
+              <span>{readable(component.id)} <small>({component.weight} points)</small></span>
+              <span>{component.status === "ok" ? component.contribution.toFixed(1) : "Unknown"}</span>
+              <div class="score-track" aria-label={`${readable(component.id)} contribution`}><div class="score-fill" style={`width:${component.weight ? Math.min(100, component.contribution / component.weight * 100) : 0}%`}></div></div>
+            </div>)}
+          </div>
+          <p><a href={sitePath("scoring/")}>Read the scoring formula, freshness windows, and limitations</a></p>
+        </section>
+
+        {directions.length > 0 && <section class="detail-section" aria-labelledby="compatibility-title">
+          <h2 id="compatibility-title">Edition direction</h2>
+          <div class="data-table-wrap"><table><thead><tr><th scope="col">Client</th><th scope="col">Server</th><th scope="col">Status</th></tr></thead><tbody>
+            {directions.map((direction: any) => <tr><td>{readable(direction.clientEdition)}</td><td>{readable(direction.serverEdition)}</td><td>{readable(direction.status)}</td></tr>)}
+          </tbody></table></div>
+          <p class="quiet-meta">Compatibility assertions cite sources on this page. Missing versions do not mean unsupported.</p>
+        </section>}
+
+        {record.relationships.length > 0 && <section class="detail-section" aria-labelledby="lineage-title">
+          <h2 id="lineage-title">Lineage and relationships</h2>
+          <ul class="source-list">{record.relationships.map((relation: any) => {
+            const target = relation.target.softwareId ? `/software/${relation.target.softwareId}/` : relation.target.url;
+            const external = Boolean(relation.target.url);
+            return <li><strong>{readable(relation.type)}</strong> <a href={external ? relation.target.url : sitePath(target)} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{relation.target.softwareId ?? relation.target.url}</a><p>{relation.differenceSummary}</p></li>;
+          })}</ul>
+        </section>}
+
+        <section class="detail-section" aria-labelledby="sources-title">
+          <h2 id="sources-title">Evidence and sources</h2>
+          <ul class="source-list">{record.sources.map((source: any) => <li>
+            <strong>{readable(source.type)}. Checked {displayDate(source.checkedAt)}.</strong>
+            <p><a href={source.url} target="_blank" rel="noopener noreferrer">{source.url}</a></p>
+            <ul>{source.claims.map((claim: string) => <li>{claim}</li>)}</ul>
+          </li>)}</ul>
+        </section>
+      </div>
+
+      <aside class="detail-aside" aria-label="Software classification and links">
+        <h2>At a glance</h2>
+        <dl>
+          <dt>Edition</dt><dd>{record.editions.map((item: string) => readable(item)).join(", ")}</dd>
+          <dt>Primary category</dt><dd>{readable(record.primaryCategory)}</dd>
+          <dt>All categories</dt><dd>{record.categories.map((item: string) => readable(item)).join(", ")}</dd>
+          <dt>Delivery</dt><dd>{record.deliveryTypes.map((item: string) => readable(item)).join(", ")}</dd>
+          <dt>Implementation base</dt><dd>{readable(record.implementationBase)}</dd>
+          <dt>Language</dt><dd>{record.languages.length ? record.languages.join(", ") : "Not verified"}</dd>
+          <dt>Source availability</dt><dd>{readable(record.sourceAvailability)}</dd>
+          <dt>License</dt><dd>{record.license?.expression ?? "Not verified"}</dd>
+          <dt>Project start</dt><dd>{record.projectStart?.value ?? "Not verified"}</dd>
+        </dl>
+        <h3 style="margin-top:1.6rem">Official links</h3>
+        <ul class="link-list">
+          {Object.entries(record.links).flatMap(([kind, value]: [string, any]) => Array.isArray(value) ? value.map((link: any) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{readable(kind)} ({readable(link.role)})</a></li>) : value?.url ? [<li><a href={value.url} target="_blank" rel="noopener noreferrer">{readable(kind)}</a></li>] : [])}
+        </ul>
+      </aside>
+    </div>
+  </article>
+</SiteLayout>

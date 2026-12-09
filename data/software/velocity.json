@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "velocity",
+  "name": "Velocity",
+  "aliases": [],
+  "summary": "A Minecraft server proxy with documented server support, scalability, and a proxy API.",
+  "editions": ["java"],
+  "primaryEdition": "java",
+  "categories": ["proxy"],
+  "primaryCategory": "proxy",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["proxy"],
+  "languages": ["Java"],
+  "tags": ["network", "proxy"],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Velocity has a public primary repository, an official project page, and documented setup and build instructions for a distinct proxy role.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["velocity-repository"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {"url": "https://papermc.io/software/velocity", "sourceId": "velocity-repository"},
+    "repositories": [{"url": "https://github.com/PaperMC/Velocity", "role": "primary", "sourceId": "velocity-repository"}],
+    "downloads": {"url": "https://papermc.io/software/velocity", "sourceId": "velocity-repository"}
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "velocity-repository", "url": "https://github.com/PaperMC/Velocity", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes Velocity as a Minecraft server proxy.", "The repository documents proxy goals, supported server implementations, build instructions, and a runnable proxy JAR.", "The repository identifies the project license as GPLv3."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

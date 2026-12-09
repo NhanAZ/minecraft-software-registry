@@ -1,0 +1,42 @@
+name: Suggest Minecraft software
+description: Share a public source for a software candidate or correction.
+title: "Software candidate: "
+body:
+  - type: markdown
+    attributes:
+      value: "Share public evidence. A submission is a lead for maintainer review, not an automatic listing."
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+      description: Include a previous name if identity changed.
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Official project source
+      description: Link a public repository, website, release, or historical source.
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What does it do?
+      description: State the Minecraft software role and edition if known.
+    validations:
+      required: true
+  - type: textarea
+    id: differences
+    attributes:
+      label: Upstream or fork differences
+      description: If it is a fork, link sources for useful differences. Unknown is acceptable.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Other evidence or uncertainty
+      description: Include checked dates, relocation clues, compatibility notes, or known gaps.
+    validations:
+      required: false

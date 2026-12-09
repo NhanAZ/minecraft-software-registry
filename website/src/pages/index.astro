@@ -1,0 +1,73 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SoftwareCard from "../components/SoftwareCard.astro";
+import { getRecords, getGenerated, getMetricState, getScores } from "../lib/data";
+import { sitePath, displayDate } from "../lib/urls";
+
+const records = getRecords();
+const statistics = getGenerated<any>("statistics.json");
+const snapshot = getMetricState();
+const scoring = getScores();
+const metricMap = new Map(records.map((record) => [record.id, snapshot.records[record.id]?.githubStars]));
+const formattedStars = (id: string) => {
+  const metric = metricMap.get(id);
+  return metric?.status === "ok" && typeof metric.value === "number" ? new Intl.NumberFormat("en").format(metric.value) : "";
+};
+const freshLabel = snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "No successful metrics sync yet";
+const unknownCount = statistics.lifecycle.unknown ?? 0;
+---
+
+<SiteLayout title="A field guide to Minecraft software" description="Browse evidence-backed Minecraft server software, proxies, protocol bridges, and historical projects.">
+  <section class="page-wrap">
+    <div class="field-guide hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">A community field guide</p>
+        <h1>Find the software behind your Minecraft stack.</h1>
+        <p class="lede">Browse server software, proxies, protocol bridges, and tools through a compact directory built from public evidence.</p>
+        <p>Every record links to its sources. Unknown information stays visible as unknown. Activity scores describe observations, not software quality.</p>
+        <div class="hero-actions">
+          <ore-button href={sitePath("explore/")} color="primary" variant="hero">Explore software</ore-button>
+          <a class="button-link secondary" href={sitePath("open-data/")}>Read the data</a>
+        </div>
+      </div>
+      <aside class="catalog-note" aria-label="Current snapshot">
+        <strong>{records.length} sourced project records</strong>
+        <p>Initial scope covers Java Edition, Bedrock Edition, proxies, and protocol bridges.</p>
+        <p class="quiet-meta">Last successful metrics sync<br /><time>{freshLabel}</time></p>
+      </aside>
+    </div>
+
+    <div class="stats-strip" aria-label="Registry counts">
+      <div class="stat-cell"><strong>{statistics.uniqueSoftware}</strong><span>unique software records</span></div>
+      <div class="stat-cell"><strong>{unknownCount}</strong><span>lifecycle reviews pending</span></div>
+      <div class="stat-cell"><strong>{statistics.scoreStatus.ranked ?? 0}</strong><span>fully observed score inputs</span></div>
+      <div class="stat-cell"><strong>{statistics.reviewCandidateCount ?? 0}</strong><span>current review candidates</span></div>
+    </div>
+
+    <section aria-labelledby="recent-title">
+      <div class="section-heading">
+        <h2 id="recent-title">Browse the first records</h2>
+        <a href={sitePath("explore/")}>Open the full directory</a>
+      </div>
+      <div class="software-grid">
+        {records.map((record) => <SoftwareCard record={record} stars={formattedStars(record.id)} />)}
+      </div>
+    </section>
+
+    <div class="callout" style="margin-top:2rem">
+      <strong>Snapshot freshness</strong>
+      <p>The lifecycle of {unknownCount} records has not yet been editorially reviewed. Automated metrics will not change these statuses.</p>
+      <p class="quiet-meta">Metrics as of {displayDate(snapshot.asOf)}. Scores use {scoring.methodologyVersion} and only rank complete, eligible cohorts.</p>
+    </div>
+
+    <section style="margin-top:3.5rem" aria-labelledby="paths-title">
+      <div class="section-heading"><h2 id="paths-title">Ways into the registry</h2></div>
+      <div class="software-grid">
+        <article class="software-card"><h3><a href={sitePath("rankings/")}>Understand the rankings</a></h3><p>See the formula, coverage, and reasons a project may not receive an official rank.</p></article>
+        <article class="software-card"><h3><a href={sitePath("archive/")}>Explore project history</a></h3><p>Discontinued projects are preserved. Dormant and unknown are distinct states.</p></article>
+        <article class="software-card"><h3><a href={sitePath("open-data/")}>Use open data</a></h3><p>Read the manifest, schemas, compact index, and per-project JSON.</p></article>
+        <article class="software-card"><h3><a href={sitePath("about/")}>Learn how entries are reviewed</a></h3><p>Policies explain inclusion, lineage, provenance, and project boundaries.</p></article>
+      </div>
+    </section>
+  </section>
+</SiteLayout>

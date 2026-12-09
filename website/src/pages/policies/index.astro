@@ -1,0 +1,16 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGenerated, repositoryUrl } from "../../lib/data";
+import { readable } from "../../lib/urls";
+const manifest = getGenerated<any>("manifest.json");
+const repo = manifest.build.endpoints.repositoryUrl ?? repositoryUrl();
+const policies = ["inclusion", "forks", "identity", "classification", "lifecycle", "archive", "evidence", "review", "automation", "storage", "security"];
+const branch = manifest.build.defaultBranch;
+---
+
+<SiteLayout title="Registry policies" description="Browse the rule sets for inclusion, forks, identities, lifecycle, evidence, automation, storage, and security.">
+  <section class="page-wrap">
+    <header class="page-intro"><p class="eyebrow">Policy version 0.1.0</p><h1>Rules behind the records.</h1><p class="lede">Policies are the canonical editorial rules. CI checks structure and deterministic constraints. Maintainers decide qualitative evidence and listing levels.</p></header>
+    {repo && branch ? <ul class="endpoint-list">{policies.map((policy) => <li><strong>{readable(policy)}</strong><a href={`${repo}/blob/${branch}/policies/${policy}.md`}>{repo}/policies/{policy}.md</a></li>)}</ul> : <div class="empty-state"><h2>Policy source links are not configured</h2><p>See the canonical policy files in the repository's <code>policies/</code> directory after publishing with a GitHub repository context.</p></div>}
+  </section>
+</SiteLayout>

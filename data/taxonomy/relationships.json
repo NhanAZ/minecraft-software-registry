@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "kind": "relationships",
+  "values": [
+    {"id": "fork-of", "name": "Fork of", "description": "A project forked from the target project's source repository."},
+    {"id": "derived-from", "name": "Derived from", "description": "A project is based on the target without a direct repository fork relationship."},
+    {"id": "successor-of", "name": "Successor of", "description": "A distinct project is recognized as succeeding the target."},
+    {"id": "extends", "name": "Extends", "description": "A project adds functionality to the target at runtime or build time."},
+    {"id": "depends-on", "name": "Depends on", "description": "A project requires the target as a dependency."},
+    {"id": "compatible-with", "name": "Compatible with", "description": "A project is documented to work with the target."}
+  ]
+}

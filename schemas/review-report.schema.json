@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.invalid/schemas/review-report.schema.json",
+  "title": "Editorial review report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reviewVersion", "policyVersion", "softwareId", "reviewedCommit", "recommendation", "confidence", "checks", "sources", "missingData", "requestedChanges", "requiresHumanReview", "reviewedAt"],
+  "properties": {
+    "reviewVersion": {"type": "string"},
+    "policyVersion": {"type": "string"},
+    "softwareId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "reviewedCommit": {"type": "string"},
+    "recommendation": {"enum": ["accept-independent", "accept-variant", "accept-watchlist", "accept-historical", "request-changes", "reject", "escalate"]},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "checks": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["ruleId", "result", "evidenceIds", "reason"], "properties": {"ruleId": {"type": "string", "pattern": "^(INC|FRK|IDN|CLS|LIF|ARC|EVD|REV)-[0-9]{3}$"}, "result": {"enum": ["pass", "fail", "uncertain", "not-applicable"]}, "evidenceIds": {"type": "array", "items": {"type": "string"}}, "reason": {"type": "string"}}}},
+    "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "url", "checkedAt"], "properties": {"id": {"type": "string"}, "url": {"type": "string", "format": "uri", "pattern": "^https://"}, "checkedAt": {"type": "string", "format": "date"}}}},
+    "missingData": {"type": "array", "items": {"type": "string"}},
+    "requestedChanges": {"type": "array", "items": {"type": "string"}},
+    "requiresHumanReview": {"const": true},
+    "reviewedAt": {"type": "string", "format": "date-time"}
+  }
+}

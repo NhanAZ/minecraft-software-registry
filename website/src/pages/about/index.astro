@@ -1,0 +1,41 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGenerated, repositoryUrl } from "../../lib/data";
+import { sitePath, displayDate } from "../../lib/urls";
+const manifest = getGenerated<any>("manifest.json");
+const repo = manifest.build.endpoints.repositoryUrl ?? repositoryUrl();
+const branch = manifest.build.defaultBranch;
+---
+
+<SiteLayout title="About the registry" description="Learn about registry scope, evidence, privacy, governance, and licensing status.">
+  <section class="page-wrap prose">
+    <header class="page-intro">
+      <p class="eyebrow">About this project</p>
+      <h1>An independent software reference.</h1>
+      <p class="lede">The registry organizes public, verifiable information about Minecraft software. Its records support discovery and comparison, not endorsement.</p>
+    </header>
+
+    <h2>Scope</h2>
+    <p>The initial focus is Java Edition, Bedrock Edition, server software, proxies, protocol bridges, mod loaders, server extensions, and protocol libraries. Historical projects remain useful references. Plugin, mod, add-on, hosting, public-server, and binary cataloging are out of scope by default.</p>
+
+    <h2>How decisions are made</h2>
+    <p>Each accepted record has stable identity, classification, a public source, and policy references. Forks need a documented user benefit. Lifecycle changes require evidence and a human decision. An unknown state is not unsupported, and an inactive project is not automatically discontinued.</p>
+
+    <h2>Privacy</h2>
+    <p>The static site does not require an account and does not intentionally collect user data. It contains no analytics, advertising, tracking pixels, or browser API token. GitHub and the selected static host may process standard request logs under their own terms.</p>
+
+    <h2>Brand and affiliation</h2>
+    <p>Minecraft is a trademark of Mojang and Microsoft. This is an independent community registry and is not affiliated with, endorsed by, or sponsored by Mojang or Microsoft. The working project name is not a confirmed brand.</p>
+
+    <h2>Licensing status</h2>
+    <p>No code, dataset, or documentation license has been applied. Proposed licenses need owner confirmation and a rights review. A factual link to third-party software does not transfer the software's license or grant rights to its logos and documentation.</p>
+    <p>OreUI is used as an MPL-2.0 dependency. Its bundled Minecraft fonts have an unknown license and are excluded from the published site. The generated output includes OreUI's license notice.</p>
+
+    <h2>Current snapshot</h2>
+    <p>Dataset version {manifest.datasetVersion}. Build generated {displayDate(manifest.build.generatedAt)}. Last successful metrics sync {manifest.build.lastSuccessfulSync ? displayDate(manifest.build.lastSuccessfulSync) : "not yet recorded"}.</p>
+
+    <h2>Contribute</h2>
+    {repo ? <p>Use <a href={`${repo}/issues`} rel="noopener noreferrer">the repository issue tracker</a> for a project lead or correction. {branch && <a href={`${repo}/blob/${branch}/CONTRIBUTING.md`} rel="noopener noreferrer">Read the contribution guide</a>} before submitting a record.</p> : <p>The repository URL has not been configured in this local build. A published GitHub Pages build can expose contribution links from its repository context.</p>}
+    <p><a href={sitePath("open-data/")}>Open the data endpoints</a> or read the <a href={sitePath("scoring/")}>scoring methodology</a>.</p>
+  </section>
+</SiteLayout>

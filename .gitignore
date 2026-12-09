@@ -1,0 +1,15 @@
+node_modules/
+dist/
+website/dist/
+.astro/
+website/.astro/
+.generated/
+.state/
+.tmp/
+website/src/styles/oreui.sanitized.css
+website/src/styles/icons/
+website/public/licenses/OREUI-MPL-2.0.txt
+*.log
+.env
+.env.*
+!.env.example

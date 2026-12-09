@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.invalid/schemas/score.schema.json",
+  "title": "Deterministic score record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["softwareId", "profile", "methodologyVersion", "asOf", "coverage", "status", "score", "minimum", "maximum", "rankEligible", "rankReason", "components"],
+  "properties": {
+    "softwareId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "profile": {"type": "string"},
+    "methodologyVersion": {"type": "string"},
+    "asOf": {"type": "string", "format": "date"},
+    "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"enum": ["ranked", "provisional", "insufficient-data", "not-applicable"]},
+    "score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "minimum": {"type": "number", "minimum": 0, "maximum": 100},
+    "maximum": {"type": "number", "minimum": 0, "maximum": 100},
+    "rankEligible": {"type": "boolean"},
+    "rankReason": {"type": "string"},
+    "components": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "weight", "input", "contribution", "status", "method"], "properties": {"id": {"type": "string"}, "weight": {"type": "number", "minimum": 0}, "input": {"type": ["number", "string", "null"]}, "contribution": {"type": "number", "minimum": 0}, "status": {"enum": ["ok", "missing", "stale", "not-applicable", "invalid"]}, "method": {"type": "string"}, "source": {"type": ["string", "null"]}, "observedAt": {"type": ["string", "null"]}}}}
+  }
+}

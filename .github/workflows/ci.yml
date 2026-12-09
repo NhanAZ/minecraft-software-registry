@@ -1,0 +1,71 @@
+name: Registry CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate registry and static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 24.19.0
+          cache: pnpm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.25.0
+          run_install: false
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile
+
+      - name: Summarize changed registry areas
+        run: pnpm diff:summary
+
+      - name: Lint source scripts
+        run: pnpm lint
+
+      - name: Typecheck application and scripts
+        run: pnpm typecheck
+
+      - name: Validate data, provenance, and policy examples
+        run: pnpm validate:data
+
+      - name: Run deterministic unit and policy tests
+        run: pnpm test
+
+      - name: Confirm sync dry run has no side effects
+        run: pnpm sync -- --dry-run
+
+      - name: Check score determinism at a fixed date
+        run: pnpm score -- --as-of 2026-12-09
+
+      - name: Build static site
+        run: pnpm build
+
+      - name: Enforce output budgets and font policy
+        run: pnpm check:size
+
+      - name: Smoke test root and project base paths
+        run: pnpm smoke

@@ -1,0 +1,125 @@
+name: Sync and publish registry
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Select a bounded publish or observation refresh mode.
+        required: true
+        default: refresh-due
+        type: choice
+        options:
+          - publish
+          - refresh-due
+          - full-refresh
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      REGISTRY_SYNC_MODE: ${{ inputs.mode || 'refresh-due' }}
+    steps:
+      - name: Check out trusted default-branch source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 24.19.0
+          cache: pnpm
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 11.25.0
+          run_install: false
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile
+
+      - name: Find prior successful state artifact
+        id: previous
+        run: node --experimental-strip-types scripts/find-previous-state-run.ts
+
+      - name: Restore prior trusted observation state
+        if: steps.previous.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: registry-state
+          path: .state
+          run-id: ${{ steps.previous.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Resolve Pages site and base path
+        run: node --experimental-strip-types scripts/write-site-env.ts
+
+      - name: Validate curated source before external API access
+        run: pnpm validate:data
+
+      - name: Refresh due observations
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish')
+        run: pnpm sync -- --live --mode "$REGISTRY_SYNC_MODE"
+
+      - name: Typecheck and run offline tests
+        run: pnpm typecheck && pnpm test
+
+      - name: Generate exports and build site
+        run: pnpm build
+
+      - name: Check storage and font policy
+        run: pnpm check:size
+
+      - name: Smoke test root and project paths
+        run: pnpm smoke
+
+      - name: Confirm the source is still the default-branch head
+        run: node --experimental-strip-types scripts/assert-current-commit.ts
+
+      - name: Upload static Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: dist
+
+      - name: Retain latest metrics snapshot for 30 days
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: registry-state
+          path: .state/metrics-state.json
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy the validated Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

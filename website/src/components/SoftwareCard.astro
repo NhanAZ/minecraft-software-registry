@@ -1,0 +1,23 @@
+---
+import StatusTag from "./StatusTag.astro";
+import { readable, sitePath } from "../lib/urls";
+import type { SourceRecord } from "../lib/data";
+const { record, stars } = Astro.props as { record: SourceRecord; stars: string };
+const searchText = [record.name, ...record.aliases, record.summary, ...record.tags, ...record.languages].join(" ").toLowerCase();
+---
+
+<article class="software-card" data-card data-search={searchText} data-name={record.name.toLowerCase()} data-status={record.lifecycle.status} data-editions={record.editions.join(" ")} data-categories={record.categories.join(" ")} data-stars={stars}>
+  <div class="card-heading">
+    <div>
+      <h2><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a></h2>
+      <p class="card-summary">{record.summary}</p>
+    </div>
+    <StatusTag value={record.lifecycle.status} />
+  </div>
+  <div class="card-meta">
+    <span>{readable(record.primaryEdition)}</span>
+    <span>{readable(record.primaryCategory)}</span>
+    {record.languages.slice(0, 2).map((language) => <span>{language}</span>)}
+  </div>
+  {stars ? <p class="quiet-meta">{stars} GitHub stars at last successful observation</p> : <p class="quiet-meta">Popularity metrics not collected</p>}
+</article>

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "kind": "categories",
+  "values": [
+    {"id": "server-software", "name": "Server software", "description": "Software that hosts a Minecraft game server.", "primaryEligible": true},
+    {"id": "proxy", "name": "Proxy", "description": "Software that routes client connections to Minecraft servers.", "primaryEligible": true},
+    {"id": "protocol-bridge", "name": "Protocol bridge", "description": "Software that translates or bridges Minecraft protocol editions.", "primaryEligible": true},
+    {"id": "mod-loader", "name": "Mod loader", "description": "A platform for loading Minecraft modifications.", "primaryEligible": true},
+    {"id": "server-extension", "name": "Server extension", "description": "An extension platform or server-side integration.", "primaryEligible": true},
+    {"id": "protocol-library", "name": "Protocol library", "description": "A reusable library for Minecraft protocol communication.", "primaryEligible": true},
+    {"id": "launcher", "name": "Launcher", "description": "Software that installs, configures, or starts Minecraft.", "primaryEligible": true},
+    {"id": "client", "name": "Client software", "description": "A Minecraft client implementation or client-side software.", "primaryEligible": true},
+    {"id": "management-panel", "name": "Management panel", "description": "Software that manages Minecraft servers.", "primaryEligible": true},
+    {"id": "world-editor", "name": "World editor", "description": "Software that edits Minecraft worlds.", "primaryEligible": true},
+    {"id": "map-renderer", "name": "Map renderer", "description": "Software that renders Minecraft world maps.", "primaryEligible": true},
+    {"id": "monitoring-tool", "name": "Monitoring tool", "description": "Software that monitors Minecraft projects or servers.", "primaryEligible": true},
+    {"id": "developer-tool", "name": "Developer tool", "description": "Software used to build or inspect Minecraft software.", "primaryEligible": true},
+    {"id": "general-library", "name": "General library", "description": "A reusable library for Minecraft-related software.", "primaryEligible": true},
+    {"id": "other", "name": "Other", "description": "A reviewed software category not yet represented above.", "primaryEligible": true}
+  ]
+}

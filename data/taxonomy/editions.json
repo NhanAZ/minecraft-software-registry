@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "kind": "editions",
+  "values": [
+    {"id": "java", "name": "Java Edition", "description": "Minecraft Java Edition clients or servers.", "primaryEligible": true},
+    {"id": "bedrock", "name": "Bedrock Edition", "description": "Minecraft Bedrock Edition clients or servers.", "primaryEligible": true},
+    {"id": "legacy-console", "name": "Legacy console", "description": "Discontinued legacy console editions.", "primaryEligible": true},
+    {"id": "education", "name": "Education Edition", "description": "Minecraft Education Edition software or integrations.", "primaryEligible": true},
+    {"id": "edition-independent", "name": "Edition independent", "description": "A project whose purpose is not tied to one game edition.", "primaryEligible": true},
+    {"id": "multi-edition", "name": "Multiple editions", "description": "A project that directly supports multiple game editions.", "primaryEligible": true},
+    {"id": "unknown", "name": "Unknown", "description": "Edition scope has not been verified.", "primaryEligible": true}
+  ]
+}

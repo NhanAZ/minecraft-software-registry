@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.invalid/schemas/manifest.schema.json",
+  "title": "Curated registry manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["datasetVersion", "schemaVersion", "seededAt", "basePathConvention", "records", "taxonomy", "policies", "schemas", "stableIds"],
+  "properties": {
+    "datasetVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "schemaVersion": {"const": "1.0.0"},
+    "seededAt": {"type": "string", "format": "date"},
+    "basePathConvention": {"const": "URLs are relative to the site base path"},
+    "records": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^software/[a-z0-9]+(?:-[a-z0-9]+)*\\.json$"}
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": ["editions", "categories", "statuses", "relationships"],
+      "additionalProperties": false,
+      "properties": {
+        "editions": {"const": "taxonomy/editions.json"},
+        "categories": {"const": "taxonomy/categories.json"},
+        "statuses": {"const": "taxonomy/statuses.json"},
+        "relationships": {"const": "taxonomy/relationships.json"}
+      }
+    },
+    "policies": {"type": "string", "const": "../policies/README.md"},
+    "schemas": {
+      "type": "object",
+      "required": ["software", "taxonomy", "manifest", "metrics", "score", "reviewReport"],
+      "additionalProperties": false,
+      "properties": {
+        "software": {"const": "../schemas/software.schema.json"},
+        "taxonomy": {"const": "../schemas/taxonomy.schema.json"},
+        "manifest": {"const": "../schemas/manifest.schema.json"},
+        "metrics": {"const": "../schemas/metrics.schema.json"},
+        "score": {"const": "../schemas/score.schema.json"},
+        "reviewReport": {"const": "../schemas/review-report.schema.json"}
+      }
+    },
+    "stableIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceCommit", "generatedAt", "methodologyVersion", "metricsAsOf", "lastSuccessfulSync", "basePath", "siteUrl", "defaultBranch", "endpoints", "checksums"],
+      "properties": {
+        "sourceCommit": {"type": ["string", "null"]},
+        "generatedAt": {"type": "string", "format": "date-time"},
+        "methodologyVersion": {"type": "string"},
+        "metricsAsOf": {"type": "string", "format": "date"},
+        "lastSuccessfulSync": {"type": ["string", "null"], "format": "date-time"},
+        "basePath": {"type": "string"},
+        "siteUrl": {"type": ["string", "null"], "format": "uri"},
+        "defaultBranch": {"type": ["string", "null"]},
+        "endpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["manifest", "index", "searchIndex", "software", "metrics", "rankings", "statistics", "reviewCandidates", "schemas", "repositoryUrl"],
+          "properties": {
+            "manifest": {"type": "string"},
+            "index": {"type": "string"},
+            "searchIndex": {"type": "string"},
+            "software": {"type": "string"},
+            "metrics": {"type": "string"},
+            "rankings": {"type": "string"},
+            "statistics": {"type": "string"},
+            "reviewCandidates": {"type": "string"},
+            "schemas": {"type": "object", "additionalProperties": {"type": "string"}},
+            "repositoryUrl": {"type": ["string", "null"], "format": "uri"}
+          }
+        },
+        "checksums": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sha256", "bytes"],
+            "properties": {
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "bytes": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    }
+  }
+}
