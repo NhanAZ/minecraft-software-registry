@@ -88,7 +88,7 @@ state as an artifact, and deploys GitHub Pages. The quarterly issue workflow
 supports repeated research rounds and checks existing issue markers to avoid
 duplicates. Local quarterly dry-run uses no network write and cannot establish
 the remote repository configuration; remote workflow results are recorded in
-the deployment section below after this revision is pushed.
+the deployment section below.
 
 ## Interface verification
 
@@ -97,8 +97,42 @@ fixes. Search, Bedrock filtering, sorting, pagination, Rankings navigation,
 archive, open-data endpoints, and a software detail page were exercised.
 Tablet navigation was checked at 768px, mobile overflow at 375px, and keyboard
 focus on the skip link. The tested pages had no browser console errors or
-warnings. Public deployment verification is recorded below after the updated
-revision is deployed.
+warnings.
+
+## Public deployment verification
+
+The catalog and ranking revision (`ec82a95b791bfef704dd68b41ef28f7367706475`)
+passed [Registry CI](https://github.com/NhanAZ/minecraft-software-registry/actions/runs/48277089799)
+and was published by the [push deployment](https://github.com/NhanAZ/minecraft-software-registry/actions/runs/48277089677).
+The push run's bounded refresh processed 50 of 139 due repositories in its
+361-of-600-request budget and retained 89 for subsequent refresh. A separate
+[full refresh](https://github.com/NhanAZ/minecraft-software-registry/actions/runs/48277993787)
+then processed all 139 metric-eligible GitHub projects: 1,021 of 1,800 logical
+requests, zero project errors, zero pending projects, and three retained
+history points. Artifact restore and persistence, static export, and Pages
+deployment succeeded.
+
+The published
+[website](https://nhanaz.github.io/minecraft-software-registry/) loaded its
+OreUI stylesheet, page JavaScript, favicon, and icon assets; browser console
+errors and warnings were empty. Live rankings displayed 134 Basic Score, 140
+Popularity, 111 Development Activity, and 72 release-download rows. Trending
+displayed zero rows and explained that seven days of snapshots are required.
+The public archive listed 35 discontinued or presumed-abandoned records; open
+data reported 156 unique records. Search, edition filtering, sorting, page
+navigation, archive, open data, and a software detail were exercised. At 768px
+the navigation wrapped without overlap; at 375px the document stayed within the
+viewport width. Keyboard skip-link focus worked. A live MiNET detail showed
+the latest named human commit as Oct 20, 2026, matching the published metrics
+snapshot. Local and public browser checks had no console errors or warnings.
+
+The daily push refresh, full refresh, and Registry CI have successful remote
+runs. The quarterly issue workflow also had two successful remote runs on the
+preceding published revision; the workflow checks issue markers to avoid
+duplicate quarterly issues while permitting multiple research rounds. Its
+remote behavior was exercised, but it was not separately dispatched for this
+catalog-only revision. GitHub Actions reported an upstream artifact action
+Node 20 deprecation annotation; it did not fail the runs.
 
 ## Validation evidence
 
