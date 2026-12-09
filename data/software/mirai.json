@@ -38,17 +38,18 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
-    "lastMeaningfulActivity": null,
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The latest human-authored default-branch maintenance change found is the 2025-10-10 GitHub Actions update; later default-branch changes through 2026-04-22 are Dependabot updates. The README still calls Mirai under development but not production-ready, while Bedrock Wiki lists it as discontinued. No maintainer statement ending the project was found, so dormant is more precise than discontinued.",
+    "lastMeaningfulActivity": "2025-10-10",
     "discontinuedAt": null,
     "availability": "unknown",
     "repositoryState": "public",
     "sourceIds": [
       "mirai-repository",
       "mirai-wiki-review",
-      "mirai-readme"
+      "mirai-readme",
+      "mirai-activity"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -89,6 +90,15 @@
       "checkedAt": "2026-12-09",
       "claims": [
         "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "mirai-activity",
+      "url": "https://github.com/teampathfinders/mirai/commits/master",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The latest human-authored default-branch commit checked is dated 2025-10-10 and updates GitHub Actions. Subsequent default-branch commits through 2026-04-22 are automated dependency updates."
       ]
     }
   ],

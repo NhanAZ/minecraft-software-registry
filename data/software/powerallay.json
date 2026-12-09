@@ -27,7 +27,7 @@
   "maturity": "alpha",
   "listing": {
     "level": "watchlist",
-    "reason": "PowerAllay is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "reason": "The repository contains an identifiable TypeScript Bedrock server and package scripts for build and start, but its README gives no setup guidance and it has no published releases. It remains on the watchlist until a runnable server path is verified.",
     "ruleIds": [
       "INC-001",
       "INC-002",
@@ -38,17 +38,19 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "Bedrock Wiki says discontinued while the repository received a 2026 push. Current protocol and usable release need verification.",
-    "lastMeaningfulActivity": null,
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The last server-feature commit found on the default branch is dated 2023-07-24. GitHub's recent push timestamp comes from separate Renovate dependency branches; those changes are not merged into the server branch, and no releases are published. Bedrock Wiki lists the project as discontinued, but no maintainer end-of-life date was found.",
+    "lastMeaningfulActivity": "2023-07-24",
     "discontinuedAt": null,
     "availability": "unknown",
     "repositoryState": "public",
     "sourceIds": [
       "powerallay-repository",
       "powerallay-wiki-review",
-      "powerallay-readme"
+      "powerallay-readme",
+      "powerallay-build-path",
+      "powerallay-activity"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -89,6 +91,24 @@
       "checkedAt": "2026-12-09",
       "claims": [
         "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "powerallay-build-path",
+      "url": "https://github.com/PowerAllay/PowerAllay/blob/main/package.json",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The package declares TypeScript build, start, and development scripts and a Bedrock protocol dependency; it does not document a Minecraft version or publish a release."
+      ]
+    },
+    {
+      "id": "powerallay-activity",
+      "url": "https://github.com/PowerAllay/PowerAllay/commits/main",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The latest server-feature changes on the default branch are from July 2023. The 2026 Renovate dependency changes are on separate branches and are not merged into main."
       ]
     }
   ],

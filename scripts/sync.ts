@@ -19,8 +19,13 @@ const repos = registry.records.flatMap((record) => {
   const repository = getProjectRepository(record);
   return repository ? [{ record, repository, source: repositoryUrl(record) as string }] : [];
 });
+const maxRequests = mode === "full-refresh" ? 1_800 : 600;
+const maxRepositoriesPerRun = Math.max(1, Math.floor(maxRequests / 11));
+const maxProjectsThisRun = mode === "publish"
+  ? 0
+  : Math.min(repos.length, mode === "full-refresh" ? maxRepositoriesPerRun : Math.min(50, maxRepositoriesPerRun));
 if (dryRun) {
-  console.log(`Dry run. No network request or file write was performed. Mode=${mode}, GitHub repositories=${repos.length}, planned upper bound=${mode === "publish" ? 0 : Math.min(repos.length * 2, 60)} requests.`);
+  console.log(`Dry run. No network request or file write was performed. Mode=${mode}, GitHub repositories=${repos.length}, maximum projects this run=${maxProjectsThisRun}, planned upper bound=${maxProjectsThisRun * 11}/${maxRequests} requests.`);
   console.log(`Projects without a GitHub primary repository are excluded from this collector. Production records=${registry.records.length}.`);
   process.exit(0);
 }
@@ -29,9 +34,9 @@ const token = process.env.GITHUB_TOKEN;
 const now = new Date();
 const asOf = now.toISOString().slice(0, 10);
 const attemptedAt = now.toISOString();
-const maxRequests = 600;
 let requests = 0;
 let successes = 0;
+let processedProjects = 0;
 let dueProjectCount = 0;
 const newErrors: MetricSnapshot["errors"] = [];
 const snapshot = await restoreSnapshot(registry.records.map((record) => record.id));
@@ -47,8 +52,9 @@ if (mode !== "publish") {
   dueProjectCount = dueRepositories.length;
   // A repository can need up to 11 logical requests (including five pages of recent commits).
   // Bound the batch before starting a project so the request ceiling cannot create partial records.
-  const maxRepositoriesPerRun = Math.max(1, Math.floor(maxRequests / 11));
-  const batchLimit = Math.min(mode === "full-refresh" ? dueRepositories.length : 40, maxRepositoriesPerRun, dueRepositories.length);
+  // 50 daily projects finish a 150-project rotation in three scheduled runs.
+  // Full refresh uses the larger request budget above to cover the whole set.
+  const batchLimit = Math.min(mode === "full-refresh" ? dueRepositories.length : 50, maxRepositoriesPerRun, dueRepositories.length);
   const batch = dueRepositories.slice(0, batchLimit);
   for (const { record, repository, source } of batch) {
       if (requests + 11 > maxRequests) break;
@@ -64,7 +70,11 @@ if (mode !== "publish") {
       requests += result.requestCount;
       snapshot.records[record.id] = result.metrics;
       if (result.repositoryFetched) successes += 1;
+      processedProjects += 1;
       for (const reason of result.errors) newErrors.push({ softwareId: record.id, source, attemptedAt, reason });
+      if (processedProjects % 10 === 0 || processedProjects === batch.length) {
+        console.log(`Progress: ${processedProjects}/${batch.length} projects processed, ${successes} successful, ${requests}/${maxRequests} logical requests, ${newErrors.length} source errors.`);
+      }
       if (result.rateLimited) break;
   }
 }
@@ -156,12 +166,13 @@ function hasDueMetrics(metrics: MetricSnapshot["records"][string] | undefined, n
     githubStars: 3, githubForks: 3, githubSubscribers: 7, githubOpenIssues: 3, githubOpenPullRequests: 3,
     repoCreatedAt: 30, repoPushedAt: 3, repoArchived: 7, repoIsFork: 30,
     latestReleaseTag: 14, latestReleasePublishedAt: 14, latestReleaseDownloads: 14, releaseCount: 30,
-    contributorCount: 30, activityAgeDays: 1, commitsLast90Days: 1, contributorsLast90Days: 1,
+    contributorCount: 30, latestHumanCommitAt: 1, activityAgeDays: 1, commitsLast90Days: 1, contributorsLast90Days: 1,
   };
   return Object.entries(ttlDays).some(([key, ttl]) => {
     const metric = metrics[key];
-    if (!metric || metric.status === "stale" || metric.status === "error" || metric.observedAt === null) return true;
+    if (!metric || metric.status === "stale" || metric.status === "error") return true;
     if (metric.status === "not-applicable") return false;
+    if (metric.observedAt === null) return true;
     const observedAt = Date.parse(metric.observedAt);
     return !Number.isFinite(observedAt) || now.getTime() - observedAt >= ttl * 86_400_000;
   });

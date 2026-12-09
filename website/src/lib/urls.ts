@@ -1,6 +1,7 @@
 export function sitePath(path: string): string {
   const base = (import.meta as ImportMeta & { env: { BASE_URL: string } }).env.BASE_URL.replace(/\/$/, "");
-  const clean = `/${path.split("/").filter(Boolean).join("/")}`;
+  const parts = path.split("/").filter(Boolean);
+  const clean = parts.length === 0 ? "/" : `/${parts.join("/")}${path.endsWith("/") ? "/" : ""}`;
   return `${base}${clean}`;
 }
 

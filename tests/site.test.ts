@@ -12,6 +12,9 @@ test("an explicit project Pages path is used for generated internal links", () =
   const site = resolveSiteConfig({ GITHUB_REPOSITORY: "NhanAZ/minecraft-software-registry", BASE_PATH: "/docs/registry/", SITE_URL: "" });
   assert.equal(site.basePath, "/docs/registry");
   assert.equal(sitePath("api/v1/manifest.json", site.basePath), "/docs/registry/api/v1/manifest.json");
+  assert.equal(sitePath("rankings/", site.basePath), "/docs/registry/rankings/");
+  assert.equal(sitePath("/software/minet/", site.basePath), "/docs/registry/software/minet/");
+  assert.equal(sitePath("favicon.svg", site.basePath), "/docs/registry/favicon.svg");
 });
 
 test("user Pages sites use the root path when BASE_PATH is unset", () => {

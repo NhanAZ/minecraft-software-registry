@@ -33,6 +33,7 @@
             "contributorCount": {"$ref": "#/$defs/metric"},
             "commitsLast90Days": {"$ref": "#/$defs/metric"},
             "contributorsLast90Days": {"$ref": "#/$defs/metric"},
+            "latestHumanCommitAt": {"$ref": "#/$defs/metric"},
             "latestReleaseTag": {"$ref": "#/$defs/metric"},
             "latestReleasePublishedAt": {"$ref": "#/$defs/metric"},
             "activityAgeDays": {"$ref": "#/$defs/metric"}

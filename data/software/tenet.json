@@ -42,16 +42,17 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "low",
-    "reason": "The official Mohist site labels Mohist EOL and says updates are paused after a January 2025 ownership transfer, while the transferred Tenet repository has later activity but no confirmed code maintenance or release. Its latest default-branch commit checked (2026-11-21) only updates download-site links, so that timestamp is not counted as meaningful development. The project lifecycle remains unknown pending a clearer maintainer notice.",
-    "lastMeaningfulActivity": null,
+    "status": "active",
+    "confidence": "high",
+    "reason": "Mohist's official site says updates paused during the January 2025 transfer, but the transferred TiangongCraft/Tenet project is independently active: its November 2026 commits fix server behavior and update Forge to 47.4.29. The new owner's lifecycle is separate from the former Mohist organization.",
+    "lastMeaningfulActivity": "2026-11-21",
     "discontinuedAt": null,
     "availability": "partially-available",
     "repositoryState": "public",
     "sourceIds": [
       "mohist-site",
-      "tenet-repository"
+      "tenet-repository",
+      "tenet-activity"
     ],
     "reviewedAt": "2026-12-09",
     "history": [
@@ -103,7 +104,16 @@
         "The repository's README calls the project Tenet 1.20.1 and identifies it as a Forge hybrid implementing the Bukkit/Spigot API.",
         "GitHub shows project activity through 2026-11-21.",
         "The repository uses GPL-3.0 licensing.",
-        "The latest default-branch commit checked on 2026-12-09 was dated 2026-11-21 and updated project download-site links rather than server code."
+      "The default branch contains server code fixes in November 2026 and a 2026-11-21 update to Forge 47.4.29."
+      ]
+    },
+    {
+      "id": "tenet-activity",
+      "url": "https://github.com/TiangongCraft/Tenet/commits/1.20.1",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Default-branch changes on 2026-11-09 and 2026-11-12 fix installer and server behavior; a 2026-11-21 commit updates Forge to 47.4.29."
       ]
     }
   ],

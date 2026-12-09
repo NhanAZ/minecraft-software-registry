@@ -62,6 +62,38 @@ test("failed or malformed repository responses preserve every prior metric", asy
   assert.equal(malformed.requestCount, 1);
 });
 
+test("collector exposes the exact latest human commit and excludes inherited fork history", async () => {
+  const latestCommitAt = "2026-10-17T22:47:57Z";
+  const collect = (fork: boolean) => {
+    const calls: string[] = [];
+    return collectGitHubMetrics({
+      owner: "example", repo: fork ? "fork" : "project", source, attemptedAt,
+      metrics: emptyRecordMetrics(),
+      requestPage: async (path) => {
+        calls.push(path);
+        if (path === `/repos/example/${fork ? "fork" : "project"}`) return page({ ...repository, fork });
+        if (path.endsWith("/releases?per_page=1")) return page([]);
+        if (path.includes("/search/issues")) return page({ total_count: 0 });
+        if (path.endsWith("/contributors?anon=true&per_page=1")) return page([]);
+        if (path.includes("/commits?since=")) return page([]);
+        if (path.endsWith("/commits?per_page=20")) return page([{ author: { login: "maintainer" }, commit: { author: { date: latestCommitAt } } }]);
+        throw new Error(`Unexpected request: ${path}`);
+      },
+    }).then((result) => ({ result, calls }));
+  };
+
+  const { result, calls } = await collect(false);
+  assert.equal(result.metrics.latestHumanCommitAt.value, latestCommitAt);
+  assert.equal(result.metrics.latestHumanCommitAt.status, "ok");
+  assert.match(result.metrics.latestHumanCommitAt.method, /raw activity observation/);
+  assert.ok(calls.some((path) => path.endsWith("/commits?per_page=20")));
+
+  const forkResult = await collect(true);
+  assert.equal(forkResult.result.metrics.latestHumanCommitAt.status, "not-applicable");
+  assert.match(forkResult.result.metrics.latestHumanCommitAt.reason ?? "", /inherited upstream/);
+  assert.equal(forkResult.calls.some((path) => path.includes("/commits?")), false);
+});
+
 test("GitHub JSON client locks requests to HTTPS API host and rejects invalid payloads", async () => {
   let requested: URL | null = null;
   const body = JSON.stringify({ id: 1 });

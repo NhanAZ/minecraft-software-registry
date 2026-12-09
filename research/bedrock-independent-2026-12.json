@@ -1,0 +1,88 @@
+{
+  "title": "Bedrock software outside the Bedrock Wiki list",
+  "reviewedAt": "2026-12-09",
+  "method": "Checked the catalog's Bedrock and multi-edition server, bridge, administration, permission, launcher, and vendor-hosted software against first-party repository, product, and documentation links. Existing identities link to their catalog records; closed-source projects are included where official product evidence establishes their role. Repository push time alone is not used as a lifecycle verdict.",
+  "entries": [
+    {
+      "name": "AMP",
+      "recordId": "amp",
+      "category": "management-panel",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://cubecoders.com/AMP",
+      "rationale": "CubeCoders' official product site and wiki document a commercial game-server management panel with Minecraft support; closed source is not an exclusion criterion."
+    },
+    {
+      "name": "Axolotl-PM",
+      "recordId": "axolotl-pm",
+      "category": "server-software",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://github.com/axolotl-pm/PocketMine-MP",
+      "rationale": "First-party repository and migration documentation establish a distinct Bedrock server distribution and its relationship to PocketMine-MP."
+    },
+    {
+      "name": "Bedrock Dedicated Server",
+      "recordId": "bedrock-dedicated-server",
+      "category": "server-software",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://www.minecraft.net/en-us/download/server/bedrock",
+      "rationale": "The official Minecraft download page distributes Mojang's Bedrock dedicated server. It is catalogued despite being closed-source."
+    },
+    {
+      "name": "BetterPMMP repositories",
+      "recordId": "betterpmmp",
+      "category": "server-software",
+      "disposition": "needs-verification",
+      "sourceUrl": "https://github.com/jv2w/BetterPMMP",
+      "relatedSourceUrl": "https://github.com/BetterPMMP/Betterpmmp",
+      "rationale": "The older repository is archived and the newer same-name repository has independent recent development, but no verified transfer, ownership, or successor statement links them. The existing record remains unresolved pending identity verification."
+    },
+    {
+      "name": "Crafty Controller",
+      "recordId": "crafty-controller",
+      "category": "management-panel",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://docs.craftycontrol.com/",
+      "rationale": "Official documentation describes a server-management panel with Minecraft server creation and administration; the project supports Bedrock as well as Java."
+    },
+    {
+      "name": "Floodgate",
+      "recordId": "floodgate",
+      "category": "protocol-bridge",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://geysermc.org/wiki/floodgate/",
+      "rationale": "First-party documentation describes Bedrock account authentication support for Java servers through Geyser."
+    },
+    {
+      "name": "Geyser",
+      "recordId": "geyser",
+      "category": "protocol-bridge",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://geysermc.org/",
+      "rationale": "The official project site documents a Bedrock-to-Java protocol translator and supported deployment modes."
+    },
+    {
+      "name": "LuckPerms",
+      "recordId": "luckperms",
+      "category": "permissions-library",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://github.com/LuckPerms/LuckPerms",
+      "rationale": "Project documentation and repository identify a cross-platform permissions plugin/library with a Bedrock server implementation."
+    },
+    {
+      "name": "Minecraft Launcher",
+      "recordId": "minecraft-launcher",
+      "category": "launcher",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://www.minecraft.net/en-us/download",
+      "rationale": "The official Minecraft download and support pages document Microsoft's launcher for Minecraft editions, including Bedrock on supported platforms."
+    },
+    {
+      "name": "VanillaMine",
+      "recordId": "vanillamine",
+      "category": "server-software",
+      "disposition": "accepted-existing-record",
+      "sourceUrl": "https://vanillamine.com/",
+      "rationale": "The project's official site and documentation establish a distinct Bedrock server implementation and migration path."
+    }
+  ]
+}

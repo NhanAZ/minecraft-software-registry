@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nethergames-pocketmine-mp",
+  "name": "NetherGames PocketMine-MP",
+  "aliases": [
+    "NetherGames fork"
+  ],
+  "summary": "A multi-protocol Bedrock server fork of PocketMine-MP with protocol-specific block and item handling.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "bedrock",
+    "fork",
+    "multi-protocol"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "nethergames-repository"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "This PocketMine-MP fork adds multi-protocol Bedrock handling, including protocol-specific block item IDs and translation. Its branch has project-specific code changes, so it is recorded separately from upstream.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "FRK-001",
+      "FRK-003",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The stable branch contains human-authored protocol-specific code fixes dated 2026-12-08. The source list calls the project discontinued, but that label is not treated as a verdict for this independently maintained fork. The NetherGames game service and this software repository are separate lifecycle subjects.",
+    "lastMeaningfulActivity": "2026-12-08",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "nethergames-repository",
+      "nethergames-activity",
+      "nethergames-use",
+      "nethergames-project-linkage",
+      "nethergames-wiki-review",
+      "nethergames-parent"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/NetherGamesMC/PocketMine-MP",
+        "role": "primary",
+        "sourceId": "nethergames-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "nethergames-repository"
+      ],
+      "differenceSummary": "The NetherGames fork adds multi-protocol support and protocol-specific block item handling; its repository identifies pmmp/PocketMine-MP as the parent."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nethergames-repository",
+      "url": "https://github.com/NetherGamesMC/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "GitHub identifies the repository as a multi-protocol Minecraft Bedrock server fork of pmmp/PocketMine-MP.",
+        "The repository identifies LGPL-3.0 licensing."
+      ]
+    },
+    {
+      "id": "nethergames-activity",
+      "url": "https://github.com/NetherGamesMC/PocketMine-MP/commits/stable",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Human-authored commits on 2026-12-08 update protocol-specific block item handling and client-protocol block ID mapping."
+      ]
+    },
+    {
+      "id": "nethergames-use",
+      "url": "https://github.com/NetherGamesMC/plugins/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The NetherGames organization documents use of nethergamesmc/pocketmine-mp as the server image for its own Minecraft games and identifies the supported Bedrock version range."
+      ]
+    },
+    {
+      "id": "nethergames-project-linkage",
+      "url": "https://github.com/NetherGamesMC/PocketMine-MP/blob/stable/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README's latest-release badge links to axolotl-pm/PocketMine-MP. This link is recorded as a distribution relationship signal and is not treated as proof that the repositories are the same project."
+      ]
+    },
+    {
+      "id": "nethergames-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists the NetherGames PocketMine-MP fork in its discontinued software section."
+      ]
+    },
+    {
+      "id": "nethergames-parent",
+      "url": "https://github.com/pmmp/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The fork's parent PocketMine-MP repository is archived and its maintainers ended official updates; this lifecycle state is not inherited by the NetherGames fork."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

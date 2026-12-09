@@ -8,10 +8,10 @@
     "discontinued": 83
   },
   "dispositions": {
-    "accepted": 75,
-    "merged": 8,
-    "rejected": 2,
-    "needs-verification": 17
+    "accepted": 85,
+    "merged": 9,
+    "rejected": 7,
+    "needs-verification": 1
   },
   "method": "Every Active and Discontinued row was checked against repository metadata and the available README. Repository push dates are discovery signals only. Forks require project-specific changes, moved projects are mapped to destinations where verified, and unresolved identity or lifecycle conflicts remain explicit.",
   "entries": [
@@ -333,9 +333,9 @@
       "parentUrl": null,
       "lastPushedAt": "2017-11-23T10:49:02Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "README describes copied generator/features and does not establish a distinct maintained product."
+      "disposition": "accepted",
+      "recordId": "atmospe",
+      "rationale": "The README identifies an edited PocketMine-MP server with modified generator and additional biomes; the CircleCI artifact path supports its historical software identity."
     },
     {
       "name": "BDSX",
@@ -431,9 +431,9 @@
       "parentUrl": null,
       "lastPushedAt": "2017-06-06T10:08:49Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "README mirrors Cenisys documentation and separate project changes were not established."
+      "disposition": "merged",
+      "recordId": "cenisys",
+      "rationale": "The README explicitly identifies this GitHub repository as a mirror of canonical Cenisys on GitLab and directs contributions there."
     },
     {
       "name": "Chorus",
@@ -515,9 +515,9 @@
       "parentUrl": null,
       "lastPushedAt": "2021-09-11T16:08:13Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
+      "disposition": "rejected",
       "recordId": null,
-      "rationale": "README names Anarchy-BE as the moved destination, but that destination did not resolve in this review."
+      "rationale": "README says the project is not playable and moved to Anarchy-BE; the named destination did not resolve, so no distinct usable software record can be supported."
     },
     {
       "name": "DirtServer",
@@ -543,9 +543,9 @@
       "parentUrl": null,
       "lastPushedAt": "2018-08-05T08:21:15Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "No informative README or usable build/release path was verified."
+      "disposition": "accepted",
+      "recordId": "dragmine",
+      "rationale": "Composer project, start.sh, Bedrock server description, and published 1.3-dev release establish a distinct historical server."
     },
     {
       "name": "Dragonet-Legacy",
@@ -683,9 +683,9 @@
       "parentUrl": "https://github.com/PocketMine/PocketMine-MP",
       "lastPushedAt": "2015-12-29T02:28:02Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
+      "disposition": "rejected",
       "recordId": null,
-      "rationale": "README does not document a project-specific purpose or usable path."
+      "rationale": "Repository is a PocketMine fork with copied upstream documentation and no verified project-specific feature set or release path."
     },
     {
       "name": "Genisys",
@@ -921,9 +921,9 @@
       "parentUrl": null,
       "lastPushedAt": "2017-03-31T11:30:59Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
+      "disposition": "rejected",
       "recordId": null,
-      "rationale": "README is uninformative and a usable release/build path was not verified."
+      "rationale": "Repository describes unfinished uploading and has no usable project documentation, release, or distinct runnable product evidence."
     },
     {
       "name": "MineJS",
@@ -949,9 +949,9 @@
       "parentUrl": null,
       "lastPushedAt": "2026-10-21T22:26:59Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "Recent repository activity conflicts with the wiki lifecycle label or README maturity. A push alone is not evidence of resumed support."
+      "disposition": "accepted",
+      "recordId": "minet",
+      "rationale": "Official repository code and first-party client authentication documentation demonstrate active server implementation work in 2026; its fork lifecycle is reviewed independently of the wiki label."
     },
     {
       "name": "MineTurtle",
@@ -977,9 +977,9 @@
       "parentUrl": null,
       "lastPushedAt": "2026-04-22T21:50:48Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "Recent repository activity conflicts with the wiki lifecycle label or README maturity. A push alone is not evidence of resumed support."
+      "disposition": "accepted",
+      "recordId": "mirai",
+      "rationale": "The Bedrock server identity is explicit. It is not production-ready and has no current feature work; catalogued as dormant rather than omitted or called discontinued."
     },
     {
       "name": "NekoMine-MP",
@@ -1005,9 +1005,9 @@
       "parentUrl": "https://github.com/pmmp/PocketMine-MP",
       "lastPushedAt": "2026-12-08T11:12:24Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "Recent fork activity is visible, but project-specific changes are not documented enough for separate inclusion."
+      "disposition": "accepted",
+      "recordId": "nethergames-pocketmine-mp",
+      "rationale": "The stable branch contains project-specific protocol code changes and NetherGames documents using this server in its own server image; fork policy supports a separate record."
     },
     {
       "name": "NetherServ",
@@ -1019,9 +1019,9 @@
       "parentUrl": null,
       "lastPushedAt": "2021-07-22T03:42:58Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "No informative README or current project identity was verified."
+      "disposition": "accepted",
+      "recordId": "netherserv",
+      "rationale": "The repository contains a distinct .NET MCPE server project, WinForms application, RakNet code, and a .NET Framework project file; retained as historical watchlist software."
     },
     {
       "name": "Netrex",
@@ -1075,9 +1075,9 @@
       "parentUrl": null,
       "lastPushedAt": "2026-10-06T05:17:15Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "Recent repository activity conflicts with the wiki lifecycle label or README maturity. A push alone is not evidence of resumed support."
+      "disposition": "accepted",
+      "recordId": "numerous-alpaca",
+      "rationale": "README documents a runnable JavaScript Bedrock test server and explicit Pocket Edition 0.14.3 compatibility; later CI-only pushes do not establish renewed development."
     },
     {
       "name": "OpenTouch",
@@ -1187,9 +1187,9 @@
       "parentUrl": null,
       "lastPushedAt": "2026-12-08T00:31:39Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "Recent repository activity conflicts with the wiki lifecycle label or README maturity. A push alone is not evidence of resumed support."
+      "disposition": "accepted",
+      "recordId": "powerallay",
+      "rationale": "Package scripts and TypeScript server source establish a separate runnable project identity; recent repository pushes are dependency automation rather than revived server development."
     },
     {
       "name": "PowerNukkit",
@@ -1285,9 +1285,9 @@
       "parentUrl": null,
       "lastPushedAt": "2017-06-29T08:49:20Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
+      "disposition": "rejected",
       "recordId": null,
-      "rationale": "Repository and README were inspected. Evidence does not resolve a distinct usable identity or lifecycle, so this candidate remains visible for review."
+      "rationale": "The repository provides copied PocketMine documentation but no distinct implementation evidence or product identity beyond upstream."
     },
     {
       "name": "Specter",
@@ -1313,9 +1313,9 @@
       "parentUrl": null,
       "lastPushedAt": "2014-03-01T10:17:31Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "No informative README or usable historical release/build path was verified."
+      "disposition": "accepted",
+      "recordId": "spidermine",
+      "rationale": "Android manifest and Java server, world, and networking code establish a distinct historical application; no release or reusable license was found, so it remains watchlist."
     },
     {
       "name": "StarrySky",
@@ -1341,9 +1341,9 @@
       "parentUrl": null,
       "lastPushedAt": "2015-05-17T16:18:10Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
-      "recordId": null,
-      "rationale": "No informative README or usable project boundary was verified."
+      "disposition": "accepted",
+      "recordId": "steadfast-hybrid",
+      "rationale": "Repository description identifies a polyglot MCPE server targeting protocols 20–25 and PHP source exists; incomplete project with no README or release is retained on watchlist."
     },
     {
       "name": "SteadFast2",
@@ -1369,9 +1369,9 @@
       "parentUrl": null,
       "lastPushedAt": "2024-06-20T18:20:18Z",
       "readmeReviewed": true,
-      "disposition": "needs-verification",
+      "disposition": "rejected",
       "recordId": null,
-      "rationale": "No informative README or usable release/build path was verified."
+      "rationale": "Inspected repository did not establish a Bedrock server product or usable release/build path within the inclusion policy."
     },
     {
       "name": "SynapseNet",
@@ -1427,7 +1427,7 @@
       "readmeReviewed": true,
       "disposition": "needs-verification",
       "recordId": null,
-      "rationale": "README only says the project moved. The destination and continuity remain unresolved."
+      "rationale": "The Turanic README points to TuranicTeam/Altay, which exists and describes an Altay continuation. Its lineage to the catalogued altayofficial/Altay project is not established, so the records are not conflated."
     },
     {
       "name": "voxelwind",

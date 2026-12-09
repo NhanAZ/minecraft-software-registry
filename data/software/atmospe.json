@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "atmospe",
+  "name": "AtmosPE",
+  "aliases": [],
+  "summary": "A PocketMine-MP-derived Bedrock server with a modified world generator and historical .phar builds.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "bedrock",
+    "fork",
+    "historical"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0-or-later",
+    "sourceIds": [
+      "atmospe-readme"
+    ]
+  },
+  "maturity": "alpha",
+  "listing": {
+    "level": "variant",
+    "reason": "Its README identifies an edited PocketMine-MP server with modified world generation, additional biomes, and an artifact build path. It is retained as a specific historical fork, not as a popularity-ranked alternative.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "FRK-001",
+      "FRK-003",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The latest code work checked is dated 2017-11-17; later repository changes update the README. The project README points to CircleCI .phar artifacts, and Bedrock Wiki lists AtmosPE as discontinued. No maintainer statement gives a formal discontinuation date.",
+    "lastMeaningfulActivity": "2017-11-17",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "atmospe-repository",
+      "atmospe-readme",
+      "atmospe-wiki-review"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/AtmosPE/AtmosPE",
+        "role": "primary",
+        "sourceId": "atmospe-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "atmospe-readme"
+      ],
+      "differenceSummary": "The README identifies AtmosPE as an edited PocketMine-MP version with a modified generator, additional biomes, and claimed performance changes."
+    }
+  ],
+  "sources": [
+    {
+      "id": "atmospe-repository",
+      "url": "https://github.com/AtmosPE/AtmosPE",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository contains PHP Bedrock server code and its last checked code change is dated 2017-11-17."
+      ]
+    },
+    {
+      "id": "atmospe-readme",
+      "url": "https://github.com/AtmosPE/AtmosPE/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README says AtmosPE is an edited PocketMine-MP version with a modified generator, more biomes, and performance changes.",
+        "The README says .phar builds were available from CircleCI and includes LGPL-3.0-or-later terms."
+      ]
+    },
+    {
+      "id": "atmospe-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists AtmosPE in its discontinued software section."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

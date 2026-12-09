@@ -36,7 +36,7 @@
   "maturity": "unknown",
   "listing": {
     "level": "variant",
-    "reason": "The README documents a distinct derivative and its performance and gameplay changes. The fork is retained with an unresolved lifecycle because current documentation and archived repository state conflict.",
+    "reason": "The archived jv2w repository documents concrete PocketMine-MP performance and gameplay changes. A separate same-named project now exists, but the repositories do not document a transfer or common ownership; this record remains scoped to the archived repository until that lineage is verified.",
     "ruleIds": [
       "INC-001",
       "INC-002",
@@ -47,14 +47,15 @@
   },
   "lifecycle": {
     "status": "unknown",
-    "confidence": "low",
-    "reason": "The README describes a distinct continuation based on PMMP 5.44.3 and documents specific changes. The repository was archived in August 2026 while the project README still calls it maintained, so current lifecycle is unresolved.",
-    "lastMeaningfulActivity": null,
+    "confidence": "medium",
+    "reason": "The primary jv2w repository was archived by its owner on 2026-08-18; its latest substantive code activity was 2026-08-10. A separate BetterPMMP account created a new repository on 2026-11-03, calls itself actively developed, and has current server commits and releases, but neither repository states that it is a transfer or the same software lineage. The old record's lifecycle therefore remains unresolved pending identity evidence.",
+    "lastMeaningfulActivity": "2026-08-10",
     "discontinuedAt": null,
     "availability": "partially-available",
     "repositoryState": "archived",
     "sourceIds": [
-      "betterpmmp-repository"
+      "betterpmmp-repository",
+      "betterpmmp-current-candidate"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -100,6 +101,16 @@
         "The repository describes BetterPMMP as a derivative based on PocketMine-MP 5.44.3.",
         "The README documents performance changes, optional gameplay changes and attribution.",
         "GitHub marks the repository archived in August 2026."
+      ]
+    },
+    {
+      "id": "betterpmmp-current-candidate",
+      "url": "https://github.com/BetterPMMP/Betterpmmp",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A public repository with the same product name was created on 2026-11-03 and describes a Bedrock vanilla-game server with Java bridge support and active development.",
+        "The new repository has server feature commits through 2026-12-07 and published releases, but its README does not identify the archived jv2w repository or state a transfer relationship."
       ]
     }
   ],

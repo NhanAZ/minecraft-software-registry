@@ -2,7 +2,9 @@
   "schemaVersion": "1.0.0",
   "id": "cenisys",
   "name": "Cenisys",
-  "aliases": [],
+  "aliases": [
+    "CenisysPro"
+  ],
   "summary": "A historical concurrent C++ implementation of Minecraft Pocket Edition server software.",
   "editions": [
     "bedrock"
@@ -38,17 +40,19 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "dormant",
-    "confidence": "low",
-    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
-    "lastMeaningfulActivity": null,
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "Cenisys identifies GitLab as its canonical repository; the latest commit there is dated 2016-11-26. The GitHub CenisysPro README explicitly calls itself a mirror and directs contributions to GitLab. Bedrock Wiki lists Cenisys as discontinued, but no maintainer discontinuation date was found.",
+    "lastMeaningfulActivity": "2016-11-26",
     "discontinuedAt": null,
     "availability": "partially-available",
     "repositoryState": "public",
     "sourceIds": [
       "cenisys-repository",
       "cenisys-wiki-review",
-      "cenisys-readme"
+      "cenisys-readme",
+      "cenisys-gitlab-activity",
+      "cenisyspro-github-mirror"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -56,9 +60,14 @@
   "links": {
     "repositories": [
       {
-        "url": "https://github.com/iTXTech/Cenisys",
+        "url": "https://gitlab.com/itxtech/cenisys",
         "role": "primary",
         "sourceId": "cenisys-repository"
+      },
+      {
+        "url": "https://github.com/GenisysPro/CenisysPro",
+        "role": "source",
+        "sourceId": "cenisyspro-github-mirror"
       }
     ]
   },
@@ -66,11 +75,11 @@
   "sources": [
     {
       "id": "cenisys-repository",
-      "url": "https://github.com/iTXTech/Cenisys",
+      "url": "https://gitlab.com/itxtech/cenisys",
       "type": "repository",
       "checkedAt": "2026-12-09",
       "claims": [
-        "A historical concurrent C++ implementation of Minecraft Pocket Edition server software."
+        "The canonical Cenisys source is a clean, concurrent, coroutine-enabled Minecraft server written in C++."
       ]
     },
     {
@@ -84,11 +93,29 @@
     },
     {
       "id": "cenisys-readme",
-      "url": "https://github.com/iTXTech/Cenisys/blob/master/README.rst",
+      "url": "https://gitlab.com/itxtech/cenisys/-/blob/master/README.rst",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README describes a concurrent C++ server, identifies CMake and Boost as build requirements, and links to the canonical GitLab project."
+      ]
+    },
+    {
+      "id": "cenisys-gitlab-activity",
+      "url": "https://gitlab.com/itxtech/cenisys/-/commits/master",
       "type": "repository",
       "checkedAt": "2026-12-09",
       "claims": [
-        "The README documents the project purpose and identifies its Minecraft server or tool role."
+        "The latest commit on the canonical repository's master branch was created on 2016-11-26."
+      ]
+    },
+    {
+      "id": "cenisyspro-github-mirror",
+      "url": "https://github.com/GenisysPro/CenisysPro",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README says Cenisys is maintained on GitLab and that this GitHub repository is a mirror for convenience; it asks contributors to use the GitLab canonical source."
       ]
     }
   ],
@@ -97,7 +124,7 @@
   "license": {
     "expression": "AGPL-3.0",
     "sourceIds": [
-      "cenisys-repository"
+      "cenisyspro-github-mirror"
     ]
   }
 }

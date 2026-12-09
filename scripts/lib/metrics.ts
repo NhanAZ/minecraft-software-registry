@@ -49,6 +49,7 @@ export function emptyRecordMetrics(): RecordMetrics {
     contributorCount: missingMetric("Repository contributor count has not been collected."),
     commitsLast90Days: missingMetric("Default branch commit activity has not been collected."),
     contributorsLast90Days: missingMetric("Recent default branch contributors have not been collected."),
+    latestHumanCommitAt: missingMetric("No named non-bot default-branch commit has been collected."),
     latestReleaseTag: missingMetric("No official release observation has been collected."),
     latestReleasePublishedAt: missingMetric("No official release date has been collected."),
     activityAgeDays: missingMetric("No qualifying project-specific activity observation exists."),

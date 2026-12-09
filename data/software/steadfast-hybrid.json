@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "steadfast-hybrid",
+  "name": "Steadfast-Hybrid",
+  "aliases": [],
+  "summary": "An unfinished PHP Bedrock server project targeting Minecraft Pocket Edition protocol versions 20 through 25.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "bedrock",
+    "historical",
+    "hybrid"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "steadfast-hybrid-repository"
+    ]
+  },
+  "maturity": "prototype",
+  "listing": {
+    "level": "watchlist",
+    "reason": "The repository description identifies a polyglot MCPE server for protocol builds 20–25, but no README, release, or runnable setup was verified. Its distinct historical source is retained on the watchlist with that limitation visible.",
+    "ruleIds": [
+      "INC-001",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The repository's latest source commit checked is dated 2015-05-17. The available description marks the server incomplete, and Bedrock Wiki lists it as discontinued. No maintainer end-of-life statement was found.",
+    "lastMeaningfulActivity": "2015-05-17",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "steadfast-hybrid-repository",
+      "steadfast-hybrid-wiki-review"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/yungtechboy1/Steadfast-Hybrid",
+        "role": "primary",
+        "sourceId": "steadfast-hybrid-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "steadfast-hybrid-repository",
+      "url": "https://github.com/yungtechboy1/Steadfast-Hybrid",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository description calls Steadfast-Hybrid a polyglot MCPE server for protocol builds 20–25; PHP source and LGPL-3.0 license terms are present, but no README or release was found.",
+        "The latest source commit checked is dated 2015-05-17, and the repository identifies the project as incomplete."
+      ]
+    },
+    {
+      "id": "steadfast-hybrid-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Steadfast-Hybrid in its discontinued software section."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

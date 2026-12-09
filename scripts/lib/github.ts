@@ -111,6 +111,7 @@ export async function collectGitHubMetrics(options: {
     else errors.push(`repository: GitHub response field ${key} did not match its expected type.`);
   }
   if (repoData.fork === true) {
+    metrics.latestHumanCommitAt = notApplicable(options.source, "The primary repository is a fork. The collector does not count inherited upstream commit history as fork activity.");
     metrics.activityAgeDays = notApplicable(options.source, "Repository is a GitHub fork. Upstream default-branch commits are not used as fork activity.");
     metrics.commitsLast90Days = notApplicable(options.source, "No fork-specific comparison source is configured, so upstream commit history is not counted.");
     metrics.contributorsLast90Days = notApplicable(options.source, "No fork-specific comparison source is configured, so upstream contributors are not counted.");
@@ -158,16 +159,26 @@ export async function collectGitHubMetrics(options: {
       metrics.commitsLast90Days = observed(commits.value.count, options, `Default-branch commits in the prior 90 days, excluding accounts marked [bot]. ${commits.value.capped ? "Lower bound: 100 commits were scanned; the commit leaderboard omits this incomplete count." : ""}`.trim());
       metrics.contributorsLast90Days = observed(commits.value.contributors, options, "Distinct named human authors in the scanned default-branch commits from the prior 90 days; anonymous authors are omitted.");
       let latestHumanCommitAt = commits.value.latestHumanCommitAt;
+      let latestCommitLookupSucceeded = true;
       if (!latestHumanCommitAt) {
         const latestCommits = await attempt("latest default-branch commit", async () => requestPage(`${base}/commits?per_page=20`));
         if (latestCommits.value && Array.isArray(latestCommits.value.data)) {
           const humanCommits = latestCommits.value.data.filter((commit: any) => typeof commit.author?.login === "string" && !/\[bot\]$/i.test(commit.author.login) && isDateTime(commit.commit?.author?.date));
           latestHumanCommitAt = humanCommits.length ? humanCommits.map((commit: any) => commit.commit.author.date as string).sort((a: string, b: string) => Date.parse(b) - Date.parse(a))[0] : null;
+        } else if (latestCommits.value) {
+          latestCommitLookupSucceeded = false;
+          errors.push("latest default-branch commit: GitHub returned an unexpected payload.");
+        } else if (latestCommits.failed) {
+          latestCommitLookupSucceeded = false;
         }
       }
-      metrics.activityAgeDays = latestHumanCommitAt
-        ? observed(ageInDays(options.attemptedAt, latestHumanCommitAt), options, "Age of the latest non-bot commit on the primary repository default branch. Commit activity is a proxy, not a lifecycle verdict.")
-        : missing(options.source, options.attemptedAt, "No named non-bot commit was present in the scanned default-branch history.");
+      if (latestHumanCommitAt) {
+        metrics.latestHumanCommitAt = observed(latestHumanCommitAt, options, "Exact author timestamp of the latest named non-bot commit on the primary repository default branch. This is a raw activity observation, not a lifecycle verdict.");
+        metrics.activityAgeDays = observed(ageInDays(options.attemptedAt, latestHumanCommitAt), options, "Age of the latest non-bot commit on the primary repository default branch. Commit activity is a proxy, not a lifecycle verdict.");
+      } else if (latestCommitLookupSucceeded) {
+        metrics.latestHumanCommitAt = missing(options.source, options.attemptedAt, "The scanned default-branch history contained no named non-bot commit.");
+        metrics.activityAgeDays = missing(options.source, options.attemptedAt, "No named non-bot commit was present in the scanned default-branch history.");
+      }
     }
   }
   return { metrics, requestCount, repositoryFetched: true, errors, rateLimited: errors.some((item) => item.toLowerCase().includes("rate limit")) };

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spidermine",
+  "name": "SpiderMine",
+  "aliases": [],
+  "summary": "An early Android Java project containing Minecraft Pocket Edition server, world, and network code.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "android",
+    "bedrock",
+    "historical"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "prototype",
+  "listing": {
+    "level": "watchlist",
+    "reason": "The public repository contains a distinct Android application project and Java server, world, and network source. No release, setup guide, or reusable license grant was verified, so it is preserved as a historical watchlist record.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The repository's latest named commit checked is dated 2014-03-01. It has no published releases or later maintenance, and Bedrock Wiki lists SpiderMine as discontinued. No maintainer discontinuation statement was found.",
+    "lastMeaningfulActivity": "2014-03-01",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "spidermine-repository",
+      "spidermine-wiki-review"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/QuantumWorks/SpiderMine",
+        "role": "primary",
+        "sourceId": "spidermine-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "spidermine-repository",
+      "url": "https://github.com/QuantumWorks/SpiderMine",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "GitHub describes SpiderMine as Android MCPE server software. The repository contains an Android manifest and Java classes for server execution, networking, world, entities, and users.",
+        "No GitHub release or reusable license declaration was found."
+      ]
+    },
+    {
+      "id": "spidermine-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists SpiderMine in its discontinued software section."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

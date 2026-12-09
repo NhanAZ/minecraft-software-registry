@@ -20,6 +20,7 @@ export function resolveSiteConfig(environment: NodeJS.ProcessEnv = process.env):
 }
 
 export function sitePath(path: string, basePath = "/"): string {
-  const cleanPath = `/${path.split("/").filter(Boolean).join("/")}`;
+  const parts = path.split("/").filter(Boolean);
+  const cleanPath = parts.length === 0 ? "/" : `/${parts.join("/")}${path.endsWith("/") ? "/" : ""}`;
   return `${basePath === "/" ? "" : basePath}${cleanPath}`;
 }

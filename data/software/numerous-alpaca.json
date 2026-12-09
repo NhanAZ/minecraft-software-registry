@@ -26,8 +26,8 @@
   "sourceAvailability": "open-source",
   "maturity": "alpha",
   "listing": {
-    "level": "watchlist",
-    "reason": "Numerous Alpaca is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "level": "independent",
+    "reason": "The project has its own JavaScript Bedrock server code, a documented `npm install && node app.js` run path, and a historical public test server. Its documented protocol is old, so it is retained as a historical implementation.",
     "ruleIds": [
       "INC-001",
       "INC-002",
@@ -38,17 +38,18 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "The Bedrock Wiki says discontinued while the repository received a 2026 push. Current protocol support needs verification.",
-    "lastMeaningfulActivity": null,
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The last server-feature work on the default branch dates to 2016-06-18; the last human default-branch maintenance change checked is a CI update from 2020-12-04. The README documents Pocket Edition 0.14.3. Later 2026 branches update CI or dependencies without changing server protocol support, and Bedrock Wiki lists the project as discontinued. No exact maintainer discontinuation date was found.",
+    "lastMeaningfulActivity": "2020-12-04",
     "discontinuedAt": null,
     "availability": "unknown",
     "repositoryState": "public",
     "sourceIds": [
       "numerous-alpaca-repository",
       "numerous-alpaca-wiki-review",
-      "numerous-alpaca-readme"
+      "numerous-alpaca-readme",
+      "numerous-alpaca-activity"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -90,8 +91,22 @@
       "claims": [
         "The README documents the project purpose and identifies its Minecraft server or tool role."
       ]
+    },
+    {
+      "id": "numerous-alpaca-activity",
+      "url": "https://github.com/PrismarineJS/numerous-alpaca/commits/master",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The default branch's latest server-feature commit checked is dated 2016-06-18; its latest human maintenance change checked is a CI update dated 2020-12-04. A 2026 branch only adds a CI gate, while dependency updates remain separate branches."
+      ]
     }
   ],
+  "compatibility": {
+    "minecraftVersions": [
+      "Pocket Edition 0.14.3"
+    ]
+  },
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09",
   "license": {

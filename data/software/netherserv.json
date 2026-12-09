@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "netherserv",
+  "name": "NetherServ",
+  "aliases": [],
+  "summary": "An early C# Minecraft Pocket Edition server experiment with a Windows Forms interface and RakNet protocol code.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "C#"
+  ],
+  "tags": [
+    "bedrock",
+    "historical",
+    "watchlist"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "prototype",
+  "listing": {
+    "level": "watchlist",
+    "reason": "The repository description identifies an MCPE server and the source includes a .NET Framework project, a Windows Forms application, and RakNet protocol handlers. No release or maintainer usage instructions were found, so it remains a historical watchlist record.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The default branch contains only initial project commits from 2016-05-06; no release or subsequent maintenance was found. Bedrock Wiki lists NetherServ as discontinued, but no maintainer end-of-life statement or date was located.",
+    "lastMeaningfulActivity": "2016-05-06",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "netherserv-repository",
+      "netherserv-project-file",
+      "netherserv-wiki-review"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/protosleep/NetherServ",
+        "role": "primary",
+        "sourceId": "netherserv-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "netherserv-repository",
+      "url": "https://github.com/protosleep/NetherServ",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository description identifies NetherServ as a .NET Minecraft Pocket Edition server."
+      ]
+    },
+    {
+      "id": "netherserv-project-file",
+      "url": "https://github.com/protosleep/NetherServ/blob/master/NetherServ.csproj",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project file targets .NET Framework 4.5 and builds a Windows Forms executable; the source tree contains UDP networking and RakNet protocol handlers."
+      ]
+    },
+    {
+      "id": "netherserv-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists NetherServ in its discontinued software section."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

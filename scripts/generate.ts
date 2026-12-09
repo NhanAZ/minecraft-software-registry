@@ -67,6 +67,20 @@ for (const error of snapshot.errors) {
   candidates.set(key, { key, softwareId: error.softwareId, reasonClass: "source-error", status: "open", observedAt: error.attemptedAt, reason: error.reason, source: error.source });
 }
 for (const record of registry.records) {
+  if (!record.lifecycle.lastMeaningfulActivity) {
+    const primaryRepository = record.links.repositories?.find((repository: any) => repository.role === "primary")?.url;
+    const source = primaryRepository ?? record.links.website?.url ?? record.sources[0]?.url ?? "none";
+    const key = `${record.id}:lifecycle-review:missing-meaningful-activity`;
+    candidates.set(key, {
+      key,
+      softwareId: record.id,
+      reasonClass: "lifecycle-review",
+      status: "open",
+      observedAt: record.lifecycle.reviewedAt,
+      reason: "No source-backed last meaningful activity date is stored. Check project-specific source changes, releases, official notices, and successor repositories; do not copy repository push time or a raw commit date without reviewing what changed.",
+      source,
+    });
+  }
   const archived = snapshot.records[record.id]?.repoArchived;
   if (archived?.status === "ok" && archived.value === true) {
     const key = `${record.id}:repository-archived`;

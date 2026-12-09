@@ -20,14 +20,13 @@
     "C#"
   ],
   "tags": [
-    "historical",
     "bedrock"
   ],
   "sourceAvailability": "open-source",
   "maturity": "alpha",
   "listing": {
-    "level": "watchlist",
-    "reason": "MiNET is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "level": "independent",
+    "reason": "MiNET is a distinct C# Bedrock server with a documented build path and first-party protocol authentication tests against current Bedrock Dedicated Server versions.",
     "ruleIds": [
       "INC-001",
       "INC-002",
@@ -38,17 +37,19 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "Bedrock Wiki says discontinued while repository activity reached 2026. A recent push does not prove resumed support.",
-    "lastMeaningfulActivity": null,
+    "status": "active",
+    "confidence": "high",
+    "reason": "The default branch contains protocol support for BDS 1.26.60.30 on 2026-10-17 and a macOS startup fix on 2026-10-20. First-party documentation records a real-client authentication and spawn check on BDS 1.26.40 in August 2026. Bedrock Wiki's discontinued label is retained as a conflicting historical source, not treated as current status.",
+    "lastMeaningfulActivity": "2026-10-20",
     "discontinuedAt": null,
     "availability": "unknown",
     "repositoryState": "public",
     "sourceIds": [
       "minet-repository",
       "minet-wiki-review",
-      "minet-readme"
+      "minet-readme",
+      "minet-protocol-docs",
+      "minet-activity"
     ],
     "reviewedAt": "2026-12-09",
     "history": []
@@ -89,6 +90,24 @@
       "checkedAt": "2026-12-09",
       "claims": [
         "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "minet-protocol-docs",
+      "url": "https://github.com/NiclasOlofsson/MiNET/blob/master/docs/bedrock-authentication.md",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project documents both client and server authentication for Bedrock protocol 2168 and reports a real-client login and spawn test against BDS 1.26.40 in August 2026."
+      ]
+    },
+    {
+      "id": "minet-activity",
+      "url": "https://github.com/NiclasOlofsson/MiNET/commits/master",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A 2026-10-17 commit updates protocol support to BDS 1.26.60.30, and a 2026-10-20 commit fixes a macOS startup crash."
       ]
     }
   ],
