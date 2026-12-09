@@ -17,5 +17,6 @@ recommend actions. They may not auto-merge, rewrite canonical lifecycle, or
 change repository settings. If policy conflicts, stop the affected editorial
 decision and document the conflict.
 
-The working title is not a registered brand or a confirmed repository name.
-No owner, organization, public URL, or CODEOWNERS entry has been assumed.
+The GitHub repository is `NhanAZ/minecraft-software-registry` and is currently
+private. The working title is not a registered brand. No organization or
+CODEOWNERS entry has been assumed.

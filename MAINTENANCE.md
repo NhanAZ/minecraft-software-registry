@@ -7,7 +7,7 @@ activity. The site displays the age of its last successful snapshot.
 
 ## One-time setup
 
-1. Confirm the public repository name and choose whether to keep the working title.
+1. Decide whether to make the private repository public and whether to keep the working title.
 2. Choose code, data, and documentation licenses. The current files do not grant them.
 3. Enable Actions. When ready to publish the site, enable GitHub Pages with GitHub Actions as the source and set the repository variable `PAGES_ENABLED` to `true`.
 4. Allow the workflow to read repository contents. The publish deploy job receives Pages write and OIDC permissions only when enabled. Allow Issues write only for the quarterly workflow.
