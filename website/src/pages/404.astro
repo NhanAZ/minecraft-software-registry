@@ -1,13 +1,11 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
+import ReferencePage from "../components/ReferencePage.astro";
 import { sitePath } from "../lib/urls";
 ---
 
-<SiteLayout title="Page not found" description="This registry page could not be found.">
-  <section class="page-wrap not-found">
-    <p class="eyebrow">404 / No record here</p>
-    <h1>This page could not be found.</h1>
-    <p class="lede">The record may have moved or the address may be mistyped. Stable record URLs are preserved when possible.</p>
-    <p><a class="button-link" href={sitePath("explore/")}>Browse the software directory</a></p>
-  </section>
-</SiteLayout>
+<ReferencePage title="Page not found" description="Use the directory to find a software record or return to the registry home.">
+  <div class="actions">
+    <a class="button primary" href={sitePath("explore/")}>Browse software</a>
+    <a class="button" href={sitePath("/")}>Registry home</a>
+  </div>
+</ReferencePage>

@@ -1,0 +1,10 @@
+---
+interface Props { label: string; total?: number; size?: number }
+const { label, total = 0, size = 25 } = Astro.props;
+const pages = Math.max(1, Math.ceil(total / size));
+---
+<nav class="pagination" data-pagination aria-label={label} hidden={pages <= 1} data-enhancement>
+  <button type="button" data-page-previous disabled>Previous</button>
+  <span data-page-status aria-live="polite">Page 1 of {pages}</span>
+  <button type="button" data-page-next disabled={pages <= 1}>Next</button>
+</nav>

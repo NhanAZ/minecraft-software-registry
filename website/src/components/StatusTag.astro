@@ -1,7 +1,0 @@
----
-import { readable } from "../lib/urls";
-const { value, label } = Astro.props as { value: string; label?: string };
-const variant = value === "active" || value === "maintained" || value === "independent" ? "primary" : value === "discontinued" || value === "presumed-abandoned" ? "warning" : value === "unknown" ? "neutral" : "secondary";
----
-
-<ore-tag variant={variant} outlined><span class={`state-dot state-${value}`} aria-hidden="true"></span>{label ?? readable(value)}</ore-tag>

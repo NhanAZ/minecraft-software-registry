@@ -1,0 +1,71 @@
+---
+import type { SourceRecord } from "../lib/data";
+import { historical, label, list, number } from "../lib/presentation";
+import { displayDate, sitePath } from "../lib/urls";
+import TableRegion from "./TableRegion.astro";
+
+interface Props {
+  records: SourceRecord[];
+  observations?: Record<string, { githubStars?: { status: string; value: unknown } }>;
+  families?: Map<string, string>;
+  archive?: boolean;
+}
+const { archive = false, records, observations, families } = Astro.props;
+const columns = [
+  ["name", "Software"],
+  ["edition", "Edition"],
+  ["category", "Category"],
+  ["lifecycle", "Lifecycle"],
+  archive ? ["reviewed", "Reviewed"] : ["stars", "GitHub stars"],
+];
+const initial = new Set((archive ? records.filter((record) => historical.includes(record.lifecycle.status)) : records).slice(0, 25).map((record) => record.id));
+const title = archive ? "Historical software records" : "Software directory results";
+---
+<TableRegion label={title} id="directory-table">
+  <table class="directory-table">
+    <caption class="visually-hidden">{title}</caption>
+    <thead><tr>{columns.map(([column, heading]) =>
+      <th scope="col" data-column={column} aria-sort={!archive && column === "name" ? "ascending" : undefined} class:list={[column === "stars" && "number"]}>
+        <span data-static-heading>{heading}</span>
+        {!archive && <button type="button" value={column} data-sort-column data-enhancement>{heading} <span aria-hidden="true"></span></button>}
+      </th>
+    )}</tr></thead>
+    <tbody id={archive ? "archive-results" : "software-results"}>
+      {records.map((record) => {
+        const metric = observations?.[record.id]?.githubStars;
+        const stars = metric?.status === "ok" && typeof metric.value === "number" ? metric.value : undefined;
+        const search = [record.name, ...record.aliases, record.summary, ...(archive ? [] : [...record.tags, ...record.languages])].join(" ").toLocaleLowerCase("en");
+        return <tr data-directory-row
+          data-record={record.id}
+          data-after-first={initial.has(record.id) ? undefined : "true"}
+          data-search={search}
+          data-name={record.name}
+          data-primary-edition={archive ? undefined : record.primaryEdition}
+          data-edition={record.editions.join(" ")}
+          data-category={record.categories.join(" ")}
+          data-lifecycle={record.lifecycle.status}
+          data-listing={archive ? undefined : record.listing.level}
+          data-language={archive ? undefined : JSON.stringify(record.languages)}
+          data-source={archive ? undefined : record.sourceAvailability}
+          data-family={families?.get(record.id)}
+          data-stars={stars}
+          hidden={archive && !historical.includes(record.lifecycle.status)}>
+          <th scope="row"><a href={sitePath(`software/${record.id}/`)}>{record.name}</a><span class="row-summary">{record.summary}</span></th>
+          <td>{list(record.editions)}</td>
+          <td>{list(record.categories)}</td>
+          <td>{label(record.lifecycle.status)}</td>
+          {archive ? <td class="measurement">{displayDate(record.lifecycle.reviewedAt)}</td> :
+            <td class="number">{stars === undefined ? <span class="note">{metric?.status === "not-applicable" ? "Not applicable" : metric?.status === "stale" ? "Stale" : metric?.status === "error" ? "Collection error" : "Not observed"}</span> : number.format(stars)}</td>}
+        </tr>;
+      })}
+    </tbody>
+  </table>
+</TableRegion>
+<style>
+  :global(html[data-js]) [data-static-heading]:has(+ button) { display: none; }
+  thead button { min-block-size: 44px; padding-inline: 0; margin-block: -12px; border: 0; background: transparent; color: inherit; font-weight: inherit; gap: 4px; }
+  thead button:hover:not(:disabled) { background: transparent; text-decoration: underline; }
+  thead button span::after { content: "↕"; font-size: .75rem; }
+  th[aria-sort="ascending"] button span::after { content: "↑"; }
+  th[aria-sort="descending"] button span::after { content: "↓"; }
+</style>

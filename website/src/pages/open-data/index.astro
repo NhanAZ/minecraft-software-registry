@@ -1,50 +1,96 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getGenerated, getRecords } from "../../lib/data";
-import { sitePath, displayDate } from "../../lib/urls";
-const records = getRecords();
-const manifest = getGenerated<any>("manifest.json");
-const { endpoints } = manifest.build;
+import ReferencePage from "../../components/ReferencePage.astro";
+import { getGenerated, getRecords, repositoryUrl } from "../../lib/data";
+import { sitePath, displayDate, readable } from "../../lib/urls";
+
+const manifest = getGenerated<{
+  datasetVersion: string;
+  build: { sourceCommit?: string; metricsAsOf?: string; lastSuccessfulSync?: string | null };
+  taxonomy: Record<string, string>;
+}>("manifest.json");
+const statistics = getGenerated<{
+  uniqueSoftware: number;
+  primaryCategory: Record<string, number>;
+  scoreStatus: Record<string, number>;
+  metricObservationStatus: Record<string, number>;
+}>("statistics.json");
+const example = getRecords().find(({ id }) => id === "paper") ?? getRecords()[0];
+const repo = repositoryUrl();
+const commit = manifest.build.sourceCommit;
+const endpoints = [
+  ["Build manifest", "manifest.json"],
+  ["Software index", "index.json"],
+  ["Search index", "search-index.json"],
+  ["Metric observations", "metrics-state.json"],
+  ["Basic Score explanations", "rankings/basic-v2.json"],
+  ["Metric leaderboards", "leaderboards.json"],
+  ["Registry statistics", "statistics.json"],
+  ["Review candidates", "review-candidates.json"],
+  ...(example ? [[`Record example for ${example.name}`, `software/${example.id}.json`]] : []),
+];
+const schemas = ["software", "taxonomy", "manifest", "metrics", "score", "review-report"];
+const typeLinks = [
+  ...schemas.map((schema) => [`${readable(schema)} schema`, `schemas/${schema}.schema.json`]),
+  ...Object.entries(manifest.taxonomy).map(([name, path]) => [`${readable(name)} taxonomy`, `taxonomy/${path.split("/").at(-1)}`]),
+];
 ---
 
-<SiteLayout title="Open data" description="Access the registry manifest, schemas, software records, observations, scores, and policies as static files.">
-  <section class="page-wrap">
-    <header class="page-intro">
-      <p class="eyebrow">Machine-readable registry</p>
-      <h1>Open data, with provenance.</h1>
-      <p class="lede">The source dataset is versioned in Git. These files are static exports from the latest validated build.</p>
-      <p class="quiet-meta">Dataset {manifest.datasetVersion}. Metrics as of {displayDate(manifest.build.metricsAsOf)}. Source commit {manifest.build.sourceCommit ?? "local build"}.</p>
-    </header>
-
-    <section aria-labelledby="api-title">
-      <div class="section-heading"><h2 id="api-title">Static JSON endpoints</h2></div>
-      <ul class="endpoint-list">
-        <li><strong>Curated and generated manifest</strong><a href={sitePath("api/v1/manifest.json")}><code>{endpoints.manifest}</code></a></li>
-        <li><strong>Compact software index</strong><a href={sitePath("api/v1/index.json")}><code>{endpoints.index}</code></a></li>
-        <li><strong>Search index</strong><a href={sitePath("api/v1/search-index.json")}><code>{endpoints.searchIndex}</code></a></li>
-        <li><strong>Observation snapshot</strong><a href={sitePath("api/v1/metrics-state.json")}><code>{endpoints.metrics}</code></a></li>
-        <li><strong>Basic Score explanations</strong><a href={sitePath("api/v1/rankings/basic-v2.json")}><code>{endpoints.rankings}</code></a></li>
-        <li><strong>Separate metrics leaderboards</strong><a href={sitePath("api/v1/leaderboards.json")}><code>{endpoints.leaderboards}</code></a></li>
-        <li><strong>Unique record statistics</strong><a href={sitePath("api/v1/statistics.json")}><code>{endpoints.statistics}</code></a></li>
-        <li><strong>Review candidates</strong><a href={sitePath("api/v1/review-candidates.json")}><code>{endpoints.reviewCandidates}</code></a></li>
-        <li><strong>Project record template</strong><a href={sitePath("api/v1/software/paper.json")}><code>{endpoints.software}</code></a></li>
-      </ul>
-    </section>
-
-    <section style="margin-top:2.5rem" aria-labelledby="schema-title">
-      <div class="section-heading"><h2 id="schema-title">Schemas and taxonomies</h2></div>
-      <ul class="endpoint-list">
-        {Object.entries(endpoints.schemas).map(([name, url]: [string, any]) => <li><strong>{name}</strong><a href={url}><code>{url}</code></a></li>)}
-        {Object.entries(manifest.taxonomy).map(([name, path]: [string, any]) => <li><strong>{name} taxonomy</strong><a href={sitePath(`/api/v1/taxonomy/${String(path).split("/").pop()}`)}><code>{sitePath(`/api/v1/taxonomy/${String(path).split("/").pop()}`)}</code></a></li>)}
-      </ul>
-    </section>
-
-    <section class="prose" style="margin-top:2.5rem">
-      <h2>Source-of-truth rules</h2>
-      <p>Canonical records are stored once in <code>data/software/</code>. Metrics and scores are generated observations. The website does not offer a dynamic query API and does not call GitHub from the browser.</p>
-      <p>{records.length} unique production records are currently listed. No software binaries or raw API payloads are mirrored here.</p>
-      <p>The project's original curated selection and factual data are dedicated under CC0 1.0, excluding third-party expressive material and marks. See the <a href={sitePath("licenses/")}>license details</a> before redistributing this dataset.</p>
-      <p><a href={sitePath("llms.txt")}>Read the concise llms.txt discovery index</a></p>
-    </section>
+<ReferencePage title="Open data" description="Download the registry's software records, schema definitions, and observations as versioned static files.">
+  <section aria-labelledby="version">
+    <h2 id="version">Dataset snapshot</h2>
+    <dl class="snapshot">
+      <div><dt>Dataset version</dt><dd>{manifest.datasetVersion}</dd></div>
+      <div><dt>Unique records</dt><dd>{statistics.uniqueSoftware.toLocaleString("en")}</dd></div>
+      <div><dt>Last successful metrics sync</dt><dd>{manifest.build.lastSuccessfulSync ? displayDate(manifest.build.lastSuccessfulSync) : "Awaiting collection"}</dd></div>
+      <div><dt>Source commit</dt><dd>{commit ? (repo ? <a href={`${repo}/commit/${encodeURIComponent(commit)}`}><code>{commit}</code></a> : <code>{commit}</code>) : "Local build"}</dd></div>
+    </dl>
   </section>
-</SiteLayout>
+
+  {[{ title: "JSON exports", links: endpoints }, { title: "Schemas and taxonomies", links: typeLinks }].map(({ title, links }) => (
+    <section>
+      <h2>{title}</h2>
+      <ul class="export-list" role="list">
+        {links.map(([label, path]) => {
+          const href = sitePath(`api/v1/${path}`);
+          return <li><a href={href}>{label} <code>{href}</code></a></li>;
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <section>
+    <h2>Coverage and classification</h2>
+    <details>
+      <summary>Records by primary category</summary>
+      <dl class="snapshot">
+        {Object.entries(statistics.primaryCategory).map(([category, total]) => <div><dt>{readable(category)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+      </dl>
+    </details>
+    <details>
+      <summary>Score and observation coverage</summary>
+      <h3>Records by score status</h3>
+      <dl class="snapshot">
+        {Object.entries(statistics.scoreStatus).map(([status, total]) => <div><dt>{readable(status)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+      </dl>
+      <h3>Observations by status</h3>
+      <dl class="snapshot">
+        {Object.entries(statistics.metricObservationStatus).map(([status, total]) => <div><dt>{readable(status)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+      </dl>
+    </details>
+  </section>
+  <section>
+    <h2>Reuse and discovery</h2>
+    <p>Curated software records come from <code>data/software/</code>. Scheduled builds generate metrics and scores from observations. Read the <a href={sitePath("scoring/")}>methodology</a>, <a href={sitePath("policies/")}>policies</a>, and <a href={sitePath("licenses/")}>licenses</a> for interpretation and reuse details.</p>
+    <p><a href={sitePath("llms.txt")}>Machine-readable discovery index</a></p>
+  </section>
+</ReferencePage>
+
+<style>
+  .export-list { list-style: none; padding: 0; }
+  .export-list li, .snapshot div { border-bottom: 1px solid var(--rule); }
+  .export-list a, .snapshot div { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 4px; padding-block: 10px; }
+  .snapshot div { justify-content: space-between; }
+  .export-list code { color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+  .snapshot dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  details + details { margin-top: 10px; }
+</style>

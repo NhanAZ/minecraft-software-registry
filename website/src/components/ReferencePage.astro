@@ -1,0 +1,20 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<SiteLayout {title} {description}>
+  <article class="prose">
+    <header class="page-heading">
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+    <slot />
+  </article>
+</SiteLayout>

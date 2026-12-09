@@ -12,7 +12,7 @@ const variants = [
   { name: "project", basePath: `/${repoName}`, output: join(root, ".tmp", "smoke", "project") },
 ];
 for (const variant of variants) {
-  const environment = { ...process.env, BASE_PATH: variant.basePath, DIST_DIR: variant.output };
+  const environment = { ...process.env, SITE_URL: process.env.SITE_URL || "https://registry.example", BASE_PATH: variant.basePath, DIST_DIR: variant.output };
   const generated = spawnSync(process.execPath, ["--experimental-strip-types", join(root, "scripts", "generate.ts")], {
     cwd: root,
     env: environment,
@@ -33,13 +33,18 @@ for (const variant of variants) {
   const expectedPath = variant.basePath === "/" ? "/explore" : `${variant.basePath}/explore`;
   if (!html.includes(expectedPath) || !html.includes("Minecraft Software Registry")) throw new Error(`${variant.name} homepage is missing its base-aware directory link or project title.`);
   const assetPrefix = variant.basePath === "/" ? "/_astro/" : `${variant.basePath}/_astro/`;
+  const directory = await readFile(join(variant.output, "explore", "index.html"), "utf8");
   const stylesheet = html.match(/<link rel="stylesheet" href="([^"]+\.css)">/)?.[1];
-  const script = html.match(/<script type="module" src="([^"]+\.js)"><\/script>/)?.[1];
-  for (const [kind, asset] of [["stylesheet", stylesheet], ["script", script]] as const) {
-    if (!asset || !asset.startsWith(assetPrefix)) throw new Error(`${variant.name} ${kind} URL is missing its base path.`);
+  const scriptAssets = Array.from(directory.matchAll(/<script type="module" src="([^"]+\.js)"><\/script>/g), (match) => match[1]);
+  if (!stylesheet) throw new Error(`${variant.name} homepage is missing its stylesheet.`);
+  for (const asset of [stylesheet, ...scriptAssets]) {
+    if (!asset.startsWith(assetPrefix)) throw new Error(`${variant.name} asset URL is missing its base path: ${asset}.`);
     const assetPath = join(variant.output, asset.slice(variant.basePath === "/" ? 1 : variant.basePath.length + 1));
-    if (!existsSync(assetPath)) throw new Error(`${variant.name} ${kind} URL does not map to a built asset: ${asset}.`);
+    if (!existsSync(assetPath)) throw new Error(`${variant.name} asset URL does not map to a built asset: ${asset}.`);
   }
+  if (!existsSync(join(variant.output, "404.html"))) throw new Error(`${variant.name} 404 page is missing.`);
+  const sitemap = await readFile(join(variant.output, "sitemap.xml"), "utf8");
+  if (!sitemap.includes(`${environment.SITE_URL.replace(/\/$/, "")}${expectedPath}/`)) throw new Error(`${variant.name} sitemap is missing the base-aware directory URL.`);
   const files: string[] = [];
   await walk(variant.output, files);
   const apiPath = files.find((file) => file.replaceAll("\\", "/").endsWith("/api/v1/manifest.json"));

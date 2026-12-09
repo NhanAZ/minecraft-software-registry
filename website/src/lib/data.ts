@@ -1,12 +1,30 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
+import type { MetricSnapshot } from "../../../scripts/lib/metrics.js";
+import type { calculateBasicScore } from "../../../scripts/lib/score-basic.js";
+
+export type BasicScore = ReturnType<typeof calculateBasicScore>;
+type Cited = { sourceIds: string[] };
+type DatedFact = { value: string; precision: "year" | "month" | "day" } & Cited;
+type OfficialLink = { url: string; sourceId: string };
+type Relationship = { type: string; target: { softwareId?: string; url?: string }; differenceSummary: string } & Cited;
+type ScoreOutput = {
+  profile: string;
+  methodologyVersion: string;
+  asOf: string;
+  scores: BasicScore[];
+  rankings: { cohorts: Record<string, { entries: { softwareId: string; rank: number | null }[] }> };
+};
 
 export type SourceRecord = {
   id: string;
   name: string;
   aliases: string[];
   summary: string;
-  projectStart?: { value: string; precision: "year" | "month" | "day"; sourceIds: string[] };
+  description?: string;
+  authors?: { name: string; url?: string }[];
+  projectStart?: DatedFact;
+  firstRelease?: DatedFact;
   editions: string[];
   primaryEdition: string;
   categories: string[];
@@ -18,12 +36,15 @@ export type SourceRecord = {
   sourceAvailability: string;
   license?: { expression: string; sourceIds: string[] } | null;
   maturity: string;
+  pricing?: string;
   listing: { level: string; reason: string; ruleIds: string[]; policyVersion: string; reviewedAt: string };
-  lifecycle: { status: string; confidence: string; reason: string; lastMeaningfulActivity: string | null; discontinuedAt: string | null; availability?: string; repositoryState?: string; sourceIds: string[]; reviewedAt: string; history: any[] };
-  links: Record<string, any>;
-  compatibility?: { directions?: any[]; minecraftVersions?: string[] };
-  capabilities?: any[];
-  relationships: any[];
+  lifecycle: { status: string; confidence: string; reason: string; lastMeaningfulActivity: string | null; discontinuedAt: string | null; availability?: string; repositoryState?: string; sourceIds: string[]; reviewedAt: string; history: ({ date: string; event: string; reason: string } & Cited)[] };
+  links: Partial<Record<"website" | "docs" | "downloads" | "community" | "issues" | "changelog", OfficialLink>> & {
+    repositories?: (OfficialLink & { role: string })[];
+  };
+  compatibility?: { directions?: ({ clientEdition: string; serverEdition: string; status: string } & Cited)[]; minecraftVersions?: string[] };
+  capabilities?: ({ name: string; status: string; versionScope?: string } & Cited)[];
+  relationships: Relationship[];
   sources: { id: string; url: string; type: string; checkedAt: string; claims: string[]; note?: string }[];
   addedAt: string;
   lastReviewedAt: string;
@@ -55,11 +76,11 @@ export function getGenerated<T>(name: string): T {
   return JSON.parse(readFileSync(join(root, ".generated", "api", "v1", name), "utf8")) as T;
 }
 
-export function getMetricState(): any {
+export function getMetricState(): MetricSnapshot {
   return getGenerated("metrics-state.json");
 }
 
-export function getScores(): any {
+export function getScores(): ScoreOutput {
   return JSON.parse(readFileSync(join(root, ".generated", "scores.json"), "utf8"));
 }
 

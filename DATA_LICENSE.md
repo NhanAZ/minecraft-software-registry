@@ -23,7 +23,6 @@ organization and to factual values contributed by this project. It does not
 relicense expressive descriptions copied from third parties. Project names,
 trademarks, and linked destinations are not claimed as project-owned works.
 
-OreUI is distributed under MPL-2.0. Its license notice is copied to the
-generated site. OreUI's bundled Minecraft fonts have an unknown license and
-are removed before publication. The MPL-2.0 text is available at
-<https://www.mozilla.org/MPL/2.0/>.
+The previous frontend used OreUI under MPL-2.0. Its notice is available at
+`/licenses/OREUI-MPL-2.0.txt` for copies of that release. The MPL-2.0 text is
+available at <https://www.mozilla.org/MPL/2.0/>.

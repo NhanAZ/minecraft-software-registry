@@ -1,16 +1,37 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, repositoryUrl } from "../../lib/data";
-import { readable } from "../../lib/urls";
-const manifest = getGenerated<any>("manifest.json");
-const repo = manifest.build.endpoints.repositoryUrl ?? repositoryUrl();
-const policies = ["inclusion", "forks", "identity", "classification", "lifecycle", "archive", "evidence", "review", "automation", "storage", "security"];
-const branch = manifest.build.defaultBranch;
+
+const repo = repositoryUrl();
+const { build } = getGenerated<{ build: { defaultBranch?: string } }>("manifest.json");
+const branch = build.defaultBranch ? encodeURIComponent(build.defaultBranch) : null;
+const policyGroups = [
+  { name: "Editorial decisions", files: [
+    ["Inclusion", "inclusion"], ["Forks and variants", "forks"], ["Project identity", "identity"],
+    ["Classification", "classification"], ["Lifecycle", "lifecycle"], ["Archive", "archive"],
+    ["Evidence", "evidence"], ["Record review", "review"],
+  ] },
+  { name: "Maintenance", files: [["Automation", "automation"], ["Storage", "storage"], ["Security", "security"]] },
+];
 ---
 
-<SiteLayout title="Registry policies" description="Browse the rule sets for inclusion, forks, identities, lifecycle, evidence, automation, storage, and security.">
-  <section class="page-wrap">
-    <header class="page-intro"><p class="eyebrow">Policy version 0.1.0</p><h1>Rules behind the records.</h1><p class="lede">Policies are the canonical editorial rules. CI checks structure and deterministic constraints. Maintainers decide qualitative evidence and listing levels.</p></header>
-    {repo && branch ? <ul class="endpoint-list">{policies.map((policy) => <li><strong>{readable(policy)}</strong><a href={`${repo}/blob/${branch}/policies/${policy}.md`}>{repo}/policies/{policy}.md</a></li>)}</ul> : <div class="empty-state"><h2>Policy source links are not configured</h2><p>See the canonical policy files in the repository's <code>policies/</code> directory after publishing with a GitHub repository context.</p></div>}
-  </section>
-</SiteLayout>
+<ReferencePage title="Registry policies" description="Policies guide which records are included, how claims are verified, and how the registry is maintained.">
+  {policyGroups.map((group) => (
+    <section>
+      <h2>{group.name}</h2>
+      <ul class="policy-index">
+        {group.files.map(([label, file]) => (
+          <li>{repo && branch
+            ? <a href={`${repo}/blob/${branch}/policies/${file}.md`}>{label}</a>
+            : <><span>{label}</span><code>policies/{file}.md</code></>}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {(!repo || !branch) && <p class="note">Repository links are unavailable in this build. The paths above are relative to the source checkout.</p>}
+</ReferencePage>
+
+<style>
+  .policy-index { list-style: none; padding: 0; }
+  .policy-index li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 8px; border-bottom: 1px solid var(--rule); }
+</style>

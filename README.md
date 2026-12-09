@@ -47,6 +47,8 @@ pnpm generate
 pnpm build
 pnpm check:size
 pnpm smoke
+pnpm exec playwright install chromium firefox webkit
+pnpm test:browser
 pnpm preview
 ```
 
