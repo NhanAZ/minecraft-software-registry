@@ -7,6 +7,7 @@
 | Scores are unranked | Inspect coverage, freshness, listing level, lifecycle, and profile. Missing or stale inputs are never changed to zero. |
 | No previous metrics exist | The first build has no fabricated history. Run a trusted collection or build with explicit missing metrics. |
 | OreUI font check fails | Inspect `oreui-web/dist/styles.css` and generated CSS. Do not restore the unknown-license fonts. |
+| GitHub Pages project site appears unstyled or its routes return 404 | Check `build.basePath` in the published manifest. An unset or empty `BASE_PATH` must infer `/<repository>` for a project site. Confirm CSS and JavaScript URLs in the homepage start with that path and exist in the Pages artifact. |
 | Links break on project pages | Set the correct `BASE_PATH`, build, and run `pnpm smoke`. Project sites need `/<repo>`; user sites use `/`. |
 | Pages deploy fails | Check Actions permissions, Pages source, environment protection, artifact size, and the deployment job summary. |
 | Daily schedule stopped | GitHub may disable scheduled workflows after a long inactive period. Re-enable it in Actions and run `publish` manually. |

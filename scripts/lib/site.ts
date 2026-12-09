@@ -5,8 +5,7 @@ export function resolveSiteConfig(environment: NodeJS.ProcessEnv = process.env):
   const owner = environment.GITHUB_REPOSITORY_OWNER ?? repository?.split("/")[0] ?? null;
   const repoName = repository?.split("/")[1] ?? null;
   const isUserSite = Boolean(owner && repoName?.toLowerCase() === `${owner}.github.io`.toLowerCase());
-  let basePath = environment.BASE_PATH ?? (repoName && !isUserSite ? `/${repoName}` : "/");
-  if (basePath === "") basePath = "/";
+  let basePath = environment.BASE_PATH || (repoName && !isUserSite ? `/${repoName}` : "/");
   if (!basePath.startsWith("/") || basePath.includes("..") || /[?#\\\s]/.test(basePath)) throw new Error("BASE_PATH must be a slash-prefixed URL path without traversal, query, or fragment.");
   if (basePath !== "/") basePath = `/${basePath.split("/").filter(Boolean).join("/")}`;
   const inferredSite = owner ? `https://${owner.toLowerCase()}.github.io` : "";

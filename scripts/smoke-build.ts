@@ -32,6 +32,14 @@ for (const variant of variants) {
   const html = await readFile(htmlPath, "utf8");
   const expectedPath = variant.basePath === "/" ? "/explore" : `${variant.basePath}/explore`;
   if (!html.includes(expectedPath) || !html.includes("Minecraft Software Registry")) throw new Error(`${variant.name} homepage is missing its base-aware directory link or project title.`);
+  const assetPrefix = variant.basePath === "/" ? "/_astro/" : `${variant.basePath}/_astro/`;
+  const stylesheet = html.match(/<link rel="stylesheet" href="([^"]+\.css)">/)?.[1];
+  const script = html.match(/<script type="module" src="([^"]+\.js)"><\/script>/)?.[1];
+  for (const [kind, asset] of [["stylesheet", stylesheet], ["script", script]] as const) {
+    if (!asset || !asset.startsWith(assetPrefix)) throw new Error(`${variant.name} ${kind} URL is missing its base path.`);
+    const assetPath = join(variant.output, asset.slice(variant.basePath === "/" ? 1 : variant.basePath.length + 1));
+    if (!existsSync(assetPath)) throw new Error(`${variant.name} ${kind} URL does not map to a built asset: ${asset}.`);
+  }
   const files: string[] = [];
   await walk(variant.output, files);
   const apiPath = files.find((file) => file.replaceAll("\\", "/").endsWith("/api/v1/manifest.json"));
