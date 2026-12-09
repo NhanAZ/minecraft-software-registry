@@ -1,8 +1,9 @@
 ---
 import { Button } from "./ui/button";
 import type { SourceRecord } from "../lib/data";
-import { historical, label, list, number } from "../lib/presentation";
-import { displayDate, sitePath } from "../lib/urls";
+import { historical, label, list, numberFor } from "../lib/presentation";
+import { displayDate } from "../lib/urls";
+import { localizedPath, message, type Locale } from "../i18n";
 import TableRegion from "./TableRegion.astro";
 
 interface Props {
@@ -10,17 +11,19 @@ interface Props {
   observations?: Record<string, { githubStars?: { status: string; value: unknown } }>;
   families?: Map<string, string>;
   archive?: boolean;
+  locale?: Locale;
 }
-const { archive = false, records, observations, families } = Astro.props;
+const { archive = false, records, observations, families, locale = "en" } = Astro.props;
+const number = numberFor(locale);
 const columns = [
-  ["name", "Software"],
-  ["edition", "Edition"],
-  ["category", "Category"],
-  ["lifecycle", "Lifecycle"],
-  archive ? ["reviewed", "Reviewed"] : ["stars", "GitHub stars"],
+  ["name", message(locale, "common.softwareColumn")],
+  ["edition", message(locale, "common.edition")],
+  ["category", message(locale, "common.category")],
+  ["lifecycle", message(locale, "common.lifecycle")],
+  archive ? ["reviewed", message(locale, "common.reviewed")] : ["stars", message(locale, "common.githubStars")],
 ];
 const initial = new Set((archive ? records.filter((record) => historical.includes(record.lifecycle.status)) : records).slice(0, 25).map((record) => record.id));
-const title = archive ? "Historical software records" : "Software directory results";
+const title = message(locale, archive ? "common.historicalRecords" : "common.directoryResults");
 ---
 <TableRegion label={title} id="directory-table">
   <table class="directory-table">
@@ -35,7 +38,8 @@ const title = archive ? "Historical software records" : "Software directory resu
       {records.map((record) => {
         const metric = observations?.[record.id]?.githubStars;
         const stars = metric?.status === "ok" && typeof metric.value === "number" ? metric.value : undefined;
-        const search = [record.name, ...record.aliases, record.summary, ...(archive ? [] : [...record.tags, ...record.languages])].join(" ").toLocaleLowerCase("en");
+        const summary = message(locale, `softwareRecords.${record.id}.summary`);
+        const search = [record.name, ...record.aliases, record.summary, summary, ...(archive ? [] : [...record.tags, ...record.languages])].join(" ").toLocaleLowerCase(locale === "vi" ? "vi-VN" : "en-US");
         return <tr data-directory-row
           data-record={record.id}
           data-after-first={initial.has(record.id) ? undefined : "true"}
@@ -51,12 +55,12 @@ const title = archive ? "Historical software records" : "Software directory resu
           data-family={families?.get(record.id)}
           data-stars={stars}
           hidden={archive && !historical.includes(record.lifecycle.status)}>
-          <th scope="row"><a href={sitePath(`software/${record.id}/`)}>{record.name}</a><span class="row-summary">{record.summary}</span></th>
-          <td>{list(record.editions)}</td>
-          <td>{list(record.categories)}</td>
-          <td>{label(record.lifecycle.status)}</td>
-          {archive ? <td class="measurement">{displayDate(record.lifecycle.reviewedAt)}</td> :
-            <td class="number">{stars === undefined ? <span class="note">{metric?.status === "not-applicable" ? "Not applicable" : metric?.status === "stale" ? "Stale" : metric?.status === "error" ? "Collection error" : "Not observed"}</span> : number.format(stars)}</td>}
+          <th scope="row"><a href={localizedPath(locale, `software/${record.id}/`)}>{record.name}</a><span class="row-summary">{summary}</span></th>
+          <td>{list(record.editions, (value) => label(value, locale), locale)}</td>
+          <td>{list(record.categories, (value) => label(value, locale), locale)}</td>
+          <td>{label(record.lifecycle.status, locale)}</td>
+          {archive ? <td class="measurement">{displayDate(record.lifecycle.reviewedAt, locale)}</td> :
+            <td class="number">{stars === undefined ? <span class="note">{metric?.status === "not-applicable" ? message(locale, "labels.values.not-applicable") : metric?.status === "stale" ? message(locale, "common.stale") : metric?.status === "error" ? message(locale, "common.collectionError") : message(locale, "common.notObserved")}</span> : number.format(stars)}</td>}
         </tr>;
       })}
     </tbody>

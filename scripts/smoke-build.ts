@@ -30,7 +30,7 @@ for (const variant of variants) {
   const htmlPath = join(variant.output, "index.html");
   if (!existsSync(htmlPath)) throw new Error(`${variant.name} build did not emit the expected homepage at ${relative(root, htmlPath)}.`);
   const html = await readFile(htmlPath, "utf8");
-  const expectedPath = variant.basePath === "/" ? "/explore" : `${variant.basePath}/explore`;
+  const expectedPath = variant.basePath === "/" ? "/en/explore" : `${variant.basePath}/en/explore`;
   if (!html.includes(expectedPath) || !html.includes("Minecraft Software Registry")) throw new Error(`${variant.name} homepage is missing its base-aware directory link or project title.`);
   const assetPrefix = variant.basePath === "/" ? "/_astro/" : `${variant.basePath}/_astro/`;
   const directory = await readFile(join(variant.output, "explore", "index.html"), "utf8");
@@ -43,8 +43,14 @@ for (const variant of variants) {
     if (!existsSync(assetPath)) throw new Error(`${variant.name} asset URL does not map to a built asset: ${asset}.`);
   }
   if (!existsSync(join(variant.output, "404.html"))) throw new Error(`${variant.name} 404 page is missing.`);
+  for (const localizedPath of ["en/index.html", "vi/index.html", "en/explore/index.html", "vi/explore/index.html", "en/software/paper/index.html", "vi/software/paper/index.html"]) {
+    if (!existsSync(join(variant.output, localizedPath))) throw new Error(`${variant.name} build is missing localized route ${localizedPath}.`);
+  }
+  const englishPage = await readFile(join(variant.output, "en", "explore", "index.html"), "utf8");
+  const vietnamesePage = await readFile(join(variant.output, "vi", "explore", "index.html"), "utf8");
+  if (!englishPage.includes('<html lang="en">') || !vietnamesePage.includes('<html lang="vi">')) throw new Error(`${variant.name} localized routes have incorrect HTML language metadata.`);
   const sitemap = await readFile(join(variant.output, "sitemap.xml"), "utf8");
-  if (!sitemap.includes(`${environment.SITE_URL.replace(/\/$/, "")}${expectedPath}/`)) throw new Error(`${variant.name} sitemap is missing the base-aware directory URL.`);
+  if (!sitemap.includes(`${environment.SITE_URL.replace(/\/$/, "")}${expectedPath}/`) || !sitemap.includes(`${environment.SITE_URL.replace(/\/$/, "")}${variant.basePath === "/" ? "/vi/explore" : `${variant.basePath}/vi/explore`}/`)) throw new Error(`${variant.name} sitemap is missing a base-aware localized directory URL.`);
   const files: string[] = [];
   await walk(variant.output, files);
   const apiPath = files.find((file) => file.replaceAll("\\", "/").endsWith("/api/v1/manifest.json"));

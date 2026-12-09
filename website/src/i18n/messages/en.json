@@ -1,0 +1,539 @@
+{
+  "language": { "name": "English", "nameEnglish": "English", "english": "English", "vietnamese": "Tiếng Việt", "switch": "Change language", "switchCurrent": "Language: {current}", "menu": "Language" },
+  "theme": { "system": "System", "light": "Light", "dark": "Dark", "label": "Theme: {theme}" },
+  "nav": {
+    "skip": "Skip to content", "primary": "Primary", "explore": "Explore", "archive": "Archive", "rankings": "Rankings", "compare": "Compare",
+    "openData": "Open data", "scoring": "Scoring", "policies": "Policies", "licenses": "Licenses", "about": "About", "reference": "Reference",
+    "contribute": "Contribute", "home": "Minecraft Software Registry", "independent": "Independent community registry."
+  },
+  "common": {
+    "unknown": "Unknown", "notVerified": "Not verified", "notAvailable": "Not available", "notObserved": "Not observed", "notRecorded": "Not recorded",
+    "clearFilters": "Clear filters", "searchSoftware": "Search software", "searchArchive": "Search archive", "nameAliasKeyword": "Name, alias, or keyword",
+    "allEditions": "All editions", "allCategories": "All categories", "allLifecycle": "All lifecycle states", "allListings": "All listings",
+    "allLanguages": "All languages", "allSources": "All availability states", "allFamilies": "All families", "anyEdition": "Any listed edition", "primaryOnly": "Primary edition only",
+    "sortBy": "Sort by", "nameAZ": "Name (A to Z)", "nameZA": "Name (Z to A)", "category": "Category", "edition": "Edition", "lifecycle": "Lifecycle",
+    "githubStarsMost": "GitHub stars (most first)", "githubStarsFewest": "GitHub stars (fewest first)", "listingLevel": "Listing level", "language": "Language", "sourceAvailability": "Source availability", "lineageFamily": "Lineage family", "editionMatch": "Edition match",
+    "records": "software records", "archiveRecords": "archive records", "record": "record", "software": "software", "entry": "entry", "entries": "entries",
+    "pageStatus": "Page {page} of {pages}", "previous": "Previous", "next": "Next", "pages": "Pages", "loading": "Loading", "close": "Close",
+    "noMetrics": "No metrics have been collected yet.", "metricsLastSynced": "Metrics last synced {date}.", "openDataLink": "Open data", "source": "Source {id}", "unknownDays": "Unknown",
+    "days": "{count} days", "scope": "{label} scope", "activeFilters": "({count} active)", "resultCount": "{count} {noun}.", "archiveNoun": "archive", "softwareNoun": "software",
+    "noMatches": "No matching software", "trySearch": "Try another search term or clear the filters.", "tryLifecycle": "Try another search term or lifecycle scope.",
+    "unranked": "Unranked", "observed": "Observed", "stale": "Stale observation", "collectionError": "Collection error", "yes": "Yes", "no": "No",
+    "unknownCount": "{count} unknown", "clear": "Clear", "search": "Search", "allSoftware": "All software", "softwareColumn": "Software", "reviewed": "Reviewed", "githubStars": "GitHub stars", "historicalRecords": "Historical software records", "directoryResults": "Software directory results", "primaryEdition": "Primary edition", "primaryCategory": "Primary category", "rank": "Rank", "observation": "Observation", "score": "Score", "coverage": "Coverage", "noPublishedEntries": "No published entries for this view.", "sortEditionAZ": "Edition (A to Z)", "sortEditionZA": "Edition (Z to A)", "sortCategoryAZ": "Category (A to Z)", "sortCategoryZA": "Category (Z to A)", "sortLifecycleAZ": "Lifecycle (A to Z)", "sortLifecycleZA": "Lifecycle (Z to A)", "historicalArchive": "Historical archive", "softwareFamily": "{name} family"
+  },
+  "recordUi": {
+    "fields": { "primaryEdition": "Primary edition", "editions": "Editions", "primaryCategory": "Primary category", "categories": "Categories", "implementationBase": "Implementation base", "delivery": "Delivery", "languages": "Languages", "sourceAvailability": "Source availability", "maturity": "Maturity", "pricing": "Pricing", "tags": "Tags" },
+    "metric": { "githubStars": "GitHub stars", "githubForks": "GitHub forks", "githubSubscribers": "Subscribers", "githubOpenIssues": "Open issues", "githubOpenPullRequests": "Open pull requests", "releaseCount": "Published releases", "latestReleaseTag": "Latest release", "latestReleasePublishedAt": "Latest release date", "latestReleaseDownloads": "Latest release asset downloads", "repoCreatedAt": "Primary repository creation", "latestHumanCommitAt": "Latest named human commit", "activityAgeDays": "Age of latest named human commit", "commitsLast90Days": "Default branch commits in 90 days", "contributorsLast90Days": "Named contributors in 90 days", "contributorCount": "Lifetime contributors", "repoArchived": "Repository archived", "repoIsFork": "Repository is a fork", "repoPushedAt": "Repository push time" },
+    "scoreComponents": { "commitRecency": "Human commit recency", "releaseRecency": "Release recency", "githubStars": "GitHub stars", "githubForks": "GitHub forks", "commitsLast90Days": "Human commits in 90 days" },
+    "metricStatus": { "ok": "Observed", "missing": "Not observed", "notApplicable": "Not applicable", "stale": "Stale observation", "error": "Collection error" },
+    "contribution": "Contribution", "weight": "Weight", "decay": "Decay by half every {days} days", "logCap": "Log normalization, cap {cap}", "notApplicable": "Not applicable", "scoreWithheld": "Score withheld", "notAvailable": "Not available", "scoreReason": "No score information is available in this snapshot.", "capability": "Capabilities", "repositoryLink": "{role} repository", "metricsTable": "Observed project metrics", "versionNotRecorded": "not recorded", "pageDescription": "Explore {name} for its Minecraft editions, lifecycle evidence, compatibility, and observed metrics."
+  },
+  "referencePages": {
+    "openData": { "jsonExports": "JSON exports", "schemas": "Schemas and taxonomies", "buildManifest": "Build manifest", "softwareIndex": "Software index", "searchIndex": "Search index", "metricObservations": "Metric observations", "scoreExplanations": "Basic Score explanations", "metricBoards": "Metric leaderboards", "statistics": "Registry statistics", "reviewCandidates": "Review candidates", "recordExample": "Record example for {name}", "schema": "{name} schema", "taxonomy": "{name} taxonomy", "unique": "Unique records", "sync": "Last successful metrics sync", "sourceCommit": "Source commit", "categoryCoverage": "Records by primary category", "coverage": "Coverage and classification", "scoreCoverage": "Score and observation coverage", "recordsScoreStatus": "Records by score status", "observationsStatus": "Observations by status", "reuse": "Reuse and discovery", "reuseText": "Curated software records come from data/software/. Scheduled builds generate metrics and scores from observations. Read the scoring methodology, policies, and licenses for interpretation and reuse details.", "machineDiscovery": "Machine-readable discovery index" },
+    "scoring": { "coverageTitle": "Coverage and eligibility", "eligibilityText": "Basic Score applies to software with a public primary GitHub repository. At {rankCoverage}% fresh coverage, a score is eligible for ranking. At {provisionalCoverage}% coverage or above, a provisional score reweights the available components. Below that threshold the score is withheld. Each cohort groups records by primary edition and category and needs at least {minimum} eligible records for official ranks.", "boardTitle": "Individual leaderboards", "scopeText": "The current inputs favor projects hosted on GitHub. Repository age is a repository observation, and the project start date requires its own evidence. Advanced Score remains unpublished pending comparable evidence for its inputs.", "boardPopularity": "Orders public primary repositories by stars and then forks. Both counts measure repository attention.", "boardActivity": "Orders human-authored default-branch commits in the last 90 days and distinct named contributors. Excludes bots and fork-inherited history.", "boardDownloads": "Counts lifetime asset downloads for each latest published GitHub release. The scope covers the GitHub assets for that release.", "boardTrending": "Requires comparable observations from two real snapshots at least seven days apart.", "eligible": "{count} eligible records in this build.", "coverageFreshness": "Freshness windows and formulas for Basic Score inputs", "component": "Component", "weight": "Weight", "transform": "Transform", "freshness": "Freshness", "halfLife": "Decay by half every {days} days", "logCap": "Log normalization, cap {cap}", "days": "{count} days", "scoreEligibility": "{count} records have full coverage and {provisional} have provisional coverage." },
+    "licenses": { "codeTitle": "Source code", "codeText": "Original source code is available under the MIT License.", "codeLicense": "MIT License", "dataTitle": "Curated data", "dataText": "The original selection and arrangement of the dataset and its contributed facts are dedicated to the public domain under CC0 1.0 Universal.", "documentationTitle": "Documentation", "documentationText": "Original project prose and policies are shared under Creative Commons Attribution 4.0 International. Credit Minecraft Software Registry, link the license, and indicate changes when practical.", "thirdPartyTitle": "Third-party materials", "thirdPartyText": "The interface uses shadcn/ui components under the shadcn MIT License.", "rights": "Project names, marks, expressive descriptions, and linked software remain subject to the rights and terms of their respective owners.", "oreui": "The OreUI license notice applies to copies of the previous frontend that used OreUI.", "repositoryPolicy": "repository licensing policy", "fullScope": "See the repository licensing policy for the full scope." }
+  },
+  "licenseCopy": { "codeBefore": "Original source code is available under the ", "codeAfter": ".", "dataBefore": "The original selection and arrangement of the dataset and its contributed facts are dedicated to the public domain under ", "dataAfter": ".", "documentationBefore": "Original project prose and policies are shared under ", "documentationAfter": ". Credit Minecraft Software Registry, link the license, and indicate changes when practical.", "thirdPartyBefore": "The interface uses shadcn/ui components under the ", "thirdPartyAfter": ".", "oreuiBefore": "The ", "oreuiAfter": " license notice applies to copies of the previous frontend that used OreUI.", "repositoryBefore": "See the ", "repositoryAfter": " for the full scope." },
+  "aboutCopy": { "repository": "project repository", "licenseBefore": "See the ", "licenseLink": "licenses", "licenseAfter": " for reuse terms." },
+  "showcase": {
+    "actions": "Actions and overlays", "primaryAction": "Primary action", "disabledAction": "Disabled action", "loading": "Loading", "openDialog": "Open dialog", "dialogTitle": "Registry sources", "dialogDescription": "A record lists the sources behind its classification and lifecycle.", "openPopover": "Open popover", "snapshotLabel": "Snapshot information", "snapshotText": "A snapshot contains observations from one build.", "showTooltip": "Show tooltip", "tooltipText": "Open data includes versioned JSON exports.", "fields": "Fields and selection", "search": "Search", "searchPlaceholder": "Name or alias", "invalidSearch": "Invalid search", "edition": "Edition", "unavailable": "Unavailable", "disabledField": "Disabled field", "readOnly": "Read-only example", "historical": "Include historical records", "partial": "Partial selection", "observations": "Show observations", "alwaysVisible": "Always visible", "invalidTitle": "Enter a software name or alias", "invalidDescription": "The search needs at least one letter or number.", "panels": "Panels and disclosure", "recordSections": "Record sections", "summary": "Summary", "evidence": "Evidence", "summaryText": "Classification and lifecycle at a glance.", "evidenceText": "Sources support individual claims.", "disclosure": "Disclosure", "disclosureText": "Supplementary content is available with scripts disabled."
+  },
+  "labels": {
+    "values": {
+      "java": "Java", "bedrock": "Bedrock", "legacy-console": "Legacy console", "education": "Education", "edition-independent": "Edition independent", "multi-edition": "Multi-edition",
+      "server-software": "Server software", "proxy": "Proxy", "protocol-bridge": "Protocol bridge", "mod-loader": "Mod loader", "server-extension": "Server extension", "protocol-library": "Protocol library", "launcher": "Launcher", "client": "Client", "management-panel": "Management panel", "world-editor": "World editor", "map-renderer": "Map renderer", "monitoring-tool": "Monitoring tool", "developer-tool": "Developer tool", "general-library": "General library",
+      "active": "Active", "maintained": "Maintained", "on-hold": "On hold", "dormant": "Dormant", "presumed-abandoned": "Presumed abandoned", "discontinued": "Discontinued", "unknown": "Unknown",
+      "open-source": "Open source", "source-available": "Source available", "closed-source": "Closed source", "not-applicable": "Not applicable", "independent": "Independent", "variant": "Variant", "watchlist": "Watchlist",
+      "standalone": "Standalone", "vanilla-based": "Vanilla-based", "hybrid": "Hybrid", "confirmed": "Confirmed", "probable": "Probable", "low": "Low", "high": "High", "medium": "Medium",
+      "fork-of": "Fork of", "derived-from": "Derived from", "successor-of": "Successor of", "extends": "Extends", "depends-on": "Depends on", "renamed-to": "Renamed to", "merged-into": "Merged into",
+      "docs": "Documentation", "website": "Website", "issues": "Issues", "downloads": "Downloads", "community": "Community", "source-code": "Source code", "repository": "Repository", "primary": "Primary",
+      "client-software": "Client software", "other": "Other", "education": "Education Edition", "compatible-with": "Compatible with", "available": "Available", "partially-available": "Partially available", "archived": "Archived", "public": "Public", "alpha": "Alpha", "prototype": "Prototype", "free": "Free", "paid": "Paid", "bridge": "Bridge", "extension": "Extension", "library": "Library", "loader": "Loader", "server": "Server", "tool": "Tool", "historical": "Historical", "maintainer-statement": "Maintainer statement", "official-docs": "Official documentation", "official-site": "Official site", "release": "Release", "ok": "Observed", "missing": "Missing", "ranked": "Ranked", "provisional": "Provisional", "insufficient-data": "Insufficient data", "not-applicable": "Not applicable"
+    }
+  },
+  "pages": {
+    "home": { "title": "Minecraft Software Registry", "description": "Find Minecraft Java and Bedrock software and check the evidence behind each record.", "lede": "Find Minecraft Java and Bedrock software. Check compatibility, development history, and the sources behind each record.", "searchLabel": "Search the registry", "browse": "Browse all software", "census": "Registry census", "countsNote": "Counts group records by primary edition.", "openData": "Open data", "categories": "Browse by category", "more": "More ways to browse", "archiveTitle": "Historical archive", "archiveText": "Follow discontinued and presumed-abandoned projects, and find the separate scopes for dormant and on-hold software.", "rankTitle": "Rankings and metrics", "rankText": "Compare observed activity, popularity, release downloads, and star growth.", "editionJava": "Java Edition", "editionBedrock": "Bedrock Edition" },
+    "explore": { "title": "Explore software", "description": "Search, filter, and sort the registry by edition, category, lifecycle, and project metrics.", "lede": "Search the directory of Minecraft software and open a record for its evidence.", "searchFilter": "Search and filter software", "moreFilters": "More filters", "noMatches": "No matching software", "tryAgain": "Try another search term or clear the filters.", "directoryPages": "Directory pages" },
+    "archive": { "title": "Historical archive", "description": "Browse discontinued and presumed-abandoned Minecraft software and inspect the evidence behind its development lifecycle.", "lede": "Browse discontinued and presumed-abandoned software. Open a record for its lifecycle evidence, historical links, and known successors.", "searchFilter": "Search and filter archive", "discontinuedAbandoned": "Discontinued and presumed abandoned", "search": "Search archive", "noMatches": "No matching software", "tryAgain": "Try another search term or lifecycle scope.", "pages": "Archive pages", "note": "Automated activity signals can prompt a lifecycle review.", "policyLink": "Read the registry policies" },
+    "rankings": { "title": "Rankings and metrics", "description": "Compare published Minecraft software observations across five rankings.", "lede": "Compare development activity, popularity, and release downloads. Each board explains what it measures.", "snapshot": "Snapshot dated {date}.", "nav": "Rankings on this page", "filter": "Filter rankings", "edition": "Primary edition", "category": "Primary category", "basicEligibility": "{eligible} of {total} records meet the score eligibility rules for {profile}. Official ranks require at least three eligible records in the same primary edition and category. Provisional scores use available fresh metrics and rescale their weights.", "methodology": "Scoring methodology", "json": "Leaderboard JSON", "basic": "Basic Score", "basicDescription": "Uses human commit and release recency, GitHub stars and forks, and human commits over 90 days.", "popularity": "GitHub popularity", "popularityDescription": "Orders public primary repositories by stars and then forks. Both counts measure repository attention.", "activity": "Development activity", "activityDescription": "Orders human-authored default-branch commits in the last 90 days and distinct named contributors. Excludes bots and fork-inherited history.", "downloads": "Latest release downloads", "downloadsDescription": "Counts lifetime asset downloads for each latest published GitHub release. The scope covers the GitHub assets for that release.", "trending": "Growing stars", "trendingDescription": "Requires comparable observations from two real snapshots at least seven days apart.", "stars": "Stars", "forks": "Forks", "commits90": "Commits in 90 days", "contributors90": "Contributors in 90 days", "latestCommitAge": "Latest commit age", "releaseDownloads": "Downloads", "release": "Release", "releaseAge": "Release age", "starsGained": "Stars gained", "forksGained": "Forks gained", "periodStart": "Start of period" },
+    "compare": { "title": "Compare software", "description": "Read up to four Minecraft software records side by side.", "lede": "Select two to four software records to compare their classification, lifecycle, and observed metrics. Share the URL to keep the same selection.", "choose": "Choose software", "registryField": "Registry field", "selection": "Software selection", "selectionLabel": "Software {number}{optional}", "optional": " (optional)", "invalid": "Choose between two and four different software records.", "empty": "Select software above to compare records.", "invalidUrl": "The URL must contain up to four software IDs from the registry. Choose records to update the comparison.", "different": "Select different software in each field.", "oneMore": "Choose at least one more record.", "twoMinimum": "Choose at least two records.", "comparing": "Comparing {count} records.", "clearSelection": "Clear selection", "exploreIndividual": "Explore individual software records", "enableJavascript": "Enable JavaScript to use the comparison controls.", "matrix": "Selected records", "tableLabel": "Software comparison", "caption": "Selected software compared by registry field" },
+    "about": { "title": "About", "description": "The Minecraft Software Registry is an independent reference for software used with Java Edition and Bedrock Edition.", "scopeTitle": "What the registry covers", "scopeText": "The directory includes servers, proxies, protocol bridges, loaders, and related tools. Historical releases and successor projects help document how the ecosystem developed.", "directory": "software directory", "archive": "archive", "browseLead": "Browse the ", "orVisit": " or visit the ", "evidenceTitle": "Evidence and review", "evidenceText": "Maintainers review identity, classification, and lifecycle claims against cited sources. Collection jobs observe public metrics and calculate scores separately.", "readLead": "Read the ", "and": " and ", "policy": "registry policies", "scoring": "scoring methodology", "snapshot": "Current snapshot", "datasetVersion": "Dataset version", "buildDate": "Build date", "lastSync": "Last successful metrics sync", "awaiting": "Awaiting the first successful collection", "exports": "View the static exports", "privacy": "Privacy and affiliation", "privacyText": "Browsing requires no account. The site uses local storage for your theme and language preferences and includes no tracking. The host may process standard request logs under its own terms.", "trademark": "Minecraft is a trademark of Mojang and Microsoft. This community registry is independent and unaffiliated with either company.", "licenseReuse": "See the licenses for reuse terms.", "contribute": "Contribute", "suggestLead": "Open an issue in the ", "suggestTail": " to suggest software or report a correction.", "contributionGuide": "Read the contribution guide", "noRepository": "This build has no configured repository link. See CONTRIBUTING.md in the source checkout." },
+    "policies": { "title": "Registry policies", "description": "Policies guide which records are included, how claims are verified, and how the registry is maintained.", "editorial": "Editorial decisions", "maintenance": "Maintenance", "unavailable": "Repository links are unavailable in this build. The paths above are relative to the source checkout.", "items": { "inclusion": "Inclusion", "forks": "Forks and variants", "identity": "Project identity", "classification": "Classification", "lifecycle": "Lifecycle", "archive": "Archive", "evidence": "Evidence", "review": "Record review", "automation": "Automation", "storage": "Storage", "security": "Security" } },
+    "licenses": { "title": "Licenses", "description": "License terms for the registry source code, curated data, documentation, and third-party materials.", "code": "Source code", "codeText": "Original source code is available under the MIT License.", "data": "Curated data", "dataText": "The original selection and arrangement of the dataset and its contributed facts are dedicated to the public domain under CC0 1.0 Universal.", "documentation": "Documentation", "documentationText": "Original project prose and policies are shared under Creative Commons Attribution 4.0 International. Credit Minecraft Software Registry, link the license, and indicate changes when practical.", "thirdParty": "Third-party materials", "thirdPartyText": "The interface uses shadcn/ui components under the shadcn MIT License.", "rights": "Project names, marks, expressive descriptions, and linked software remain subject to the rights and terms of their respective owners.", "oreui": "The OreUI license notice applies to copies of the previous frontend that used OreUI.", "policy": "See the repository licensing policy for the full scope." },
+    "openData": { "title": "Open data", "description": "Download the registry's software records, schema definitions, and observations as versioned static files.", "snapshot": "Dataset snapshot", "unique": "Unique records", "sourceCommit": "Source commit", "localBuild": "Local build", "awaiting": "Awaiting collection", "coverage": "Coverage and classification", "categorySummary": "Records by primary category", "scoreSummary": "Score and observation coverage", "scoreStatus": "Records by score status", "observationStatus": "Observations by status", "reuse": "Reuse and discovery", "reuseText": "Curated software records come from data/software/. Scheduled builds generate metrics and scores from observations. Read the methodology, policies, and licenses for interpretation and reuse details.", "methodology": "methodology", "policies": "policies", "licenses": "licenses", "llms": "Machine-readable discovery index" },
+    "scoring": { "title": "Scoring methodology", "description": "Basic Score summarizes published GitHub observations. Separate leaderboards preserve the meaning of each metric.", "inputs": "Basic Score inputs", "calculated": "Methodology {version}. Calculated as of {date}. {ranked} records have full coverage and {provisional} have provisional coverage.", "weights": "Basic Score weights and freshness", "coverage": "Coverage and eligibility", "coverageText": "Missing or stale observations reduce coverage. The scores describe source activity and popularity. They give no assessment of quality, safety, compatibility, performance, or suitability.", "boards": "Individual leaderboards", "eligible": "{count} eligible records in this build.", "scope": "Scope", "scopeText": "The current inputs favor projects hosted on GitHub. Repository age is a repository observation, and the project start date requires its own evidence. Advanced Score remains unpublished pending comparable evidence for its inputs.", "exportsIntro": "Browse ", "exportsJoin": " and ", "basicJson": "Basic Score JSON", "leaderboardJson": "leaderboard JSON", "profileSource": "View the profile source" },
+    "components": { "title": "Component showcase", "description": "Review registry components and interaction states." },
+    "software": {
+      "breadcrumb": "Explore software", "aliases": "Also known as {aliases}.", "authors": "Authors", "officialWebsite": "Official website", "primaryRepository": "Primary repository", "compare": "Compare software", "rawJson": "View raw JSON", "classification": "Classification", "license": "License", "projectStart": "Project start", "firstRelease": "First release", "registryId": "Registry ID", "added": "Added to the registry", "reviewed": "Record reviewed", "officialLinks": "Official links", "listing": "Registry listing", "curatedSource": "Curated record source", "lifecycle": "Development lifecycle", "confidence": "{level} confidence", "meaningfulActivity": "Meaningful activity", "discontinued": "Discontinued", "availability": "Availability", "repositoryState": "Repository state", "lifecycleReviewed": "Lifecycle reviewed", "history": "Project history", "compatibility": "Compatibility", "minecraftVersions": "Minecraft versions", "clientServerCompatibility": "Client and server edition compatibility", "client": "Client", "server": "Server", "status": "Status", "sources": "Sources", "capabilities": "Capabilities", "lineage": "Lineage and relationships", "noRelationships": "No relationships are documented in this snapshot.", "outgoing": "Links from this record", "incoming": "Links from other records", "metrics": "Observed project metrics", "metricTable": "Project metrics, observation status, and provenance", "metric": "Metric", "valueStatus": "Value and status", "observed": "Observed", "sourceMethod": "Source and method", "noObservation": "No observation collected.", "score": "Basic Score", "freshCoverage": "{coverage}% fresh input coverage", "profile": "Profile {profile}, methodology {methodology}, as of {date}.", "scoreComponents": "Basic Score components", "scoreInputs": "Basic Score inputs and contributions", "scoreUnavailable": "No score information is available in this snapshot.", "methodologyLink": "Read the scoring methodology", "evidence": "Evidence and sources", "checked": "Checked {date}.", "classificationTable": "Classification", "addedToRegistry": "Added to the registry", "sourceScope": "{label} scope"
+    }
+  },
+  "softwareRecords": {
+    "ableunion-pocketmine-mp": {
+      "summary": "A historical PocketMine-MP fork published by AbleUnion for Bedrock servers."
+    },
+    "adventure": {
+      "summary": "A user-interface library for Minecraft: Java Edition"
+    },
+    "allay": {
+      "summary": "A from-scratch Minecraft Bedrock server written in Java with multi-version support and a documented install path."
+    },
+    "alphamc": {
+      "summary": "A historical Python server project for Minecraft Pocket Edition."
+    },
+    "altay": {
+      "summary": "A PHP server for Minecraft Bedrock Edition and a documented fork of PocketMine-MP."
+    },
+    "amber": {
+      "summary": "A multiversion Bedrock server fork of PocketMine-MP, maintained within an open-source server ecosystem."
+    },
+    "amp": {
+      "summary": "A paid server management application that can deploy and administer Minecraft servers."
+    },
+    "arclight": {
+      "summary": "A hybrid Java server that combines mod-loader support with Bukkit and Spigot plugin APIs."
+    },
+    "atlauncher": {
+      "summary": "ATLauncher is a Launcher for Minecraft which integrates multiple different ModPacks to allow you to download and install ModPacks easily and quickly."
+    },
+    "atmospe": {
+      "summary": "A PocketMine-MP-derived Bedrock server with a modified world generator and historical .phar builds."
+    },
+    "axolotl-pm": {
+      "summary": "An actively maintained PocketMine-MP fork continuing the PHP Bedrock server and plugin ecosystem."
+    },
+    "basalt": {
+      "summary": "A customizable Minecraft Bedrock server written in C# for .NET, with plugin and build instructions."
+    },
+    "bdsx": {
+      "summary": "A Node.js extension framework that modifies Mojang’s Bedrock Dedicated Server."
+    },
+    "bedrock-dedicated-server": {
+      "summary": "Mojang's official downloadable server software for hosting Minecraft Bedrock Edition multiplayer worlds."
+    },
+    "bedrock-powder": {
+      "summary": "A historical C++ implementation of Minecraft Bedrock server software."
+    },
+    "better-altay": {
+      "summary": "A PHP Bedrock server fork of PocketMine-MP and Altay with its own releases and compatibility changes."
+    },
+    "betterpmmp": {
+      "summary": "A PocketMine-MP derivative that documents performance, gameplay and quality-of-life changes."
+    },
+    "blackbirdmc": {
+      "summary": "A JavaScript server implementation for Minecraft Bedrock Edition."
+    },
+    "bluelight": {
+      "summary": "A historical Pocket Edition server fork based on PocketMine-derived code."
+    },
+    "bukkitpe": {
+      "summary": "An early Java server and plugin API project for Minecraft Pocket Edition."
+    },
+    "bungeecord": {
+      "summary": "A layer 7 proxy and API designed to connect players across multiple Minecraft servers."
+    },
+    "canarymod": {
+      "summary": "A historical Java server wrapper and plugin library with built-in data and permission management."
+    },
+    "catserver": {
+      "summary": "A Forge and Bukkit hybrid Java server with separately published branches for Minecraft 1.12.2, 1.16.5, and 1.18.2."
+    },
+    "cenisys": {
+      "summary": "A historical concurrent C++ implementation of Minecraft Pocket Edition server software."
+    },
+    "chorus": {
+      "summary": "A Minecraft Bedrock server written in Rust, built on bedrock-rs and Bevy ECS."
+    },
+    "cleanroom": {
+      "summary": "A modernized Minecraft 1.12.2 mod loader ecosystem continued from Forge, with a current installer and server distribution."
+    },
+    "clearsky": {
+      "summary": "A historical PocketMine-MP fork with additional Minecraft Pocket Edition server features."
+    },
+    "cloudburst-nukkit": {
+      "summary": "A Java server implementation for Minecraft Bedrock Edition with documented build, run, and plugin API paths."
+    },
+    "cloudburst-server": {
+      "summary": "A Java Bedrock-first server forked from Cloudburst Nukkit, with its own server API and build path."
+    },
+    "coreminepe": {
+      "summary": "A PocketMine fork documented for Minecraft Bedrock 1.0.5-era clients."
+    },
+    "craftbukkit": {
+      "summary": "The Bukkit plugin server implementation that SpigotMC BuildTools compiles alongside Spigot."
+    },
+    "crafty-controller": {
+      "summary": "A self-hosted control panel for creating and managing Minecraft servers."
+    },
+    "cuberite": {
+      "summary": "A C++ Minecraft server compatible with Java Edition clients, with a Lua plugin API and documented protocol range."
+    },
+    "curseforge-app": {
+      "summary": "A desktop app for finding, installing and managing Minecraft Java modpacks."
+    },
+    "devmine": {
+      "summary": "A Pocket Edition server implementation with a codebase separate from PocketMine."
+    },
+    "dirtserver": {
+      "summary": "An early JavaScript Bedrock server project with RakNet handling."
+    },
+    "dragmine": {
+      "summary": "A PHP Minecraft Bedrock server with a 1.3-dev release and shell startup script."
+    },
+    "dragonfly": {
+      "summary": "Bedrock Edition server software written in Go and commonly embedded as a library."
+    },
+    "dragonproxy": {
+      "summary": "A historical protocol proxy that let Bedrock clients join Java Edition servers."
+    },
+    "dualnova": {
+      "summary": "A Java server for Minecraft Pocket Edition and Windows 10 clients."
+    },
+    "element-zero": {
+      "summary": "A wrapper for running the official Bedrock Dedicated Server with Linux and mod support."
+    },
+    "elywing": {
+      "summary": "A historical Minecraft Pocket Edition server project."
+    },
+    "endako": {
+      "summary": "A customizable PHP server for Minecraft Pocket Edition 1.2.0.7."
+    },
+    "endstone": {
+      "summary": "A Bedrock Dedicated Server based implementation with vanilla features and a Python and C++ plugin API."
+    },
+    "eskobe": {
+      "summary": "A BetterAltay fork extending support for older PocketMine and Altay APIs."
+    },
+    "extropy": {
+      "summary": "A historical Pocket Edition protocol server derived from PocketMine-Soft."
+    },
+    "fabric-loader": {
+      "summary": "A lightweight mod loader that discovers and loads Fabric-compatible mods for Minecraft Java Edition."
+    },
+    "fabric-loom": {
+      "summary": "Gradle build system plugin used to automate the setup of a minecraft mod development environment."
+    },
+    "floodgate": {
+      "summary": "A Geyser companion that lets Bedrock accounts connect to supported Java servers without a Java account."
+    },
+    "folia": {
+      "summary": "A Paper fork that runs independent regions on separate threads in a Java server."
+    },
+    "forgegradle": {
+      "summary": "Minecraft mod development framework used by Forge and FML for the gradle build system"
+    },
+    "freven": {
+      "summary": "A PocketMine and Genisys-derived server with plugin and packet debugging features."
+    },
+    "ftb-app": {
+      "summary": "Feed The Beast’s desktop launcher for installing and managing modded Minecraft."
+    },
+    "gale": {
+      "summary": "A high-performance server fork of Paper, without behavioral changes."
+    },
+    "gate-proxy": {
+      "summary": "Build efficient Bedrock & Java Minecraft networks with multi-version support. Powers global Connect network at production scale. Runs with 10MB."
+    },
+    "gdlauncher-carbon": {
+      "summary": "The current GDLauncher desktop application rewritten from its legacy client."
+    },
+    "gdlauncher": {
+      "summary": "[ARCHIVED - CHECK OUT THE NEW GDLAUNCHER CARBON] GDLauncher is a simple, yet powerful Minecraft custom launcher with a strong focus on the user experience"
+    },
+    "genisys": {
+      "summary": "A historical Pocket Edition server fork with additional gameplay features."
+    },
+    "genisyspro": {
+      "summary": "A historical Genisys-derived server for Pocket Edition and Windows 10 clients."
+    },
+    "geyser": {
+      "summary": "A protocol bridge that lets Bedrock Edition clients connect to Java Edition servers."
+    },
+    "glowstone": {
+      "summary": "A from-scratch Java server implementation with native support for Bukkit-compatible plugin APIs."
+    },
+    "gomine": {
+      "summary": "A multithreaded Bedrock server and plugin API written in Go."
+    },
+    "gomint": {
+      "summary": "A Java Bedrock server designed around fast startup, low resource use and plugins."
+    },
+    "greenfrogmcbe": {
+      "summary": "An early Node.js Bedrock server project that is explicitly not production ready."
+    },
+    "hmcl": {
+      "summary": "A Minecraft Launcher which is multi-functional, cross-platform and popular"
+    },
+    "hydracon": {
+      "summary": "A historical Pocket Edition server with an extensible plugin system."
+    },
+    "imagicalmine": {
+      "summary": "A PocketMine-derived server with an explicit project discontinuation announcement."
+    },
+    "itzg-docker-minecraft-server": {
+      "summary": "Docker image that provides a Minecraft Server for Java Edition that automatically installs/upgrades versions, modloaders, modpacks and more at startup"
+    },
+    "jenisys3": {
+      "summary": "A Java rewrite derived from Genisys for Minecraft Pocket Edition."
+    },
+    "jsprismarine": {
+      "summary": "A TypeScript server for Minecraft Bedrock Edition with documented nightly builds and a source-based run path."
+    },
+    "jukeboxmc": {
+      "summary": "A Java server project created to explore the Minecraft Bedrock protocol."
+    },
+    "leafmcbe": {
+      "summary": "A TypeScript Bedrock server project with a README that described an unfinished implementation."
+    },
+    "leaves": {
+      "summary": "A Paper fork focused on fixing selected vanilla gameplay properties, with its own builds and documentation."
+    },
+    "leveryl": {
+      "summary": "A PocketMine-derived server with additional features for older Bedrock releases."
+    },
+    "levilamina": {
+      "summary": "An unofficial Bedrock Dedicated Server mod loader with APIs and development support for C++ mods."
+    },
+    "likemp": {
+      "summary": "A PocketMine API fork that implemented additional legacy Bedrock gameplay features."
+    },
+    "limonite": {
+      "summary": "An early Rust implementation of Minecraft Bedrock server software."
+    },
+    "litecore": {
+      "summary": "A historical Pocket Edition server with an extensive plugin API."
+    },
+    "liteloader": {
+      "summary": "A lightweight client-side Minecraft mod loader for mods that do not modify game mechanics, compatible with Forge and FML."
+    },
+    "luckperms": {
+      "summary": "A permissions system for Minecraft servers that organizes player access through groups and permissions."
+    },
+    "lumi": {
+      "summary": "A Java server for Minecraft Bedrock Edition, forked from Nukkit-MOT and focused on multiversion support."
+    },
+    "magma": {
+      "summary": "A NeoForge hybrid Java server that combines mod support with Bukkit plugin compatibility."
+    },
+    "magmablock": {
+      "summary": "A Nukkit fork with separately documented Pocket Edition server features."
+    },
+    "mc-router": {
+      "summary": "Routes Minecraft client connections to backend servers based upon the requested server address"
+    },
+    "mcprotocollib": {
+      "summary": "A library for communication with a Minecraft client/server."
+    },
+    "mcsm": {
+      "summary": "Quick deployment, distributed, multi-user, modern management panel for Minecraft and Steam game servers / 快速安装，分布式架构，多用户，现代化的 Minecraft 和 Steam 游戏服务器管理面板"
+    },
+    "mcupdater": {
+      "summary": "A Minecraft launcher and instance manager maintained in the current MCUpdater workspace."
+    },
+    "minecraft-forge": {
+      "summary": "A Java Edition mod loader and framework with official installer and server installation support."
+    },
+    "minecraft-java-server": {
+      "summary": "Mojang's official downloadable server JAR for hosting Minecraft Java Edition multiplayer."
+    },
+    "minecraft-launcher": {
+      "summary": "Microsoft’s official desktop launcher for Minecraft Java and Bedrock installations."
+    },
+    "minecraft-protocol": {
+      "summary": "Parse and serialize minecraft packets, plus authentication and encryption."
+    },
+    "minejs": {
+      "summary": "A historical Node.js implementation of Pocket Edition server software."
+    },
+    "minestom": {
+      "summary": "A Java library and API for developers who want to build custom Minecraft server software."
+    },
+    "minet": {
+      "summary": "A C# Bedrock server focused on performance and server extensibility."
+    },
+    "mineturtle": {
+      "summary": "A Java Pocket Edition server that aimed for vanilla gameplay."
+    },
+    "mirai": {
+      "summary": "A Rust Bedrock server prototype whose README says it is not fit for production."
+    },
+    "modrinth-app": {
+      "summary": "The Modrinth monorepo containing all code which powers Modrinth!"
+    },
+    "multicraft": {
+      "summary": "A commercial control panel for managing Minecraft Java servers."
+    },
+    "multimc": {
+      "summary": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once"
+    },
+    "nekomine-mp": {
+      "summary": "A PocketMine-derived server with additional command and block work."
+    },
+    "neoforge": {
+      "summary": "A community modding API and loader for Minecraft Java Edition, based on Forge."
+    },
+    "nethergames-pocketmine-mp": {
+      "summary": "A multi-protocol Bedrock server fork of PocketMine-MP with protocol-specific block and item handling."
+    },
+    "netherserv": {
+      "summary": "An early C# Minecraft Pocket Edition server experiment with a Windows Forms interface and RakNet protocol code."
+    },
+    "netrex": {
+      "summary": "An early Rust and TypeScript server project for Minecraft Bedrock."
+    },
+    "nodemine": {
+      "summary": "A work-in-progress Node.js server project for Minecraft Pocket Edition."
+    },
+    "nukkit-mot": {
+      "summary": "A Java Bedrock server fork of Nukkit with multi-version support, NetEase client compatibility, and downloadable builds."
+    },
+    "nukkit-petterim1-edition": {
+      "summary": "A Java Bedrock server project publishing versioned builds and protocol compatibility updates."
+    },
+    "numerous-alpaca": {
+      "summary": "A JavaScript server implementation for Pocket Edition with a JavaScript API."
+    },
+    "opentouch": {
+      "summary": "A deprecated PocketMine-based Bedrock server with additional API and mod support."
+    },
+    "paper": {
+      "summary": "A Java Edition server implementation focused on correcting gameplay inconsistencies and improving server performance."
+    },
+    "paperweight": {
+      "summary": "Gradle build system plugin for Paper and Paper forks"
+    },
+    "pcl2": {
+      "summary": "A Windows launcher for Minecraft Java with version and mod management."
+    },
+    "piemc": {
+      "summary": "An early Python server project for Minecraft Bedrock Edition."
+    },
+    "pocketmine-mp": {
+      "summary": "A customizable Bedrock server implementation with a plugin API, written primarily in PHP."
+    },
+    "pocketmine-plus-plus-legacy": {
+      "summary": "A PocketMine-derived server core for early Pocket Edition releases."
+    },
+    "pocketnode": {
+      "summary": "A Node.js server implementation for Minecraft Bedrock."
+    },
+    "podrum": {
+      "summary": "A Bedrock server project that moved from a Python prototype to a C implementation."
+    },
+    "powerallay": {
+      "summary": "A TypeScript project identified as Minecraft Bedrock server software."
+    },
+    "powernukkit": {
+      "summary": "A Nukkit fork with additional Bedrock protocol features."
+    },
+    "powernukkitx": {
+      "summary": "An open-source Bedrock Edition server implementation written in Java with plugin support."
+    },
+    "prism-launcher": {
+      "summary": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once (Fork of MultiMC)"
+    },
+    "prismarine-0-12": {
+      "summary": "A PocketMinePlusPlus-derived server targeting Minecraft Pocket Edition 0.12.1."
+    },
+    "pufferfish": {
+      "summary": "A high-performance Paper fork designed for larger Minecraft Java servers, with server-specific patches and downloads."
+    },
+    "pufferpanel": {
+      "summary": "PufferPanel is an open source game server management panel, designed for both small networks and personal use"
+    },
+    "pumpkin": {
+      "summary": "A Rust Minecraft server that allows Java and Bedrock clients to join the same world with official builds."
+    },
+    "purpur": {
+      "summary": "A Paper-based Java server distribution that adds configurable gameplay features."
+    },
+    "quilt-loader": {
+      "summary": "A loader for Quilt mods that provides mod loading facilities and a public Java API."
+    },
+    "rift": {
+      "summary": "A fork of the Rift mod loader and API with ports for Minecraft 1.13.1 and 1.13.2."
+    },
+    "rockit-lms": {
+      "summary": "A planned Go server implementation for Minecraft Pocket Edition."
+    },
+    "saddle": {
+      "summary": "A Go server built on Dragonfly that explored a modular Bedrock plugin system."
+    },
+    "selery": {
+      "summary": "A D implementation targeting Minecraft Bedrock 1.2 and Java 1.10 to 1.12."
+    },
+    "serenity": {
+      "summary": "A Minecraft Bedrock server written in Rust and TypeScript with a plugin API and published binaries."
+    },
+    "shadepe": {
+      "summary": "A historical SpigotPE fork for Minecraft Pocket Edition."
+    },
+    "specter": {
+      "summary": "A configurable historical Bedrock server implementation written in Go."
+    },
+    "spidermine": {
+      "summary": "An early Android Java project containing Minecraft Pocket Edition server, world, and network code."
+    },
+    "spigot": {
+      "summary": "A Java server distribution produced by SpigotMC BuildTools with official build and installation instructions."
+    },
+    "spongeforge": {
+      "summary": "A historical Forge mod that implemented the SpongeAPI for modded Java servers."
+    },
+    "spongevanilla": {
+      "summary": "A historical standalone SpongeAPI implementation created by patching the Vanilla Java server."
+    },
+    "starrysky": {
+      "summary": "A Pocket Edition server based on PocketMine code."
+    },
+    "steadfast-hybrid": {
+      "summary": "An unfinished PHP Bedrock server project targeting Minecraft Pocket Edition protocol versions 20 through 25."
+    },
+    "steadfast2": {
+      "summary": "A PocketMine-derived server whose maintainers ended support at Bedrock 1.19.70."
+    },
+    "synapsenet": {
+      "summary": "A PHP Bedrock server with a separate plugin API from PocketMine."
+    },
+    "t-star": {
+      "summary": "A historical PHP server core project linked to the PocketMine team."
+    },
+    "technic-launcher": {
+      "summary": "A desktop launcher for installing and managing Technic Minecraft modpacks."
+    },
+    "tenet": {
+      "summary": "A Forge hybrid Java server implementing the Bukkit and Spigot APIs, continued from the transferred Mohist repository."
+    },
+    "thermos": {
+      "summary": "A historical Minecraft 1.7.10 Forge server that implemented the Spigot and Bukkit APIs with performance and compatibility patches."
+    },
+    "tiny-remapper": {
+      "summary": "Tiny JAR remapping tool."
+    },
+    "travertine": {
+      "summary": "Waterfall with 1.7 support"
+    },
+    "vanillamine": {
+      "summary": "A Bedrock server fork that adds vanilla gameplay while retaining PocketMine-MP 5 plugin compatibility."
+    },
+    "vedrock": {
+      "summary": "An early-development Minecraft Bedrock server project written in V."
+    },
+    "velocity": {
+      "summary": "A Minecraft server proxy with documented server support, scalability, and a proxy API."
+    },
+    "viaproxy": {
+      "summary": "Standalone proxy which allows players to join EVERY Minecraft server version (Classic, Alpha, Beta, Release, Bedrock)"
+    },
+    "viaversion": {
+      "summary": "A protocol translation project that lets newer Minecraft clients join older Java servers and proxies."
+    },
+    "voxelwind": {
+      "summary": "An unfinished Java Bedrock server project that aimed for a Java-first API."
+    },
+    "waterfall": {
+      "summary": "BungeeCord fork that aims to improve performance and stability."
+    },
+    "youer": {
+      "summary": "A NeoForge hybrid server implementing Paper and Purpur APIs for Minecraft Java Edition."
+    }
+  }
+}

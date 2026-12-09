@@ -1,11 +1,12 @@
 ---
 import { Button } from "./ui/button";
-interface Props { label: string; total?: number; size?: number }
-const { label, total = 0, size = 25 } = Astro.props;
+import { message, messageTemplate, type Locale } from "../i18n";
+interface Props { label: string; total?: number; size?: number; locale?: Locale }
+const { label, total = 0, size = 25, locale = "en" } = Astro.props;
 const pages = Math.max(1, Math.ceil(total / size));
 ---
-<nav class="pagination" data-pagination aria-label={label} hidden={pages <= 1} data-enhancement>
-  <Button variant="outline" type="button" data-page-previous disabled>Previous</Button>
-  <span data-page-status aria-live="polite">Page 1 of {pages}</span>
-  <Button variant="outline" type="button" data-page-next disabled={pages <= 1}>Next</Button>
+<nav class="pagination" data-pagination aria-label={label} data-status-template={messageTemplate(locale, "common.pageStatus")} hidden={pages <= 1} data-enhancement>
+  <Button variant="outline" type="button" data-page-previous disabled>{message(locale, "common.previous")}</Button>
+  <span data-page-status aria-live="polite">{message(locale, "common.pageStatus", { page: 1, pages })}</span>
+  <Button variant="outline" type="button" data-page-next disabled={pages <= 1}>{message(locale, "common.next")}</Button>
 </nav>

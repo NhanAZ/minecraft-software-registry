@@ -3,10 +3,12 @@ import { ChevronDown, Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "./ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 
+interface Props { labels: { system: string; light: string; dark: string; label: string } }
+type ThemeLabel = "system" | "light" | "dark";
 const options = [
-  { value: "system", label: "System", Icon: Monitor },
-  { value: "light", label: "Light", Icon: Sun },
-  { value: "dark", label: "Dark", Icon: Moon },
+  { value: "system", label: "system", Icon: Monitor },
+  { value: "light", label: "light", Icon: Sun },
+  { value: "dark", label: "dark", Icon: Moon },
 ];
 const key = "registry-theme";
 
@@ -17,7 +19,7 @@ function applyTheme(value: string | null) {
   return root.dataset.theme ?? "system";
 }
 
-export function ThemeMenu() {
+export function ThemeMenu({ labels }: Props) {
   const [value, setValue] = useState("system");
   useEffect(() => {
     setValue(document.documentElement.dataset.theme ?? "system");
@@ -29,11 +31,13 @@ export function ThemeMenu() {
   }, []);
 
   const current = options.find((option) => option.value === value) ?? options[0];
+  const currentLabel = labels[current.label as ThemeLabel];
+  const accessibleLabel = labels.label.replace("{theme}", currentLabel);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" aria-label={`Theme: ${current.label}`} type="button">
-          <current.Icon aria-hidden="true" /> <span>{current.label}</span>
+        <Button variant="outline" aria-label={accessibleLabel} type="button">
+          <current.Icon aria-hidden="true" /> <span>{currentLabel}</span>
           <ChevronDown aria-hidden="true" className="size-3" />
         </Button>
       </DropdownMenuTrigger>
@@ -44,7 +48,7 @@ export function ThemeMenu() {
         }}>
           {options.map(({ value, label, Icon }) => (
             <DropdownMenuRadioItem key={value} value={value}>
-              <Icon aria-hidden="true" /> {label}
+              <Icon aria-hidden="true" /> {labels[label as ThemeLabel]}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

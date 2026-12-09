@@ -1,7 +1,9 @@
 ---
 import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, getRecords, repositoryUrl } from "../../lib/data";
-import { sitePath, displayDate, readable } from "../../lib/urls";
+import { displayDate } from "../../lib/urls";
+import { label, numberFor } from "../../lib/presentation";
+import { message, pagePath } from "../../i18n";
 
 const manifest = getGenerated<{
   datasetVersion: string;
@@ -17,41 +19,45 @@ const statistics = getGenerated<{
 const example = getRecords().find(({ id }) => id === "paper") ?? getRecords()[0];
 const repo = repositoryUrl();
 const commit = manifest.build.sourceCommit;
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const number = numberFor(locale);
 const endpoints = [
-  ["Build manifest", "manifest.json"],
-  ["Software index", "index.json"],
-  ["Search index", "search-index.json"],
-  ["Metric observations", "metrics-state.json"],
-  ["Basic Score explanations", "rankings/basic-v2.json"],
-  ["Metric leaderboards", "leaderboards.json"],
-  ["Registry statistics", "statistics.json"],
-  ["Review candidates", "review-candidates.json"],
-  ...(example ? [[`Record example for ${example.name}`, `software/${example.id}.json`]] : []),
+  [t("referencePages.openData.buildManifest"), "manifest.json"],
+  [t("referencePages.openData.softwareIndex"), "index.json"],
+  [t("referencePages.openData.searchIndex"), "search-index.json"],
+  [t("referencePages.openData.metricObservations"), "metrics-state.json"],
+  [t("referencePages.openData.scoreExplanations"), "rankings/basic-v2.json"],
+  [t("referencePages.openData.metricBoards"), "leaderboards.json"],
+  [t("referencePages.openData.statistics"), "statistics.json"],
+  [t("referencePages.openData.reviewCandidates"), "review-candidates.json"],
+  ...(example ? [[t("referencePages.openData.recordExample", { name: example.name }), `software/${example.id}.json`]] : []),
 ];
 const schemas = ["software", "taxonomy", "manifest", "metrics", "score", "review-report"];
+const schemaNames: Record<string, string> = { software: "software", taxonomy: "taxonomy", manifest: "manifest", metrics: "metrics", score: "score", "review-report": "review report" };
 const typeLinks = [
-  ...schemas.map((schema) => [`${readable(schema)} schema`, `schemas/${schema}.schema.json`]),
-  ...Object.entries(manifest.taxonomy).map(([name, path]) => [`${readable(name)} taxonomy`, `taxonomy/${path.split("/").at(-1)}`]),
+  ...schemas.map((schema) => [t("referencePages.openData.schema", { name: schemaNames[schema] }), `schemas/${schema}.schema.json`]),
+  ...Object.entries(manifest.taxonomy).map(([name, path]) => [t("referencePages.openData.taxonomy", { name: label(name, locale) }), `taxonomy/${path.split("/").at(-1)}`]),
 ];
 ---
 
-<ReferencePage title="Open data" description="Download the registry's software records, schema definitions, and observations as versioned static files.">
+<ReferencePage title={t("pages.openData.title")} description={t("pages.openData.description")} {locale}>
   <section aria-labelledby="version">
-    <h2 id="version">Dataset snapshot</h2>
+    <h2 id="version">{t("pages.openData.snapshot")}</h2>
     <dl class="snapshot">
-      <div><dt>Dataset version</dt><dd>{manifest.datasetVersion}</dd></div>
-      <div><dt>Unique records</dt><dd>{statistics.uniqueSoftware.toLocaleString("en")}</dd></div>
-      <div><dt>Last successful metrics sync</dt><dd>{manifest.build.lastSuccessfulSync ? displayDate(manifest.build.lastSuccessfulSync) : "Awaiting collection"}</dd></div>
-      <div><dt>Source commit</dt><dd>{commit ? (repo ? <a href={`${repo}/commit/${encodeURIComponent(commit)}`}><code>{commit}</code></a> : <code>{commit}</code>) : "Local build"}</dd></div>
+      <div><dt>{t("pages.about.datasetVersion")}</dt><dd>{manifest.datasetVersion}</dd></div>
+      <div><dt>{t("referencePages.openData.unique")}</dt><dd>{number.format(statistics.uniqueSoftware)}</dd></div>
+      <div><dt>{t("referencePages.openData.sync")}</dt><dd>{manifest.build.lastSuccessfulSync ? displayDate(manifest.build.lastSuccessfulSync, locale) : t("pages.openData.awaiting")}</dd></div>
+      <div><dt>{t("referencePages.openData.sourceCommit")}</dt><dd>{commit ? (repo ? <a href={`${repo}/commit/${encodeURIComponent(commit)}`}><code>{commit}</code></a> : <code>{commit}</code>) : t("pages.openData.localBuild")}</dd></div>
     </dl>
   </section>
 
-  {[{ title: "JSON exports", links: endpoints }, { title: "Schemas and taxonomies", links: typeLinks }].map(({ title, links }) => (
+  {[{ title: t("referencePages.openData.jsonExports"), links: endpoints }, { title: t("referencePages.openData.schemas"), links: typeLinks }].map(({ title, links }) => (
     <section>
       <h2>{title}</h2>
       <ul class="export-list" role="list">
         {links.map(([label, path]) => {
-          const href = sitePath(`api/v1/${path}`);
+          const href = pagePath(locale, `api/v1/${path}`);
           return <li><a href={href}>{label} <code>{href}</code></a></li>;
         })}
       </ul>
@@ -59,29 +65,29 @@ const typeLinks = [
   ))}
 
   <section>
-    <h2>Coverage and classification</h2>
+    <h2>{t("referencePages.openData.coverage")}</h2>
     <details>
-      <summary>Records by primary category</summary>
+      <summary>{t("referencePages.openData.categoryCoverage")}</summary>
       <dl class="snapshot">
-        {Object.entries(statistics.primaryCategory).map(([category, total]) => <div><dt>{readable(category)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+        {Object.entries(statistics.primaryCategory).map(([category, total]) => <div><dt>{label(category, locale)}</dt><dd>{number.format(total)}</dd></div>)}
       </dl>
     </details>
     <details>
-      <summary>Score and observation coverage</summary>
-      <h3>Records by score status</h3>
+      <summary>{t("referencePages.openData.scoreCoverage")}</summary>
+      <h3>{t("referencePages.openData.recordsScoreStatus")}</h3>
       <dl class="snapshot">
-        {Object.entries(statistics.scoreStatus).map(([status, total]) => <div><dt>{readable(status)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+        {Object.entries(statistics.scoreStatus).map(([status, total]) => <div><dt>{label(status, locale)}</dt><dd>{number.format(total)}</dd></div>)}
       </dl>
-      <h3>Observations by status</h3>
+      <h3>{t("referencePages.openData.observationsStatus")}</h3>
       <dl class="snapshot">
-        {Object.entries(statistics.metricObservationStatus).map(([status, total]) => <div><dt>{readable(status)}</dt><dd>{total.toLocaleString("en")}</dd></div>)}
+        {Object.entries(statistics.metricObservationStatus).map(([status, total]) => <div><dt>{label(status, locale)}</dt><dd>{number.format(total)}</dd></div>)}
       </dl>
     </details>
   </section>
   <section>
-    <h2>Reuse and discovery</h2>
-    <p>Curated software records come from <code>data/software/</code>. Scheduled builds generate metrics and scores from observations. Read the <a href={sitePath("scoring/")}>methodology</a>, <a href={sitePath("policies/")}>policies</a>, and <a href={sitePath("licenses/")}>licenses</a> for interpretation and reuse details.</p>
-    <p><a href={sitePath("llms.txt")}>Machine-readable discovery index</a></p>
+    <h2>{t("referencePages.openData.reuse")}</h2>
+    <p>{t("referencePages.openData.reuseText")} <a href={pagePath(locale, "scoring/")}>{t("pages.openData.methodology")}</a>, <a href={pagePath(locale, "policies/")}>{t("pages.openData.policies")}</a>, {t("pages.openData.licenses")}.</p>
+    <p><a href={pagePath(locale, "llms.txt")}>{t("referencePages.openData.machineDiscovery")}</a></p>
   </section>
 </ReferencePage>
 

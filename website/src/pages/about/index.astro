@@ -1,7 +1,8 @@
 ---
 import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, repositoryUrl } from "../../lib/data";
-import { sitePath, displayDate } from "../../lib/urls";
+import { displayDate } from "../../lib/urls";
+import { message, pagePath } from "../../i18n";
 
 const { datasetVersion, build } = getGenerated<{
   datasetVersion: string;
@@ -9,36 +10,38 @@ const { datasetVersion, build } = getGenerated<{
 }>("manifest.json");
 const repo = repositoryUrl();
 const guide = repo && build.defaultBranch ? `${repo}/blob/${encodeURIComponent(build.defaultBranch)}/CONTRIBUTING.md` : null;
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
 ---
 
-<ReferencePage title="About" description="The Minecraft Software Registry is an independent reference for software used with Java Edition and Bedrock Edition.">
+<ReferencePage title={t("pages.about.title")} description={t("pages.about.description")} {locale}>
   <section aria-labelledby="scope">
-    <h2 id="scope">What the registry covers</h2>
-    <p>The directory includes servers, proxies, protocol bridges, loaders, and related tools. Historical releases and successor projects help document how the ecosystem developed. Browse the <a href={sitePath("explore/")}>software directory</a> or visit the <a href={sitePath("archive/")}>archive</a>.</p>
+    <h2 id="scope">{t("pages.about.scopeTitle")}</h2>
+    <p>{t("pages.about.scopeText")} {t("pages.about.browseLead")}<a href={pagePath(locale, "explore/")}>{t("pages.about.directory")}</a>{t("pages.about.orVisit")}<a href={pagePath(locale, "archive/")}>{t("pages.about.archive")}</a>.</p>
   </section>
   <section aria-labelledby="evidence">
-    <h2 id="evidence">Evidence and review</h2>
-    <p>Maintainers review identity, classification, and lifecycle claims against cited sources. Collection jobs observe public metrics and calculate scores separately. Read the <a href={sitePath("policies/")}>registry policies</a> and <a href={sitePath("scoring/")}>scoring methodology</a>.</p>
+    <h2 id="evidence">{t("pages.about.evidenceTitle")}</h2>
+    <p>{t("pages.about.evidenceText")} {t("pages.about.readLead")}<a href={pagePath(locale, "policies/")}>{t("pages.about.policy")}</a>{t("pages.about.and")}<a href={pagePath(locale, "scoring/")}>{t("pages.about.scoring")}</a>.</p>
   </section>
   <section aria-labelledby="snapshot">
-    <h2 id="snapshot">Current snapshot</h2>
+    <h2 id="snapshot">{t("pages.about.snapshot")}</h2>
     <dl class="reference-facts">
-      <div><dt>Dataset version</dt><dd>{datasetVersion}</dd></div>
-      <div><dt>Build date</dt><dd>{displayDate(build.generatedAt)}</dd></div>
-      <div><dt>Last successful metrics sync</dt><dd>{build.lastSuccessfulSync ? displayDate(build.lastSuccessfulSync) : "Awaiting the first successful collection"}</dd></div>
+      <div><dt>{t("pages.about.datasetVersion")}</dt><dd>{datasetVersion}</dd></div>
+      <div><dt>{t("pages.about.buildDate")}</dt><dd>{displayDate(build.generatedAt, locale)}</dd></div>
+      <div><dt>{t("pages.about.lastSync")}</dt><dd>{build.lastSuccessfulSync ? displayDate(build.lastSuccessfulSync, locale) : t("pages.about.awaiting")}</dd></div>
     </dl>
-    <a href={sitePath("open-data/")}>View the static exports</a>
+    <a href={pagePath(locale, "open-data/")}>{t("pages.about.exports")}</a>
   </section>
   <section aria-labelledby="privacy">
-    <h2 id="privacy">Privacy and affiliation</h2>
-    <p>Browsing requires no account. The site uses local storage for your theme preference and includes no tracking. The host may process standard request logs under its own terms.</p>
-    <p>Minecraft is a trademark of Mojang and Microsoft. This community registry is independent and unaffiliated with either company. See the <a href={sitePath("licenses/")}>licenses</a> for reuse terms.</p>
+    <h2 id="privacy">{t("pages.about.privacy")}</h2>
+    <p>{t("pages.about.privacyText")}</p>
+    <p>{t("pages.about.trademark")} {message(locale, "aboutCopy.licenseBefore")}<a href={pagePath(locale, "licenses/")}>{message(locale, "aboutCopy.licenseLink")}</a>{message(locale, "aboutCopy.licenseAfter")}</p>
   </section>
   <section aria-labelledby="contribute">
-    <h2 id="contribute">Contribute</h2>
+    <h2 id="contribute">{t("pages.about.contribute")}</h2>
     {repo
-      ? <p>Open an issue in the <a href={`${repo}/issues`}>project repository</a> to suggest software or report a correction. {guide && <a href={guide}>Read the contribution guide</a>}</p>
-      : <p>This build has no configured repository link. See <code>CONTRIBUTING.md</code> in the source checkout.</p>}
+      ? <p>{t("pages.about.suggestLead")}<a href={`${repo}/issues`}>{message(locale, "aboutCopy.repository")}</a>{t("pages.about.suggestTail")} {guide && <a href={guide}>{t("pages.about.contributionGuide")}</a>}</p>
+      : <p>{t("pages.about.noRepository")}</p>}
   </section>
 </ReferencePage>
 

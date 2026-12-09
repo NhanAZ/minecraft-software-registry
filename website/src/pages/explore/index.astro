@@ -6,70 +6,72 @@ import FilterField from "../../components/FilterField.astro";
 import DirectoryTable from "../../components/DirectoryTable.astro";
 import Pagination from "../../components/Pagination.astro";
 import { getMetricState, getRecords } from "../../lib/data";
-import { collator, lifecycles, lineageFamilies, options } from "../../lib/presentation";
-import { displayDate, sitePath } from "../../lib/urls";
+import { collator, lifecycles, lineageFamilies, options, label } from "../../lib/presentation";
+import { displayDate } from "../../lib/urls";
+import { message, messageTemplate, pagePath } from "../../i18n";
 
 const records = getRecords().sort((a, b) => collator.compare(a.name, b.name) || collator.compare(a.id, b.id));
 const metrics = getMetricState();
-const editions = options("All editions", records.flatMap((record) => record.editions).sort());
-const categories = options("All categories", records.flatMap((record) => record.categories).sort());
-const listing = options("All listings", ["independent", "variant", "watchlist"]);
-const languages = options("All languages", records.flatMap((record) => record.languages).sort(collator.compare), (value) => value);
-const sources = options("All availability states", ["open-source", "source-available", "closed-source", "unknown"]);
-const grouped = lineageFamilies(records);
-const families = [{ value: "", label: "All families" }, ...grouped];
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const editions = options(t("common.allEditions"), records.flatMap((record) => record.editions).sort(), (value) => label(value, locale));
+const categories = options(t("common.allCategories"), records.flatMap((record) => record.categories).sort(), (value) => label(value, locale));
+const listing = options(t("common.allListings"), ["independent", "variant", "watchlist"], (value) => label(value, locale));
+const languages = options(t("common.allLanguages"), records.flatMap((record) => record.languages).sort(collator.compare), (value) => value);
+const sources = options(t("common.allSources"), ["open-source", "source-available", "closed-source", "unknown"], (value) => label(value, locale));
+const grouped = lineageFamilies(records, locale);
+const families = [{ value: "", label: t("common.allFamilies") }, ...grouped];
 const familyById = new Map(grouped.flatMap((group) => group.members.map((record) => [record.id, group.value])));
 const sorts = [
-  { value: "name:ascending", label: "Name (A to Z)" },
-  { value: "name:descending", label: "Name (Z to A)" },
-  ...[["edition", "Edition"], ["category", "Category"], ["lifecycle", "Lifecycle"]].flatMap(([value, label]) => [
-    { value: `${value}:ascending`, label: `${label} (A to Z)` },
-    { value: `${value}:descending`, label: `${label} (Z to A)` },
-  ]),
-  { value: "stars:descending", label: "GitHub stars (most first)" },
-  { value: "stars:ascending", label: "GitHub stars (fewest first)" },
+  { value: "name:ascending", label: t("common.nameAZ") },
+  { value: "name:descending", label: t("common.nameZA") },
+  { value: "edition:ascending", label: t("common.sortEditionAZ") }, { value: "edition:descending", label: t("common.sortEditionZA") },
+  { value: "category:ascending", label: t("common.sortCategoryAZ") }, { value: "category:descending", label: t("common.sortCategoryZA") },
+  { value: "lifecycle:ascending", label: t("common.sortLifecycleAZ") }, { value: "lifecycle:descending", label: t("common.sortLifecycleZA") },
+  { value: "stars:descending", label: t("common.githubStarsMost") },
+  { value: "stars:ascending", label: t("common.githubStarsFewest") },
 ];
 ---
-<SiteLayout title="Explore software" description="Search, filter, and sort the registry by edition, category, lifecycle, and project metrics.">
+<SiteLayout title={t("pages.explore.title")} description={t("pages.explore.description")} {locale}>
   <header class="page-heading">
-    <h1>Explore software</h1>
-    <p class="lede">Search the directory of Minecraft software and open a record for its evidence.</p>
+    <h1>{t("pages.explore.title")}</h1>
+    <p class="lede">{t("pages.explore.lede")}</p>
   </header>
-  <div data-directory="explore">
-    <form class="filters" id="directory-filters" aria-label="Search and filter software" data-enhancement>
+  <div data-directory="explore" data-locale={locale} data-result-template={messageTemplate(locale, "common.resultCount")} data-noun={t("common.records")} data-active-format={messageTemplate(locale, "common.activeFilters")}>
+    <form class="filters" id="directory-filters" aria-label={t("pages.explore.searchFilter")} data-enhancement>
       <label class="field search-field" for="software-search">
-        <span>Search software</span>
-        <Input name="q" id="software-search" type="search" placeholder="Name, alias, or keyword" />
+        <span>{t("common.searchSoftware")}</span>
+        <Input name="q" id="software-search" type="search" placeholder={t("common.nameAliasKeyword")} />
       </label>
-      <FilterField name="edition" id="edition-filter" label="Edition" options={editions} />
-      <FilterField name="category" id="category-filter" label="Category" options={categories} />
-      <FilterField name="lifecycle" id="status-filter" label="Lifecycle" options={options("All lifecycle states", lifecycles)} />
-      <Button variant="outline" id="clear-filters" type="button" data-clear>Clear filters</Button>
+      <FilterField name="edition" id="edition-filter" label={t("common.edition")} options={editions} />
+      <FilterField name="category" id="category-filter" label={t("common.category")} options={categories} />
+      <FilterField name="lifecycle" id="status-filter" label={t("common.lifecycle")} options={options(t("common.allLifecycle"), lifecycles, (value) => label(value, locale))} />
+      <Button variant="outline" id="clear-filters" type="button" data-clear>{t("common.clearFilters")}</Button>
       <details>
-        <summary>More filters <span data-extra-count></span></summary>
+        <summary>{t("pages.explore.moreFilters")} <span data-extra-count></span></summary>
         <div class="filters">
-          <FilterField name="listing" label="Listing level" options={listing} />
-          <FilterField name="language" label="Language" options={languages} />
-          <FilterField name="source" label="Source availability" options={sources} />
-          <FilterField name="family" label="Lineage family" options={families} />
-          <FilterField name="editionScope" label="Edition match" options={[{ value: "", label: "Any listed edition" }, { value: "primary", label: "Primary edition only" }]} />
+          <FilterField name="listing" label={t("common.listingLevel")} options={listing} />
+          <FilterField name="language" label={t("common.language")} options={languages} />
+          <FilterField name="source" label={t("common.sourceAvailability")} options={sources} />
+          <FilterField name="family" label={t("common.lineageFamily")} options={families} />
+          <FilterField name="editionScope" label={t("common.editionMatch")} options={[{ value: "", label: t("common.anyEdition") }, { value: "primary", label: t("common.primaryOnly") }]} />
         </div>
       </details>
     </form>
     <div class="results-head">
-      <p id="results-summary" data-results aria-live="polite" tabindex="-1">{records.length} software records.</p>
+      <p id="results-summary" data-results aria-live="polite" tabindex="-1">{t("common.resultCount", { count: records.length, noun: t("common.records") })}</p>
       <div data-sort-control data-enhancement>
-        <FilterField name="sort" id="sort-by" label="Sort by" options={sorts} />
+        <FilterField name="sort" id="sort-by" label={t("common.sortBy")} options={sorts} />
       </div>
     </div>
-    <DirectoryTable records={records} observations={metrics.records} families={familyById} />
+    <DirectoryTable records={records} observations={metrics.records} families={familyById} {locale} />
     <div class="empty-state" id="empty-results" data-empty hidden>
-      <h2>No matching software</h2>
-      <p>Try another search term or clear the filters.</p>
-      <div class="actions"><Button variant="outline" type="button" data-clear>Clear filters</Button></div>
+      <h2>{t("pages.explore.noMatches")}</h2>
+      <p>{t("pages.explore.tryAgain")}</p>
+      <div class="actions"><Button variant="outline" type="button" data-clear>{t("common.clearFilters")}</Button></div>
     </div>
-    <Pagination label="Directory pages" total={records.length} />
-    <p class="note freshness">{metrics.lastSuccessfulSync ? `Metrics last synced ${displayDate(metrics.lastSuccessfulSync)}.` : "No metrics have been collected yet."} <a href={sitePath("open-data/")}>Open data</a></p>
+    <Pagination label={t("pages.explore.directoryPages")} total={records.length} {locale} />
+    <p class="note freshness">{metrics.lastSuccessfulSync ? t("common.metricsLastSynced", { date: displayDate(metrics.lastSuccessfulSync, locale) }) : t("common.noMetrics")} <a href={pagePath(locale, "open-data/")}>{t("common.openDataLink")}</a></p>
   </div>
   <script>
     import "../../lib/directory";

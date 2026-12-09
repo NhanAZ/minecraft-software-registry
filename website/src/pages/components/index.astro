@@ -1,8 +1,14 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { ComponentShowcase } from "../../components/ComponentShowcase";
+import { message } from "../../i18n";
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string) => message(locale, key);
+const showcaseKeys = ["actions", "primaryAction", "disabledAction", "loading", "openDialog", "dialogTitle", "dialogDescription", "openPopover", "snapshotLabel", "snapshotText", "showTooltip", "tooltipText", "fields", "search", "searchPlaceholder", "invalidSearch", "edition", "unavailable", "disabledField", "readOnly", "historical", "partial", "observations", "alwaysVisible", "invalidTitle", "invalidDescription", "panels", "recordSections", "summary", "evidence", "summaryText", "evidenceText", "disclosure", "disclosureText"];
+const copy = Object.fromEntries(showcaseKeys.map((key) => [key, t(`showcase.${key}`)]));
+Object.assign(copy, { close: t("common.close"), allEditions: t("common.allEditions"), javaEdition: t("pages.home.editionJava"), bedrockEdition: t("pages.home.editionBedrock") });
 ---
-<SiteLayout title="Component showcase" description="Review registry components and interaction states.">
-  <header class="page-heading"><h1>Component showcase</h1></header>
-  <ComponentShowcase client:load />
+<SiteLayout title={t("pages.components.title")} description={t("pages.components.description")} {locale}>
+  <header class="page-heading"><h1>{t("pages.components.title")}</h1></header>
+  <ComponentShowcase client:load {copy} />
 </SiteLayout>

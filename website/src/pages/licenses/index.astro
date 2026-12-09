@@ -1,30 +1,32 @@
 ---
 import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, repositoryUrl } from "../../lib/data";
-import { sitePath } from "../../lib/urls";
+import { message, pagePath } from "../../i18n";
 
 const { build } = getGenerated<{ build: { defaultBranch?: string } }>("manifest.json");
 const repo = repositoryUrl();
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string) => message(locale, key);
 ---
 
-<ReferencePage title="Licenses" description="The registry uses separate licenses for its original source code, curated data, and documentation.">
+<ReferencePage title={t("pages.licenses.title")} description={t("pages.licenses.description")} {locale}>
   <section>
-    <h2>Source code</h2>
-    <p>Original source code is available under the <a href={sitePath("licenses/MIT.txt")}>MIT License</a>.</p>
+    <h2>{t("referencePages.licenses.codeTitle")}</h2>
+    <p>{message(locale, "licenseCopy.codeBefore")}<a href={pagePath(locale, "licenses/MIT.txt")}>{t("referencePages.licenses.codeLicense")}</a>{message(locale, "licenseCopy.codeAfter")}</p>
   </section>
   <section>
-    <h2>Curated data</h2>
-    <p>The original selection and arrangement of the dataset and its contributed facts are dedicated to the public domain under <a href={sitePath("licenses/CC0-1.0.txt")}>CC0 1.0 Universal</a>.</p>
+    <h2>{t("referencePages.licenses.dataTitle")}</h2>
+    <p>{message(locale, "licenseCopy.dataBefore")}<a href={pagePath(locale, "licenses/CC0-1.0.txt")}>CC0 1.0 Universal</a>{message(locale, "licenseCopy.dataAfter")}</p>
   </section>
   <section>
-    <h2>Documentation</h2>
-    <p>Original project prose and policies are shared under <a href={sitePath("licenses/CC-BY-4.0.txt")}>Creative Commons Attribution 4.0 International</a>. Credit Minecraft Software Registry, link the license, and indicate changes when practical.</p>
+    <h2>{t("referencePages.licenses.documentationTitle")}</h2>
+    <p>{message(locale, "licenseCopy.documentationBefore")}<a href={pagePath(locale, "licenses/CC-BY-4.0.txt")}>Creative Commons Attribution 4.0 International</a>{message(locale, "licenseCopy.documentationAfter")}</p>
   </section>
   <section>
-    <h2>Third-party materials</h2>
-    <p>The interface uses shadcn/ui components under the <a href={sitePath("licenses/SHADCN-MIT.txt")}>shadcn MIT License</a>.</p>
-    <p>Project names, marks, expressive descriptions, and linked software remain subject to the rights and terms of their respective owners.</p>
-    <p>The <a href={sitePath("licenses/OREUI-MPL-2.0.txt")}>OreUI license notice</a> applies to copies of the previous frontend that used OreUI.</p>
-    {repo && build.defaultBranch && <p>See the <a href={`${repo}/blob/${encodeURIComponent(build.defaultBranch)}/DATA_LICENSE.md`}>repository licensing policy</a> for the full scope.</p>}
+    <h2>{t("referencePages.licenses.thirdPartyTitle")}</h2>
+    <p>{message(locale, "licenseCopy.thirdPartyBefore")}<a href={pagePath(locale, "licenses/SHADCN-MIT.txt")}>shadcn MIT License</a>{message(locale, "licenseCopy.thirdPartyAfter")}</p>
+    <p>{t("referencePages.licenses.rights")}</p>
+    <p>{message(locale, "licenseCopy.oreuiBefore")}<a href={pagePath(locale, "licenses/OREUI-MPL-2.0.txt")}>OreUI</a>{message(locale, "licenseCopy.oreuiAfter")}</p>
+    {repo && build.defaultBranch && <p>{message(locale, "licenseCopy.repositoryBefore")}<a href={`${repo}/blob/${encodeURIComponent(build.defaultBranch)}/DATA_LICENSE.md`}>{t("referencePages.licenses.repositoryPolicy")}</a>{message(locale, "licenseCopy.repositoryAfter")}</p>}
   </section>
 </ReferencePage>

@@ -22,7 +22,8 @@ test("public HTML, static assets, and machine-readable routes resolve", async ({
     expect(result?.ok(), path).toBe(true);
     await expect(page.locator("main h1"), path).toHaveCount(1);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    expect(new URL(canonical!).pathname, path).toBe(new URL(path, baseURL).pathname);
+    const unlocalized = path.replace(/^\.\//, "");
+    expect(new URL(canonical!).pathname, path).toBe(new URL(`en/${unlocalized}`, baseURL).pathname);
   }
   expect(errors).toEqual([]);
 
@@ -50,8 +51,8 @@ test("public HTML, static assets, and machine-readable routes resolve", async ({
   }
   const sitemap = await (await request.get("sitemap.xml")).text();
   const prefix = new URL(baseURL!).pathname;
-  expect(sitemap).toContain(`${prefix}software/geyser/`);
-  expect(sitemap).toContain(`${prefix}licenses/`);
+  expect(sitemap).toContain(`${prefix}en/software/geyser/`);
+  expect(sitemap).toContain(`${prefix}vi/licenses/`);
 });
 
 test("directory restores a shared alias query and combined filters", async ({ page }) => {
@@ -118,6 +119,8 @@ test("registry content is available with JavaScript disabled", async ({ browser,
 
 test("keyboard focus can bypass navigation to the content", async ({ page }) => {
   await page.goto("./");
+  // The static root chooses a locale with a client-side redirect; wait for its final document before testing focus.
+  await page.waitForURL(/\/(?:en|vi)\/?$/);
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: /skip to (main )?content/i });
   await expect(skip).toBeFocused();

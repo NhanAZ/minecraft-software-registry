@@ -7,40 +7,42 @@ import FilterField from "../../components/FilterField.astro";
 import Pagination from "../../components/Pagination.astro";
 import { getRecords } from "../../lib/data";
 import { collator, historical, label } from "../../lib/presentation";
-import { sitePath } from "../../lib/urls";
+import { pagePath, message, messageTemplate } from "../../i18n";
 
 const records = getRecords().sort((a, b) => collator.compare(a.name, b.name) || collator.compare(a.id, b.id));
 const total = records.filter((record) => historical.includes(record.lifecycle.status)).length;
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
 const scopes = [
-  { value: "archive", label: "Discontinued and presumed abandoned" },
-  ...["discontinued", "presumed-abandoned", "dormant", "on-hold", "unknown"].map((value) => ({ value, label: label(value) })),
-  { value: "all", label: "All lifecycle states" },
+  { value: "archive", label: t("pages.archive.discontinuedAbandoned") },
+  ...["discontinued", "presumed-abandoned", "dormant", "on-hold", "unknown"].map((value) => ({ value, label: label(value, locale) })),
+  { value: "all", label: t("common.allLifecycle") },
 ];
 ---
-<SiteLayout title="Historical archive" description="Browse discontinued and presumed-abandoned Minecraft software and inspect the evidence behind its development lifecycle.">
+<SiteLayout title={t("pages.archive.title")} description={t("pages.archive.description")} {locale}>
   <header class="page-heading">
-    <h1>Historical archive</h1>
-    <p class="lede">Browse discontinued and presumed-abandoned software. Open a record for its lifecycle evidence, historical links, and known successors.</p>
+    <h1>{t("pages.archive.title")}</h1>
+    <p class="lede">{t("pages.archive.lede")}</p>
   </header>
-  <div data-directory="archive">
-    <form class="filters archive-filters" aria-label="Search and filter archive" data-enhancement>
-      <label class="field search-field" for="archive-search"><span>Search archive</span>
-        <Input id="archive-search" name="q" type="search" placeholder="Name, alias, or keyword" />
+  <div data-directory="archive" data-locale={locale} data-result-template={messageTemplate(locale, "common.resultCount")} data-noun={t("common.archiveRecords")} data-active-format={messageTemplate(locale, "common.activeFilters")}>
+    <form class="filters archive-filters" aria-label={t("pages.archive.searchFilter")} data-enhancement>
+      <label class="field search-field" for="archive-search"><span>{t("pages.archive.search")}</span>
+        <Input id="archive-search" name="q" type="search" placeholder={t("common.nameAliasKeyword")} />
       </label>
-      <FilterField name="lifecycle" id="archive-status" label="Lifecycle" options={scopes} />
-      <Button variant="outline" type="button" data-clear>Clear filters</Button>
+      <FilterField name="lifecycle" id="archive-status" label={t("common.lifecycle")} options={scopes} />
+      <Button variant="outline" type="button" data-clear>{t("common.clearFilters")}</Button>
     </form>
     <div class="results-head">
-      <p id="archive-summary" data-results aria-live="polite" tabindex="-1">{total} archive records.</p>
+      <p id="archive-summary" data-results aria-live="polite" tabindex="-1">{t("common.resultCount", { count: total, noun: t("common.archiveRecords") })}</p>
     </div>
-    <DirectoryTable records={records} archive />
+    <DirectoryTable records={records} archive {locale} />
     <div class="empty-state" data-empty hidden>
-      <h2>No matching software</h2>
-      <p>Try another search term or lifecycle scope.</p>
-      <div class="actions"><Button variant="outline" type="button" data-clear>Clear filters</Button></div>
+      <h2>{t("pages.archive.noMatches")}</h2>
+      <p>{t("pages.archive.tryAgain")}</p>
+      <div class="actions"><Button variant="outline" type="button" data-clear>{t("common.clearFilters")}</Button></div>
     </div>
-    <Pagination label="Archive pages" {total} />
-    <p class="note archive-note">Automated activity signals can prompt a lifecycle review. <a href={sitePath("policies/")}>Read the registry policies</a>.</p>
+    <Pagination label={t("pages.archive.pages")} {total} {locale} />
+    <p class="note archive-note">{t("pages.archive.note")} <a href={pagePath(locale, "policies/")}>{t("pages.archive.policyLink")}</a>.</p>
   </div>
   <script>
     import "../../lib/directory";

@@ -1,0 +1,43 @@
+---
+import AboutPage from "../about/index.astro";
+import ArchivePage from "../archive/index.astro";
+import ComparePage from "../compare/index.astro";
+import ComponentsPage from "../components/index.astro";
+import ExplorePage from "../explore/index.astro";
+import LicensesPage from "../licenses/index.astro";
+import OpenDataPage from "../open-data/index.astro";
+import PoliciesPage from "../policies/index.astro";
+import RankingsPage from "../rankings/index.astro";
+import ScoringPage from "../scoring/index.astro";
+import SoftwarePage from "../software/[id].astro";
+import { getRecords } from "../../lib/data";
+import { locales } from "../../i18n";
+
+const routes = {
+  "about": AboutPage,
+  "archive": ArchivePage,
+  "compare": ComparePage,
+  "components": ComponentsPage,
+  "explore": ExplorePage,
+  "licenses": LicensesPage,
+  "open-data": OpenDataPage,
+  "policies": PoliciesPage,
+  "rankings": RankingsPage,
+  "scoring": ScoringPage,
+};
+
+export function getStaticPaths() {
+  const staticRoutes = ["about", "archive", "compare", "components", "explore", "licenses", "open-data", "policies", "rankings", "scoring"];
+  const paths: { route: string; id?: string }[] = staticRoutes.map((route) => ({ route }));
+  paths.push(...getRecords().map((record) => ({ route: "software", id: record.id })));
+  return locales.flatMap((locale) => paths.map(({ route, id }) => ({
+    params: { locale, path: id ? `${route}/${id}` : route },
+    props: { locale, route, id },
+  })));
+}
+
+const { locale, route, id } = Astro.props;
+const Page = (route === "software" ? SoftwarePage : routes[route as keyof typeof routes]) as typeof SoftwarePage;
+if (!Page) throw new Error(`Unknown localized route: ${String(route)}`);
+---
+<Page {locale} {id} />

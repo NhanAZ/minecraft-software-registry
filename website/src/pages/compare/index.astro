@@ -4,51 +4,53 @@ import FilterField from "../../components/FilterField.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import TableRegion from "../../components/TableRegion.astro";
 import { getMetricState, getRecords } from "../../lib/data";
-import { label, list, number } from "../../lib/presentation";
-import { sitePath } from "../../lib/urls";
+import { label, list } from "../../lib/presentation";
+import { pagePath, message, messageTemplate } from "../../i18n";
 
 const records = getRecords();
-const options = [{ value: "", label: "Choose software" }, ...records.map((record) => ({ value: record.id, label: record.name }))];
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const options = [{ value: "", label: t("pages.compare.choose") }, ...records.map((record) => ({ value: record.id, label: record.name }))];
 const metrics = getMetricState();
-const fields = ["Lifecycle", "Editions", "Categories", "Implementation base", "Languages", "Source availability", "License", "Minecraft versions", "Observed GitHub stars"];
+const fields = [t("pages.software.lifecycle"), t("recordUi.fields.editions"), t("recordUi.fields.categories"), t("recordUi.fields.implementationBase"), t("recordUi.fields.languages"), t("recordUi.fields.sourceAvailability"), t("pages.software.license"), t("pages.software.minecraftVersions"), t("recordUi.metric.githubStars")];
 const rows = records.map((record) => {
   const stars = metrics.records[record.id]?.githubStars;
-  const observation = stars?.status === "ok" && typeof stars.value === "number" ? number.format(stars.value)
-    : stars?.status === "not-applicable" ? "Not applicable" : stars?.status === "stale" ? "Stale" : stars?.status === "error" ? "Collection error" : "Not observed";
-  return { id: record.id, name: record.name, href: sitePath(`software/${record.id}/`), values: [
-    label(record.lifecycle.status), list(record.editions), list(record.categories), label(record.implementationBase),
-    list(record.languages, (language) => language), label(record.sourceAvailability), record.license?.expression ?? "Unknown",
-    list(record.compatibility?.minecraftVersions ?? [], (version) => version), observation,
+  const observation = stars?.status === "ok" && typeof stars.value === "number" ? new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US").format(stars.value)
+    : stars?.status === "not-applicable" ? t("labels.values.not-applicable") : stars?.status === "stale" ? t("common.stale") : stars?.status === "error" ? t("common.collectionError") : t("common.notObserved");
+  return { id: record.id, name: record.name, href: pagePath(locale, `software/${record.id}/`), values: [
+    label(record.lifecycle.status, locale), list(record.editions, (value) => label(value, locale), locale), list(record.categories, (value) => label(value, locale), locale), label(record.implementationBase, locale),
+    list(record.languages, (language) => language, locale), label(record.sourceAvailability, locale), record.license?.expression ?? t("common.unknown"),
+    list(record.compatibility?.minecraftVersions ?? [], (version) => version, locale), observation,
   ] };
 });
 ---
-<SiteLayout title="Compare software" description="Read up to four Minecraft software records side by side.">
+<SiteLayout title={t("pages.compare.title")} description={t("pages.compare.description")} {locale}>
   <header class="page-heading">
-    <h1>Compare software</h1>
-    <p class="lede">Select two to four software records to compare their classification, lifecycle, and observed metrics. Share the URL to keep the same selection.</p>
+    <h1>{t("pages.compare.title")}</h1>
+    <p class="lede">{t("pages.compare.lede")}</p>
   </header>
-  <form id="comparison" data-enhancement action={sitePath("compare/")}>
+  <form id="comparison" data-enhancement action={pagePath(locale, "compare/")}>
     <div class="comparison-fields">
       {[1, 2, 3, 4].map((index) =>
-        <FilterField name="id" id={`comparison-${index}`} label={`Software ${index}${index > 2 ? " (optional)" : ""}`} {options} selection />
+        <FilterField name="id" id={`comparison-${index}`} label={t("pages.compare.selectionLabel", { number: index, optional: index > 2 ? t("pages.compare.optional") : "" })} {options} selection />
       )}
     </div>
     <div class="actions">
-      <Button type="submit">Compare software</Button>
-      <Button variant="outline" type="reset">Clear selection</Button>
+      <Button type="submit">{t("pages.software.compare")}</Button>
+      <Button variant="outline" type="reset">{t("pages.compare.clearSelection")}</Button>
     </div>
   </form>
-  <noscript><p><a href={sitePath("explore/")}>Explore individual software records</a>. Enable JavaScript to use the comparison controls.</p></noscript>
+  <noscript><p><a href={pagePath(locale, "explore/")}>{t("pages.compare.exploreIndividual")}</a>. {t("pages.compare.enableJavascript")}</p></noscript>
 
-  <div id="comparison-result" data-enhancement>
+  <div id="comparison-result" data-enhancement data-invalid-url={t("pages.compare.invalidUrl")} data-different={t("pages.compare.different")} data-one-more={t("pages.compare.oneMore")} data-two-minimum={t("pages.compare.twoMinimum")} data-comparing={messageTemplate(locale, "pages.compare.comparing")} data-unknown={t("common.unknown")}>
     <p id="comparison-error" class="error" role="alert"></p>
     <p id="comparison-status" class="note" aria-live="polite"></p>
     <section id="comparison-matrix" aria-labelledby="matrix-title" hidden>
-      <h2 id="matrix-title">Selected records</h2>
-      <TableRegion label="Software comparison">
+      <h2 id="matrix-title">{t("pages.compare.matrix")}</h2>
+      <TableRegion label={t("pages.compare.tableLabel")}>
         <table class="compare-table">
-          <caption class="visually-hidden">Selected software compared by registry field</caption>
-          <thead><tr><th scope="col">Registry field</th></tr></thead>
+          <caption class="visually-hidden">{t("pages.compare.caption")}</caption>
+          <thead><tr><th scope="col">{t("pages.compare.registryField")}</th></tr></thead>
           <tbody>{fields.map((field) => <tr><th scope="row">{field}</th></tr>)}</tbody>
         </table>
       </TableRegion>
@@ -61,13 +63,15 @@ const rows = records.map((record) => {
     import { selectValue } from "../../lib/browser";
     const form = document.querySelector<HTMLFormElement>("#comparison");
     const data = document.querySelector<HTMLTemplateElement>("#comparison-data");
+    const copy = document.querySelector<HTMLElement>("#comparison-result");
     const result = document.querySelector<HTMLElement>("#comparison-matrix");
     const status = document.querySelector<HTMLElement>("#comparison-status");
     const error = document.querySelector<HTMLElement>("#comparison-error");
     const header = result?.querySelector<HTMLTableRowElement>("thead tr");
     const rows = Array.from(result?.querySelectorAll<HTMLTableRowElement>("tbody tr") ?? []);
     const selectors = Array.from(form?.querySelectorAll<HTMLSelectElement>("[data-selection]") ?? []);
-    if (data && result && status && error && header && form) {
+    if (data && copy && result && status && error && header && form) {
+      const messages = copy;
       const records = new Map(Array.from(data.content.querySelectorAll<HTMLElement>("[data-id]"), (element) => [
         element.dataset.id ?? "",
         {
@@ -88,17 +92,17 @@ const rows = records.map((record) => {
         feedback.textContent = "";
         announcement.textContent = "";
         if (ids.length > selectors.length || selection.some((record) => !record)) {
-          feedback.textContent = "The URL must contain up to four software IDs from the registry. Choose records to update the comparison.";
+          feedback.textContent = messages.dataset.invalidUrl ?? "";
           return;
         }
         if (unique.length !== ids.length) {
-          feedback.textContent = "Select different software in each field.";
+          feedback.textContent = messages.dataset.different ?? "";
           return;
         }
         if (ids.length < 2) {
-          const message = ids.length ? "Choose at least one more record." : "Choose at least two records.";
-          if (submitted) feedback.textContent = message;
-          else announcement.textContent = message;
+          const minimumMessage = ids.length ? messages.dataset.oneMore : messages.dataset.twoMinimum;
+          if (submitted) feedback.textContent = minimumMessage ?? "";
+          else announcement.textContent = minimumMessage ?? "";
           return;
         }
         for (const old of [...columns.cells].slice(1)) old.remove();
@@ -116,11 +120,11 @@ const rows = records.map((record) => {
           columns.append(heading);
           rows.forEach((row, index) => {
             const cell = row.insertCell();
-            cell.textContent = record.fields[index] ?? "Unknown";
+            cell.textContent = record.fields[index] ?? messages.dataset.unknown ?? "";
           });
         }
         matrix.dataset.count = String(ids.length);
-        announcement.textContent = `Comparing ${ids.length} records.`;
+        announcement.textContent = (messages.dataset.comparing ?? "{count}").replace("{count}", new Intl.NumberFormat(document.documentElement.lang === "vi" ? "vi-VN" : "en-US").format(ids.length));
         matrix.hidden = false;
       }
 

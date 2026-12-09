@@ -1,12 +1,15 @@
 import type { SourceRecord } from "./data.js";
 import { readable } from "./urls.js";
+import { message, taxonomyLabel, type Locale } from "../i18n/index.js";
 
 export const lifecycles = ["active", "maintained", "on-hold", "dormant", "presumed-abandoned", "discontinued", "unknown"];
 export const historical = ["discontinued", "presumed-abandoned"];
 
 export const collator = new Intl.Collator("en", { sensitivity: "base" });
-export const number = new Intl.NumberFormat("en");
-export function label(value: string): string {
+export const number = new Intl.NumberFormat("en-US");
+export function numberFor(locale: Locale) { return new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US"); }
+export function label(value: string, locale: Locale = "en"): string {
+  if (locale !== "en" || value in { "server-software": 1, "on-hold": 1, "presumed-abandoned": 1, "open-source": 1, "source-available": 1, "closed-source": 1, "not-applicable": 1 }) return taxonomyLabel(value, locale);
   const labels: Record<string, string> = {
     "server-software": "Server software",
     "on-hold": "On hold",
@@ -18,8 +21,8 @@ export function label(value: string): string {
   };
   return labels[value] ?? readable(value);
 }
-export function list(values: string[], format = label): string {
-  return values.length ? values.map(format).join(", ") : "Unknown";
+export function list(values: string[], format = label, locale: Locale = "en"): string {
+  return values.length ? values.map((value) => format(value)).join(", ") : message(locale, "common.unknown");
 }
 export function options(all: string, values: Iterable<string>, format = label) {
   return [{ value: "", label: all }, ...Array.from(new Set(values), (value) => ({ value, label: format(value) }))];
@@ -35,7 +38,7 @@ export function httpsUrl(value: unknown): string | undefined {
   }
 }
 
-export function lineageFamilies(records: SourceRecord[]) {
+export function lineageFamilies(records: SourceRecord[], locale: Locale = "en") {
   const known = new Map(records.map((record) => [record.id, record]));
   const parents = new Map<string, string>();
   function root(id: string): string {
@@ -70,8 +73,8 @@ export function lineageFamilies(records: SourceRecord[]) {
     const external = URL.canParse(key) ? new URL(key) : null;
     return {
       value: record?.id ?? members[0].id,
-      label: record ? `${record.name} family` : external?.pathname.split("/").filter(Boolean).at(-1) ?? external?.hostname ?? key,
+      label: record ? message(locale, "common.softwareFamily", { name: record.name }) : external?.pathname.split("/").filter(Boolean).at(-1) ?? external?.hostname ?? key,
       members,
     };
-  }).sort((left, right) => collator.compare(left.label, right.label));
+  }).sort((left, right) => new Intl.Collator(locale === "vi" ? "vi-VN" : "en-US", { sensitivity: "base" }).compare(left.label, right.label));
 }

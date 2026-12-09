@@ -1,0 +1,539 @@
+{
+  "language": { "name": "Tiếng Việt", "nameEnglish": "Tiếng Anh", "english": "English", "vietnamese": "Tiếng Việt", "switch": "Đổi ngôn ngữ", "switchCurrent": "Ngôn ngữ: {current}", "menu": "Ngôn ngữ" },
+  "theme": { "system": "Theo hệ thống", "light": "Sáng", "dark": "Tối", "label": "Giao diện: {theme}" },
+  "nav": {
+    "skip": "Chuyển đến nội dung", "primary": "Điều hướng chính", "explore": "Khám phá", "archive": "Lưu trữ", "rankings": "Xếp hạng", "compare": "So sánh",
+    "openData": "Dữ liệu mở", "scoring": "Chấm điểm", "policies": "Chính sách", "licenses": "Giấy phép", "about": "Giới thiệu", "reference": "Tài liệu tham khảo",
+    "contribute": "Đóng góp", "home": "Danh mục phần mềm Minecraft", "independent": "Danh mục cộng đồng độc lập."
+  },
+  "common": {
+    "unknown": "Chưa rõ", "notVerified": "Chưa xác minh", "notAvailable": "Không có dữ liệu", "notObserved": "Chưa ghi nhận", "notRecorded": "Chưa ghi nhận",
+    "clearFilters": "Xóa bộ lọc", "searchSoftware": "Tìm phần mềm", "searchArchive": "Tìm trong lưu trữ", "nameAliasKeyword": "Tên, tên gọi khác hoặc từ khóa",
+    "allEditions": "Tất cả phiên bản Minecraft", "allCategories": "Tất cả danh mục", "allLifecycle": "Tất cả trạng thái vòng đời", "allListings": "Tất cả mức niêm yết",
+    "allLanguages": "Tất cả ngôn ngữ lập trình", "allSources": "Tất cả trạng thái mã nguồn", "allFamilies": "Tất cả nhóm liên quan", "anyEdition": "Bất kỳ phiên bản nào được liệt kê", "primaryOnly": "Chỉ phiên bản chính",
+    "sortBy": "Sắp xếp theo", "nameAZ": "Tên (A đến Z)", "nameZA": "Tên (Z đến A)", "category": "Danh mục", "edition": "Phiên bản", "lifecycle": "Vòng đời",
+    "githubStarsMost": "Sao GitHub (nhiều nhất trước)", "githubStarsFewest": "Sao GitHub (ít nhất trước)", "listingLevel": "Mức niêm yết", "language": "Ngôn ngữ lập trình", "sourceAvailability": "Tình trạng mã nguồn", "lineageFamily": "Nhóm phần mềm liên quan", "editionMatch": "Cách khớp phiên bản",
+    "records": "bản ghi phần mềm", "archiveRecords": "bản ghi lưu trữ", "record": "bản ghi", "software": "phần mềm", "entry": "mục", "entries": "mục",
+    "pageStatus": "Trang {page} / {pages}", "previous": "Trước", "next": "Tiếp", "pages": "Các trang", "loading": "Đang tải", "close": "Đóng",
+    "noMetrics": "Chưa có số liệu nào được thu thập.", "metricsLastSynced": "Đồng bộ số liệu gần nhất vào {date}.", "openDataLink": "Dữ liệu mở", "source": "Nguồn {id}", "unknownDays": "Chưa rõ",
+    "days": "{count} ngày", "scope": "phạm vi {label}", "activeFilters": "({count} bộ lọc đang dùng)", "resultCount": "{count} {noun}.", "archiveNoun": "mục lưu trữ", "softwareNoun": "phần mềm",
+    "noMatches": "Không tìm thấy phần mềm phù hợp", "trySearch": "Thử từ khóa khác hoặc xóa bộ lọc.", "tryLifecycle": "Thử từ khóa hoặc phạm vi vòng đời khác.",
+    "unranked": "Chưa xếp hạng", "observed": "Đã ghi nhận", "stale": "Số liệu đã cũ", "collectionError": "Lỗi thu thập", "yes": "Có", "no": "Không",
+    "unknownCount": "{count} chưa rõ", "clear": "Xóa", "search": "Tìm", "allSoftware": "Tất cả phần mềm", "softwareColumn": "Phần mềm", "reviewed": "Đã rà soát", "githubStars": "Sao GitHub", "historicalRecords": "Bản ghi phần mềm trong kho lưu trữ", "directoryResults": "Kết quả danh mục phần mềm", "primaryEdition": "Phiên bản chính", "primaryCategory": "Danh mục chính", "rank": "Hạng", "observation": "Ngày ghi nhận", "score": "Điểm", "coverage": "Độ bao phủ", "noPublishedEntries": "Chưa có mục được công bố trong chế độ xem này.", "sortEditionAZ": "Phiên bản (A đến Z)", "sortEditionZA": "Phiên bản (Z đến A)", "sortCategoryAZ": "Danh mục (A đến Z)", "sortCategoryZA": "Danh mục (Z đến A)", "sortLifecycleAZ": "Vòng đời (A đến Z)", "sortLifecycleZA": "Vòng đời (Z đến A)", "historicalArchive": "Kho lưu trữ lịch sử", "softwareFamily": "nhóm {name}"
+  },
+  "recordUi": {
+    "fields": { "primaryEdition": "Phiên bản chính", "editions": "Các phiên bản", "primaryCategory": "Danh mục chính", "categories": "Danh mục", "implementationBase": "Nền tảng triển khai", "delivery": "Loại phần mềm", "languages": "Ngôn ngữ lập trình", "sourceAvailability": "Tình trạng mã nguồn", "maturity": "Mức độ hoàn thiện", "pricing": "Giá", "tags": "Thẻ" },
+    "metric": { "githubStars": "Sao GitHub", "githubForks": "Fork GitHub", "githubSubscribers": "Người theo dõi", "githubOpenIssues": "Issue đang mở", "githubOpenPullRequests": "Pull request đang mở", "releaseCount": "Số bản phát hành", "latestReleaseTag": "Bản phát hành mới nhất", "latestReleasePublishedAt": "Ngày phát hành gần nhất", "latestReleaseDownloads": "Lượt tải tệp của bản phát hành gần nhất", "repoCreatedAt": "Ngày tạo kho mã chính", "latestHumanCommitAt": "Commit gần nhất của người dùng có tên", "activityAgeDays": "Số ngày từ commit gần nhất của người dùng có tên", "commitsLast90Days": "Commit trên nhánh mặc định trong 90 ngày", "contributorsLast90Days": "Cộng tác viên có tên trong 90 ngày", "contributorCount": "Tổng số cộng tác viên", "repoArchived": "Kho mã đã lưu trữ", "repoIsFork": "Kho mã là fork", "repoPushedAt": "Thời điểm đẩy mã gần nhất" },
+    "scoreComponents": { "commitRecency": "Độ mới của commit do người dùng tạo", "releaseRecency": "Độ mới của bản phát hành", "githubStars": "Sao GitHub", "githubForks": "Fork GitHub", "commitsLast90Days": "Commit do người dùng tạo trong 90 ngày" },
+    "metricStatus": { "ok": "Đã ghi nhận", "missing": "Chưa ghi nhận", "notApplicable": "Không áp dụng", "stale": "Số liệu đã cũ", "error": "Lỗi thu thập" },
+    "contribution": "Đóng góp", "weight": "Trọng số", "decay": "Giảm một nửa sau mỗi {days} ngày", "logCap": "Chuẩn hóa logarit, giới hạn {cap}", "notApplicable": "Không áp dụng", "scoreWithheld": "Chưa công bố điểm", "notAvailable": "Không có dữ liệu", "scoreReason": "Ảnh chụp dữ liệu này không có thông tin điểm.", "capability": "Tính năng", "repositoryLink": "Kho mã {role}", "metricsTable": "Số liệu dự án được ghi nhận", "versionNotRecorded": "chưa ghi nhận", "pageDescription": "Xem các phiên bản Minecraft tương thích với {name}, bằng chứng vòng đời, khả năng tương thích và số liệu quan sát."
+  },
+  "referencePages": {
+    "openData": { "jsonExports": "Tệp JSON", "schemas": "Schema và bảng phân loại", "buildManifest": "Manifest bản dựng", "softwareIndex": "Chỉ mục phần mềm", "searchIndex": "Chỉ mục tìm kiếm", "metricObservations": "Số liệu quan sát", "scoreExplanations": "Giải thích Basic Score", "metricBoards": "Bảng xếp hạng chỉ số", "statistics": "Thống kê danh mục", "reviewCandidates": "Bản ghi cần rà soát", "recordExample": "Ví dụ bản ghi của {name}", "schema": "Schema {name}", "taxonomy": "Bảng phân loại {name}", "unique": "Số bản ghi duy nhất", "sync": "Lần đồng bộ số liệu thành công gần nhất", "sourceCommit": "Commit nguồn", "categoryCoverage": "Bản ghi theo danh mục chính", "coverage": "Độ bao phủ và phân loại", "scoreCoverage": "Độ bao phủ điểm và quan sát", "recordsScoreStatus": "Bản ghi theo trạng thái điểm", "observationsStatus": "Quan sát theo trạng thái", "reuse": "Tái sử dụng và khám phá", "reuseText": "Bản ghi phần mềm được tuyển chọn nằm trong data/software/. Các bản dựng theo lịch tạo số liệu và điểm từ dữ liệu quan sát. Đọc phương pháp chấm điểm, chính sách và giấy phép để hiểu cách diễn giải và tái sử dụng.", "machineDiscovery": "Chỉ mục khám phá dành cho máy" },
+    "scoring": { "coverageTitle": "Độ bao phủ và điều kiện xếp hạng", "eligibilityText": "Basic Score áp dụng cho phần mềm có kho mã GitHub chính ở chế độ công khai. Điểm đủ điều kiện xếp hạng khi có ít nhất {rankCoverage}% đầu vào còn mới. Từ {provisionalCoverage}% độ bao phủ trở lên, điểm tạm tính điều chỉnh trọng số theo các thành phần hiện có. Dưới ngưỡng đó, điểm không được công bố. Mỗi nhóm gom các bản ghi theo phiên bản và danh mục chính, đồng thời cần ít nhất {minimum} bản ghi đủ điều kiện để xếp hạng chính thức.", "boardTitle": "Các bảng xếp hạng riêng", "scopeText": "Các đầu vào hiện tại ưu tiên dự án lưu trữ trên GitHub. Tuổi kho mã là số liệu về kho mã, còn ngày bắt đầu dự án cần bằng chứng riêng. Advanced Score chưa được công bố do chưa có dữ liệu đầu vào đủ khả năng so sánh.", "boardPopularity": "Sắp xếp kho mã chính công khai theo số sao, sau đó đến số fork. Cả hai chỉ số phản ánh mức độ chú ý dành cho kho mã.", "boardActivity": "Sắp xếp theo commit do người dùng tạo trên nhánh mặc định trong 90 ngày và số cộng tác viên riêng biệt có tên. Không tính bot và lịch sử kế thừa từ fork.", "boardDownloads": "Đếm tổng lượt tải các tệp đính kèm trong bản phát hành GitHub gần nhất. Phạm vi chỉ gồm các tệp của bản phát hành đó.", "boardTrending": "Cần hai ảnh chụp dữ liệu thật có thể so sánh và cách nhau ít nhất bảy ngày.", "eligible": "{count} bản ghi đủ điều kiện trong bản dựng này.", "coverageFreshness": "Khoảng dữ liệu còn mới và công thức của Basic Score", "component": "Thành phần", "weight": "Trọng số", "transform": "Phép biến đổi", "freshness": "Độ mới", "halfLife": "Giảm một nửa sau mỗi {days} ngày", "logCap": "Chuẩn hóa logarit, giới hạn {cap}", "days": "{count} ngày", "scoreEligibility": "Có {count} bản ghi đủ độ bao phủ và {provisional} bản ghi có độ bao phủ tạm thời." },
+    "licenses": { "codeTitle": "Mã nguồn", "codeText": "Mã nguồn gốc được cấp phép theo MIT License.", "codeLicense": "MIT License", "dataTitle": "Dữ liệu được tuyển chọn", "dataText": "Lựa chọn, sắp xếp dữ liệu gốc và các dữ kiện đóng góp được hiến tặng cho phạm vi công cộng theo CC0 1.0 Universal.", "documentationTitle": "Tài liệu", "documentationText": "Nội dung và chính sách gốc của dự án được chia sẻ theo Creative Commons Attribution 4.0 International. Khi thuận tiện, hãy ghi công Minecraft Software Registry, dẫn liên kết giấy phép và nêu rõ nội dung đã thay đổi.", "thirdPartyTitle": "Tài liệu bên thứ ba", "thirdPartyText": "Giao diện sử dụng các component shadcn/ui theo shadcn MIT License.", "rights": "Tên dự án, nhãn hiệu, nội dung mô tả và phần mềm được liên kết vẫn thuộc quyền và điều khoản của chủ sở hữu tương ứng.", "oreui": "Thông báo giấy phép OreUI áp dụng cho các bản sao của giao diện cũ từng sử dụng OreUI.", "repositoryPolicy": "chính sách cấp phép trong kho mã", "fullScope": "Xem chính sách cấp phép trong kho mã để biết đầy đủ phạm vi." }
+  },
+  "licenseCopy": { "codeBefore": "Mã nguồn gốc được cấp phép theo ", "codeAfter": ".", "dataBefore": "Lựa chọn, sắp xếp dữ liệu gốc và các dữ kiện đóng góp được hiến tặng cho phạm vi công cộng theo ", "dataAfter": ".", "documentationBefore": "Nội dung và chính sách gốc của dự án được chia sẻ theo ", "documentationAfter": ". Khi thuận tiện, hãy ghi công Minecraft Software Registry, dẫn liên kết giấy phép và nêu rõ nội dung đã thay đổi.", "thirdPartyBefore": "Giao diện sử dụng các component shadcn/ui theo ", "thirdPartyAfter": ".", "oreuiBefore": "Thông báo giấy phép ", "oreuiAfter": " áp dụng cho các bản sao của giao diện cũ từng sử dụng OreUI.", "repositoryBefore": "Xem ", "repositoryAfter": " để biết đầy đủ phạm vi." },
+  "aboutCopy": { "repository": "kho mã dự án", "licenseBefore": "Xem điều khoản tái sử dụng tại ", "licenseLink": "mục giấy phép", "licenseAfter": "." },
+  "showcase": {
+    "actions": "Thao tác và cửa sổ lớp phủ", "primaryAction": "Thao tác chính", "disabledAction": "Thao tác bị vô hiệu hóa", "loading": "Đang tải", "openDialog": "Mở hộp thoại", "dialogTitle": "Nguồn của danh mục", "dialogDescription": "Mỗi bản ghi liệt kê các nguồn làm căn cứ cho phân loại và vòng đời.", "openPopover": "Mở popover", "snapshotLabel": "Thông tin ảnh chụp dữ liệu", "snapshotText": "Một ảnh chụp dữ liệu chứa các quan sát được ghi nhận trong cùng một lần tạo bản dựng.", "showTooltip": "Hiện chú giải", "tooltipText": "Dữ liệu mở bao gồm các tệp JSON có phiên bản.", "fields": "Trường dữ liệu và lựa chọn", "search": "Tìm kiếm", "searchPlaceholder": "Tên hoặc tên gọi khác", "invalidSearch": "Từ khóa không hợp lệ", "edition": "Phiên bản", "unavailable": "Không khả dụng", "disabledField": "Trường bị vô hiệu hóa", "readOnly": "Ví dụ chỉ đọc", "historical": "Bao gồm bản ghi lịch sử", "partial": "Chọn một phần", "observations": "Hiện số liệu quan sát", "alwaysVisible": "Luôn hiển thị", "invalidTitle": "Nhập tên phần mềm hoặc tên gọi khác", "invalidDescription": "Từ khóa cần có ít nhất một chữ cái hoặc chữ số.", "panels": "Bảng và phần mở rộng", "recordSections": "Các phần của bản ghi", "summary": "Tổng quan", "evidence": "Bằng chứng", "summaryText": "Xem nhanh phân loại và vòng đời.", "evidenceText": "Nguồn dẫn hỗ trợ từng nhận định.", "disclosure": "Nội dung bổ sung", "disclosureText": "Có thể xem nội dung bổ sung ngay cả khi tắt script."
+  },
+  "labels": {
+    "values": {
+      "java": "Java", "bedrock": "Bedrock", "legacy-console": "Máy chơi game đời cũ", "education": "Education", "edition-independent": "Không phụ thuộc phiên bản", "multi-edition": "Nhiều phiên bản",
+      "server-software": "Phần mềm máy chủ", "proxy": "Proxy", "protocol-bridge": "Cầu nối giao thức", "mod-loader": "Bộ nạp mod", "server-extension": "Phần mở rộng máy chủ", "protocol-library": "Thư viện giao thức", "launcher": "Trình khởi chạy", "client": "Client", "management-panel": "Bảng quản lý", "world-editor": "Trình chỉnh sửa thế giới", "map-renderer": "Công cụ dựng bản đồ", "monitoring-tool": "Công cụ giám sát", "developer-tool": "Công cụ phát triển", "general-library": "Thư viện dùng chung",
+      "active": "Đang phát triển", "maintained": "Đang bảo trì", "on-hold": "Tạm hoãn", "dormant": "Ít hoạt động", "presumed-abandoned": "Có dấu hiệu bị bỏ", "discontinued": "Đã ngừng phát triển", "unknown": "Chưa rõ",
+      "open-source": "Mã nguồn mở", "source-available": "Có thể xem mã nguồn", "closed-source": "Mã nguồn đóng", "not-applicable": "Không áp dụng", "independent": "Độc lập", "variant": "Biến thể", "watchlist": "Danh sách theo dõi",
+      "standalone": "Độc lập", "vanilla-based": "Dựa trên vanilla", "hybrid": "Kết hợp", "confirmed": "Đã xác nhận", "probable": "Có khả năng", "low": "Thấp", "high": "Cao", "medium": "Trung bình",
+      "fork-of": "Nhánh phát triển từ", "derived-from": "Phát triển dựa trên", "successor-of": "Kế nhiệm", "extends": "Mở rộng", "depends-on": "Phụ thuộc vào", "renamed-to": "Đổi tên thành", "merged-into": "Sáp nhập vào",
+      "docs": "Tài liệu", "website": "Trang web", "issues": "Vấn đề", "downloads": "Tải xuống", "community": "Cộng đồng", "source-code": "Mã nguồn", "repository": "Kho mã", "primary": "Chính",
+      "client-software": "Phần mềm client", "other": "Khác", "education": "Education Edition", "compatible-with": "Tương thích với", "available": "Còn khả dụng", "partially-available": "Còn khả dụng một phần", "archived": "Đã lưu trữ", "public": "Công khai", "alpha": "Alpha", "prototype": "Nguyên mẫu", "free": "Miễn phí", "paid": "Có phí", "bridge": "Cầu nối", "extension": "Phần mở rộng", "library": "Thư viện", "loader": "Bộ nạp", "server": "Máy chủ", "tool": "Công cụ", "historical": "Lịch sử", "maintainer-statement": "Tuyên bố của maintainer", "official-docs": "Tài liệu chính thức", "official-site": "Trang chính thức", "release": "Bản phát hành", "ok": "Đã ghi nhận", "missing": "Thiếu dữ liệu", "ranked": "Đã xếp hạng", "provisional": "Tạm tính", "insufficient-data": "Thiếu dữ liệu", "not-applicable": "Không áp dụng"
+    }
+  },
+  "pages": {
+    "home": { "title": "Danh mục phần mềm Minecraft", "description": "Tra cứu phần mềm Minecraft Java và Bedrock cùng bằng chứng cho từng bản ghi.", "lede": "Tìm phần mềm Minecraft Java và Bedrock. Xem khả năng tương thích, lịch sử phát triển và nguồn dẫn của từng bản ghi.", "searchLabel": "Tìm trong danh mục", "browse": "Xem toàn bộ phần mềm", "census": "Thống kê danh mục", "countsNote": "Số lượng được nhóm theo phiên bản Minecraft chính.", "openData": "Dữ liệu mở", "categories": "Duyệt theo danh mục", "more": "Các cách duyệt khác", "archiveTitle": "Kho lưu trữ lịch sử", "archiveText": "Theo dõi phần mềm đã ngừng hoặc có dấu hiệu bị bỏ, đồng thời xem riêng các dự án ít hoạt động hay tạm hoãn.", "rankTitle": "Xếp hạng và số liệu", "rankText": "So sánh hoạt động quan sát được, mức độ phổ biến, lượt tải bản phát hành và mức tăng sao.", "editionJava": "Java Edition", "editionBedrock": "Bedrock Edition" },
+    "explore": { "title": "Khám phá phần mềm", "description": "Tìm, lọc và sắp xếp danh mục theo phiên bản, danh mục, vòng đời và số liệu dự án.", "lede": "Tìm trong danh mục phần mềm Minecraft và mở bản ghi để xem bằng chứng.", "searchFilter": "Tìm và lọc phần mềm", "moreFilters": "Bộ lọc khác", "noMatches": "Không tìm thấy phần mềm phù hợp", "tryAgain": "Thử từ khóa khác hoặc xóa bộ lọc.", "directoryPages": "Trang danh mục" },
+    "archive": { "title": "Kho lưu trữ lịch sử", "description": "Duyệt phần mềm Minecraft đã ngừng hoặc có dấu hiệu bị bỏ và xem bằng chứng về vòng đời phát triển.", "lede": "Duyệt phần mềm đã ngừng hoặc có dấu hiệu bị bỏ. Mở bản ghi để xem bằng chứng vòng đời, liên kết lịch sử và dự án kế nhiệm đã biết.", "searchFilter": "Tìm và lọc kho lưu trữ", "discontinuedAbandoned": "Đã ngừng và có dấu hiệu bị bỏ", "search": "Tìm trong lưu trữ", "noMatches": "Không tìm thấy phần mềm phù hợp", "tryAgain": "Thử từ khóa hoặc phạm vi vòng đời khác.", "pages": "Trang lưu trữ", "note": "Tín hiệu hoạt động tự động có thể là căn cứ để xem xét lại vòng đời.", "policyLink": "Đọc chính sách của danh mục" },
+    "rankings": { "title": "Xếp hạng và số liệu", "description": "So sánh dữ liệu quan sát đã công bố của phần mềm Minecraft qua năm bảng xếp hạng.", "lede": "So sánh hoạt động phát triển, mức độ phổ biến và lượt tải bản phát hành. Mỗi bảng giải thích số liệu được đo.", "snapshot": "Ảnh chụp dữ liệu ngày {date}.", "nav": "Các bảng xếp hạng trên trang này", "filter": "Lọc bảng xếp hạng", "edition": "Phiên bản chính", "category": "Danh mục chính", "basicEligibility": "{eligible}/{total} bản ghi đáp ứng điều kiện tính điểm của {profile}. Xếp hạng chính thức cần ít nhất ba bản ghi đủ điều kiện trong cùng phiên bản và danh mục chính. Điểm tạm tính dùng số liệu mới hiện có và điều chỉnh lại trọng số.", "methodology": "Phương pháp chấm điểm", "json": "JSON bảng xếp hạng", "basic": "Basic Score", "basicDescription": "Dựa trên độ mới của commit và bản phát hành, số sao và fork GitHub, cùng số commit do người dùng tạo trong 90 ngày.", "popularity": "Mức độ phổ biến trên GitHub", "popularityDescription": "Sắp xếp kho mã chính công khai theo số sao, sau đó đến số fork. Cả hai chỉ số phản ánh mức độ chú ý dành cho kho mã.", "activity": "Hoạt động phát triển", "activityDescription": "Sắp xếp theo commit do người dùng tạo trên nhánh mặc định trong 90 ngày và số cộng tác viên riêng biệt có tên. Không tính bot và lịch sử kế thừa từ fork.", "downloads": "Lượt tải bản phát hành gần nhất", "downloadsDescription": "Đếm tổng lượt tải các tệp đính kèm trong bản phát hành GitHub gần nhất. Phạm vi chỉ gồm các tệp của bản phát hành đó.", "trending": "Mức tăng sao", "trendingDescription": "Cần hai ảnh chụp dữ liệu thật có thể so sánh và cách nhau ít nhất bảy ngày.", "stars": "Sao", "forks": "Fork", "commits90": "Commit trong 90 ngày", "contributors90": "Cộng tác viên trong 90 ngày", "latestCommitAge": "Tuổi commit gần nhất", "releaseDownloads": "Lượt tải", "release": "Bản phát hành", "releaseAge": "Tuổi bản phát hành", "starsGained": "Sao tăng", "forksGained": "Fork tăng", "periodStart": "Đầu kỳ" },
+    "compare": { "title": "So sánh phần mềm", "description": "Đọc song song tối đa bốn bản ghi phần mềm Minecraft.", "lede": "Chọn từ hai đến bốn bản ghi để so sánh phân loại, vòng đời và số liệu quan sát. Chia sẻ URL để giữ nguyên lựa chọn.", "choose": "Chọn phần mềm", "registryField": "Trường dữ liệu", "selection": "Lựa chọn phần mềm", "selectionLabel": "Phần mềm {number}{optional}", "optional": " (không bắt buộc)", "invalid": "Hãy chọn từ hai đến bốn phần mềm khác nhau.", "empty": "Chọn phần mềm ở trên để bắt đầu so sánh.", "invalidUrl": "URL chỉ được chứa tối đa bốn ID phần mềm có trong danh mục. Hãy chọn lại phần mềm để cập nhật nội dung so sánh.", "different": "Hãy chọn phần mềm khác nhau ở từng ô.", "oneMore": "Hãy chọn thêm ít nhất một bản ghi.", "twoMinimum": "Hãy chọn ít nhất hai bản ghi.", "comparing": "Đang so sánh {count} bản ghi.", "clearSelection": "Xóa lựa chọn", "exploreIndividual": "Duyệt từng bản ghi phần mềm", "enableJavascript": "Bật JavaScript để sử dụng công cụ so sánh.", "matrix": "Các bản ghi đã chọn", "tableLabel": "So sánh phần mềm", "caption": "So sánh các phần mềm đã chọn theo trường dữ liệu trong danh mục" },
+    "about": { "title": "Giới thiệu", "description": "Danh mục phần mềm Minecraft là nguồn tham khảo độc lập về phần mềm dành cho Java Edition và Bedrock Edition.", "scopeTitle": "Phạm vi danh mục", "scopeText": "Danh mục bao gồm máy chủ, proxy, cầu nối giao thức, bộ nạp và công cụ liên quan. Bản phát hành cũ cùng dự án kế nhiệm giúp ghi lại quá trình phát triển của hệ sinh thái.", "directory": "danh mục phần mềm", "archive": "kho lưu trữ", "browseLead": "Duyệt ", "orVisit": " hoặc mở ", "evidenceTitle": "Bằng chứng và kiểm duyệt", "evidenceText": "Maintainer đối chiếu danh tính, phân loại và nhận định vòng đời với các nguồn được dẫn. Tác vụ thu thập ghi nhận số liệu công khai và tính điểm riêng.", "readLead": "Đọc ", "and": " và ", "policy": "chính sách danh mục", "scoring": "phương pháp chấm điểm", "snapshot": "Ảnh chụp dữ liệu hiện tại", "datasetVersion": "Phiên bản dữ liệu", "buildDate": "Ngày tạo bản dựng", "lastSync": "Lần đồng bộ số liệu thành công gần nhất", "awaiting": "Đang chờ lần thu thập thành công đầu tiên", "exports": "Xem các tệp dữ liệu tĩnh", "privacy": "Quyền riêng tư và mối liên hệ", "privacyText": "Bạn không cần tài khoản để duyệt. Trang web lưu tùy chọn giao diện và ngôn ngữ trong bộ nhớ cục bộ, không theo dõi hoạt động. Máy chủ lưu trữ có thể xử lý nhật ký yêu cầu thông thường theo điều khoản riêng.", "trademark": "Minecraft là nhãn hiệu của Mojang và Microsoft. Danh mục cộng đồng này hoạt động độc lập, không liên kết với hai công ty.", "licenseReuse": "Xem điều khoản tái sử dụng tại mục giấy phép.", "contribute": "Đóng góp", "suggestLead": "Mở issue trong ", "suggestTail": " để đề xuất phần mềm hoặc báo lỗi dữ liệu.", "contributionGuide": "Đọc hướng dẫn đóng góp", "noRepository": "Bản dựng này chưa cấu hình liên kết kho mã. Xem CONTRIBUTING.md trong mã nguồn dự án." },
+    "policies": { "title": "Chính sách danh mục", "description": "Chính sách quy định bản ghi nào được đưa vào, cách xác minh nhận định và cách duy trì danh mục.", "editorial": "Quyết định biên tập", "maintenance": "Bảo trì", "unavailable": "Bản dựng này không có liên kết kho mã. Các đường dẫn bên trên tính từ thư mục mã nguồn.", "items": { "inclusion": "Tiêu chí đưa vào", "forks": "Fork và biến thể", "identity": "Danh tính dự án", "classification": "Phân loại", "lifecycle": "Vòng đời", "archive": "Lưu trữ", "evidence": "Bằng chứng", "review": "Rà soát bản ghi", "automation": "Tự động hóa", "storage": "Lưu trữ dữ liệu", "security": "Bảo mật" } },
+    "licenses": { "title": "Giấy phép", "description": "Điều khoản giấy phép áp dụng cho mã nguồn, dữ liệu được tuyển chọn, tài liệu và nội dung bên thứ ba của danh mục.", "code": "Mã nguồn", "codeText": "Mã nguồn gốc được cấp phép theo MIT License.", "data": "Dữ liệu được tuyển chọn", "dataText": "Lựa chọn, sắp xếp dữ liệu gốc và các dữ kiện đóng góp được hiến tặng cho phạm vi công cộng theo CC0 1.0 Universal.", "documentation": "Tài liệu", "documentationText": "Nội dung và chính sách gốc của dự án được chia sẻ theo Creative Commons Attribution 4.0 International. Khi thuận tiện, hãy ghi công Minecraft Software Registry, dẫn liên kết giấy phép và nêu rõ nội dung đã thay đổi.", "thirdParty": "Tài liệu bên thứ ba", "thirdPartyText": "Giao diện sử dụng các component shadcn/ui theo shadcn MIT License.", "rights": "Tên dự án, nhãn hiệu, nội dung mô tả và phần mềm được liên kết vẫn thuộc quyền và điều khoản của chủ sở hữu tương ứng.", "oreui": "Thông báo giấy phép OreUI áp dụng cho các bản sao của giao diện cũ từng sử dụng OreUI.", "policy": "Xem chính sách cấp phép trong kho mã để biết đầy đủ phạm vi." },
+    "openData": { "title": "Dữ liệu mở", "description": "Tải bản ghi phần mềm, định nghĩa schema và số liệu quan sát của danh mục dưới dạng tệp tĩnh có phiên bản.", "snapshot": "Ảnh chụp dữ liệu", "unique": "Số bản ghi duy nhất", "sourceCommit": "Commit nguồn", "localBuild": "Bản dựng cục bộ", "awaiting": "Đang chờ thu thập", "coverage": "Độ bao phủ và phân loại", "categorySummary": "Bản ghi theo danh mục chính", "scoreSummary": "Độ bao phủ điểm và quan sát", "scoreStatus": "Bản ghi theo trạng thái điểm", "observationStatus": "Quan sát theo trạng thái", "reuse": "Tái sử dụng và khám phá", "reuseText": "Bản ghi phần mềm được tuyển chọn nằm trong data/software/. Các bản dựng theo lịch tạo số liệu và điểm từ dữ liệu quan sát. Đọc phương pháp, chính sách và giấy phép để hiểu cách diễn giải và tái sử dụng.", "methodology": "phương pháp", "policies": "chính sách", "licenses": "giấy phép", "llms": "Chỉ mục khám phá dành cho máy" },
+    "scoring": { "title": "Phương pháp chấm điểm", "description": "Basic Score tổng hợp dữ liệu GitHub đã công bố. Các bảng riêng giữ nguyên ý nghĩa của từng chỉ số.", "inputs": "Đầu vào Basic Score", "calculated": "Phiên bản phương pháp {version}. Tính đến {date}. Có {ranked} bản ghi đủ độ bao phủ và {provisional} bản ghi có độ bao phủ tạm thời.", "weights": "Trọng số và thời hạn dữ liệu Basic Score", "coverage": "Độ bao phủ và điều kiện xếp hạng", "coverageText": "Quan sát bị thiếu hoặc quá cũ làm giảm độ bao phủ. Điểm phản ánh hoạt động mã nguồn và mức độ phổ biến. Điểm không đánh giá chất lượng, an toàn, khả năng tương thích, hiệu năng hay mức độ phù hợp.", "boards": "Các bảng xếp hạng riêng", "eligible": "{count} bản ghi đủ điều kiện trong bản dựng này.", "scope": "Phạm vi", "scopeText": "Các đầu vào hiện tại ưu tiên dự án lưu trữ trên GitHub. Tuổi kho mã là số liệu về kho mã, còn ngày bắt đầu dự án cần bằng chứng riêng. Advanced Score chưa được công bố do chưa có dữ liệu đầu vào đủ khả năng so sánh.", "exportsIntro": "Xem ", "exportsJoin": " và ", "basicJson": "JSON Basic Score", "leaderboardJson": "JSON bảng xếp hạng", "profileSource": "Xem tệp nguồn của profile" },
+    "components": { "title": "Minh họa component", "description": "Xem các component của danh mục và trạng thái tương tác." },
+    "software": {
+      "breadcrumb": "Khám phá phần mềm", "aliases": "Còn được gọi là {aliases}.", "authors": "Tác giả", "officialWebsite": "Trang web chính thức", "primaryRepository": "Kho mã chính", "compare": "So sánh phần mềm", "rawJson": "Xem JSON gốc", "classification": "Phân loại", "license": "Giấy phép", "projectStart": "Bắt đầu dự án", "firstRelease": "Bản phát hành đầu tiên", "registryId": "ID trong danh mục", "added": "Ngày thêm vào danh mục", "reviewed": "Ngày rà soát bản ghi", "officialLinks": "Liên kết chính thức", "listing": "Mức niêm yết", "curatedSource": "Nguồn bản ghi đã tuyển chọn", "lifecycle": "Vòng đời phát triển", "confidence": "Mức tin cậy: {level}", "meaningfulActivity": "Hoạt động đáng kể gần nhất", "discontinued": "Ngày ngừng phát triển", "availability": "Tình trạng khả dụng", "repositoryState": "Trạng thái kho mã", "lifecycleReviewed": "Ngày rà soát vòng đời", "history": "Lịch sử dự án", "compatibility": "Khả năng tương thích", "minecraftVersions": "Phiên bản Minecraft", "clientServerCompatibility": "Tương thích giữa phiên bản client và máy chủ", "client": "Client", "server": "Máy chủ", "status": "Trạng thái", "sources": "Nguồn", "capabilities": "Tính năng", "lineage": "Nguồn gốc và quan hệ", "noRelationships": "Ảnh chụp dữ liệu này chưa ghi nhận quan hệ nào.", "outgoing": "Quan hệ của bản ghi này", "incoming": "Quan hệ từ bản ghi khác", "metrics": "Số liệu dự án được ghi nhận", "metricTable": "Số liệu dự án, trạng thái quan sát và nguồn gốc", "metric": "Chỉ số", "valueStatus": "Giá trị và trạng thái", "observed": "Thời điểm ghi nhận", "sourceMethod": "Nguồn và phương pháp", "noObservation": "Chưa thu thập quan sát.", "score": "Basic Score", "freshCoverage": "{coverage}% đầu vào còn mới", "profile": "Profile {profile}, phương pháp {methodology}, tính đến {date}.", "scoreComponents": "Các thành phần Basic Score", "scoreInputs": "Đầu vào và đóng góp của Basic Score", "scoreUnavailable": "Ảnh chụp dữ liệu này không có thông tin điểm.", "methodologyLink": "Đọc phương pháp chấm điểm", "evidence": "Bằng chứng và nguồn", "checked": "Kiểm tra ngày {date}.", "classificationTable": "Phân loại", "addedToRegistry": "Ngày thêm vào danh mục", "sourceScope": "phạm vi {label}"
+    }
+  },
+  "softwareRecords": {
+    "ableunion-pocketmine-mp": {
+      "summary": "Bản fork lịch sử của PocketMine-MP do AbleUnion phát hành cho máy chủ Bedrock."
+    },
+    "adventure": {
+      "summary": "Thư viện giao diện người dùng cho Minecraft: Java Edition."
+    },
+    "allay": {
+      "summary": "Máy chủ Minecraft Bedrock viết mới bằng Java, hỗ trợ nhiều phiên bản và có hướng dẫn cài đặt."
+    },
+    "alphamc": {
+      "summary": "Dự án máy chủ Python lịch sử cho Minecraft Pocket Edition."
+    },
+    "altay": {
+      "summary": "Máy chủ Minecraft Bedrock bằng PHP, được ghi nhận là fork của PocketMine-MP."
+    },
+    "amber": {
+      "summary": "Fork PocketMine-MP cho Bedrock, hỗ trợ nhiều phiên bản và được duy trì trong hệ sinh thái máy chủ mã nguồn mở."
+    },
+    "amp": {
+      "summary": "Ứng dụng quản lý máy chủ trả phí, có thể triển khai và quản trị máy chủ Minecraft."
+    },
+    "arclight": {
+      "summary": "Máy chủ Java hybrid, kết hợp hỗ trợ mod loader với các API plugin Bukkit và Spigot."
+    },
+    "atlauncher": {
+      "summary": "ATLauncher là trình khởi chạy Minecraft tích hợp nhiều modpack, giúp tải và cài đặt chúng dễ dàng."
+    },
+    "atmospe": {
+      "summary": "Máy chủ Bedrock dựa trên PocketMine-MP, có bộ tạo thế giới đã chỉnh sửa và các bản dựng .phar lịch sử."
+    },
+    "axolotl-pm": {
+      "summary": "Fork PocketMine-MP đang được duy trì, tiếp nối máy chủ Bedrock bằng PHP và hệ sinh thái plugin."
+    },
+    "basalt": {
+      "summary": "Máy chủ Minecraft Bedrock có thể tùy chỉnh, viết bằng C# cho .NET, kèm plugin và hướng dẫn build."
+    },
+    "bdsx": {
+      "summary": "Framework mở rộng Node.js để chỉnh sửa Bedrock Dedicated Server của Mojang."
+    },
+    "bedrock-dedicated-server": {
+      "summary": "Phần mềm máy chủ chính thức có thể tải từ Mojang để lưu trữ thế giới nhiều người chơi Minecraft Bedrock Edition."
+    },
+    "bedrock-powder": {
+      "summary": "Bản triển khai máy chủ Minecraft Bedrock lịch sử viết bằng C++."
+    },
+    "better-altay": {
+      "summary": "Fork máy chủ Bedrock bằng PHP từ PocketMine-MP và Altay, có bản phát hành và thay đổi tương thích riêng."
+    },
+    "betterpmmp": {
+      "summary": "Bản phái sinh PocketMine-MP ghi nhận các thay đổi về hiệu năng, lối chơi và trải nghiệm sử dụng."
+    },
+    "blackbirdmc": {
+      "summary": "Bản triển khai máy chủ JavaScript cho Minecraft Bedrock Edition."
+    },
+    "bluelight": {
+      "summary": "Fork Pocket Edition lịch sử dựa trên mã phát sinh từ PocketMine."
+    },
+    "bukkitpe": {
+      "summary": "Dự án Java sơ khai về máy chủ và API plugin cho Minecraft Pocket Edition."
+    },
+    "bungeecord": {
+      "summary": "Proxy lớp 7 và API để kết nối người chơi giữa nhiều máy chủ Minecraft."
+    },
+    "canarymod": {
+      "summary": "Bộ bọc máy chủ Java lịch sử và thư viện plugin, tích hợp quản lý dữ liệu và quyền."
+    },
+    "catserver": {
+      "summary": "Máy chủ Java hybrid Forge và Bukkit, có các nhánh phát hành riêng cho Minecraft 1.12.2, 1.16.5 và 1.18.2."
+    },
+    "cenisys": {
+      "summary": "Bản triển khai lịch sử bằng C++ cho máy chủ Minecraft Pocket Edition, xử lý đồng thời."
+    },
+    "chorus": {
+      "summary": "Máy chủ Minecraft Bedrock viết bằng Rust, xây dựng trên bedrock-rs và Bevy ECS."
+    },
+    "cleanroom": {
+      "summary": "Hệ sinh thái mod loader được hiện đại hóa từ Forge cho Minecraft 1.12.2, có bộ cài và bản phân phối máy chủ hiện hành."
+    },
+    "clearsky": {
+      "summary": "Fork PocketMine-MP lịch sử, bổ sung tính năng cho máy chủ Minecraft Pocket Edition."
+    },
+    "cloudburst-nukkit": {
+      "summary": "Bản triển khai máy chủ Bedrock bằng Java, có tài liệu về build, chạy và API plugin."
+    },
+    "cloudburst-server": {
+      "summary": "Máy chủ tập trung vào Bedrock, viết bằng Java và fork từ Cloudburst Nukkit, có API máy chủ và hướng dẫn build riêng."
+    },
+    "coreminepe": {
+      "summary": "Fork PocketMine lịch sử, có tài liệu hướng đến client Minecraft Bedrock 1.0.5."
+    },
+    "craftbukkit": {
+      "summary": "Phần mềm máy chủ plugin Bukkit do SpigotMC BuildTools biên dịch cùng Spigot."
+    },
+    "crafty-controller": {
+      "summary": "Bảng điều khiển tự host để tạo và quản lý máy chủ Minecraft."
+    },
+    "cuberite": {
+      "summary": "Máy chủ C++ tương thích với client Java Edition, có API plugin Lua và phạm vi giao thức được tài liệu hóa."
+    },
+    "curseforge-app": {
+      "summary": "Ứng dụng desktop để tìm, cài đặt và quản lý modpack Minecraft Java."
+    },
+    "devmine": {
+      "summary": "Bản triển khai máy chủ Pocket Edition có codebase tách biệt với PocketMine."
+    },
+    "dirtserver": {
+      "summary": "Dự án máy chủ Bedrock JavaScript sơ khai, có xử lý RakNet."
+    },
+    "dragmine": {
+      "summary": "Máy chủ Minecraft Bedrock bằng PHP, có bản phát hành 1.3-dev và script khởi chạy shell."
+    },
+    "dragonfly": {
+      "summary": "Máy chủ Bedrock viết bằng Go, thường được nhúng dưới dạng thư viện."
+    },
+    "dragonproxy": {
+      "summary": "Proxy giao thức lịch sử cho phép client Bedrock kết nối vào máy chủ Java Edition."
+    },
+    "dualnova": {
+      "summary": "Máy chủ Java cho client Minecraft Pocket Edition và Windows 10."
+    },
+    "element-zero": {
+      "summary": "Bộ bọc để chạy Bedrock Dedicated Server chính thức trên Linux và hỗ trợ mod."
+    },
+    "elywing": {
+      "summary": "Dự án Minecraft Pocket Edition lịch sử."
+    },
+    "endako": {
+      "summary": "Máy chủ có thể tùy chỉnh cho Minecraft Pocket Edition 1.2.0.7."
+    },
+    "endstone": {
+      "summary": "Bản triển khai dựa trên Bedrock Dedicated Server, có tính năng vanilla và API plugin Python, C++."
+    },
+    "eskobe": {
+      "summary": "Fork BetterAltay mở rộng hỗ trợ các API PocketMine và Altay cũ."
+    },
+    "extropy": {
+      "summary": "Máy chủ giao thức Pocket Edition lịch sử phát triển từ PocketMine-Soft."
+    },
+    "fabric-loader": {
+      "summary": "Mod loader gọn nhẹ, tìm và nạp mod tương thích Fabric cho Minecraft Java Edition."
+    },
+    "fabric-loom": {
+      "summary": "Plugin hệ thống build Gradle để tự động thiết lập môi trường phát triển mod Minecraft."
+    },
+    "floodgate": {
+      "summary": "Phần mềm đồng hành của Geyser, giúp tài khoản Bedrock vào máy chủ Java được hỗ trợ mà không cần tài khoản Java."
+    },
+    "folia": {
+      "summary": "Fork Paper chạy các vùng độc lập trên các luồng riêng trong máy chủ Java."
+    },
+    "forgegradle": {
+      "summary": "Framework phát triển mod Minecraft của Forge và FML cho hệ thống build Gradle."
+    },
+    "freven": {
+      "summary": "Máy chủ phát sinh từ PocketMine và Genisys, có tính năng plugin và gỡ lỗi gói tin."
+    },
+    "ftb-app": {
+      "summary": "Launcher desktop của Feed The Beast để cài đặt và quản lý Minecraft modded."
+    },
+    "gale": {
+      "summary": "Fork Paper hiệu năng cao, không thay đổi hành vi trò chơi."
+    },
+    "gate-proxy": {
+      "summary": "Xây dựng mạng máy chủ Minecraft Bedrock và Java đa phiên bản hiệu quả. Được mạng Connect toàn cầu dùng ở quy mô production. Mức sử dụng được mô tả là 10 MB."
+    },
+    "gdlauncher-carbon": {
+      "summary": "Ứng dụng desktop hiện tại của GDLauncher, được viết lại từ client cũ."
+    },
+    "gdlauncher": {
+      "summary": "[ĐÃ LƯU TRỮ - HÃY DÙNG GDLAUNCHER CARBON] GDLauncher là launcher Minecraft tùy chỉnh đơn giản nhưng mạnh mẽ, chú trọng trải nghiệm người dùng."
+    },
+    "genisys": {
+      "summary": "Fork máy chủ Pocket Edition lịch sử, bổ sung tính năng gameplay."
+    },
+    "genisyspro": {
+      "summary": "Máy chủ lịch sử phát sinh từ Genisys cho client Pocket Edition và Windows 10."
+    },
+    "geyser": {
+      "summary": "Cầu nối giao thức cho phép client Bedrock Edition kết nối đến máy chủ Java Edition."
+    },
+    "glowstone": {
+      "summary": "Bản triển khai máy chủ Java viết mới, hỗ trợ gốc API plugin tương thích Bukkit."
+    },
+    "gomine": {
+      "summary": "Máy chủ Bedrock đa luồng và API plugin viết bằng Go."
+    },
+    "gomint": {
+      "summary": "Máy chủ Bedrock bằng Java, hướng đến khởi động nhanh, ít tốn tài nguyên và hỗ trợ plugin."
+    },
+    "greenfrogmcbe": {
+      "summary": "Dự án máy chủ Bedrock Node.js sơ khai, được ghi rõ là chưa sẵn sàng cho production."
+    },
+    "hmcl": {
+      "summary": "Launcher Minecraft đa chức năng, đa nền tảng và phổ biến."
+    },
+    "hydracon": {
+      "summary": "Máy chủ Pocket Edition lịch sử với hệ thống plugin có thể mở rộng."
+    },
+    "imagicalmine": {
+      "summary": "Máy chủ phát sinh từ PocketMine, có thông báo chính thức về việc ngừng dự án."
+    },
+    "itzg-docker-minecraft-server": {
+      "summary": "Image Docker cung cấp máy chủ Minecraft Java Edition, tự cài hoặc nâng cấp phiên bản, mod loader và modpack khi khởi động."
+    },
+    "jenisys3": {
+      "summary": "Máy chủ Java viết lại từ Genisys cho Minecraft Pocket Edition."
+    },
+    "jsprismarine": {
+      "summary": "Máy chủ Minecraft Bedrock TypeScript, có nightly build và hướng dẫn chạy từ mã nguồn."
+    },
+    "jukeboxmc": {
+      "summary": "Dự án máy chủ Java được tạo ra để nghiên cứu giao thức Minecraft Bedrock."
+    },
+    "leafmcbe": {
+      "summary": "Dự án máy chủ Bedrock TypeScript có README mô tả phần triển khai còn dang dở."
+    },
+    "leaves": {
+      "summary": "Fork Paper tập trung sửa một số thuộc tính gameplay vanilla, có bản build và tài liệu riêng."
+    },
+    "leveryl": {
+      "summary": "Máy chủ phát sinh từ PocketMine, bổ sung tính năng cho các phiên bản Bedrock cũ."
+    },
+    "levilamina": {
+      "summary": "Mod loader không chính thức cho Bedrock Dedicated Server, có API và hỗ trợ phát triển mod C++."
+    },
+    "likemp": {
+      "summary": "Fork API PocketMine, từng triển khai thêm tính năng gameplay Bedrock cũ."
+    },
+    "limonite": {
+      "summary": "Bản triển khai máy chủ Minecraft Bedrock bằng Rust ở giai đoạn đầu."
+    },
+    "litecore": {
+      "summary": "Máy chủ Pocket Edition lịch sử với API plugin phong phú."
+    },
+    "liteloader": {
+      "summary": "Mod loader client gọn nhẹ cho mod không thay đổi cơ chế gameplay, tương thích Forge và FML."
+    },
+    "luckperms": {
+      "summary": "Hệ thống phân quyền Minecraft, tổ chức quyền người chơi theo nhóm và quyền riêng."
+    },
+    "lumi": {
+      "summary": "Máy chủ Bedrock Java fork từ Nukkit-MOT, tập trung hỗ trợ nhiều phiên bản."
+    },
+    "magma": {
+      "summary": "Máy chủ Java hybrid NeoForge, kết hợp hỗ trợ mod với khả năng tương thích plugin Bukkit."
+    },
+    "magmablock": {
+      "summary": "Fork Nukkit, có tính năng máy chủ Pocket Edition được tài liệu hóa riêng."
+    },
+    "mc-router": {
+      "summary": "Định tuyến kết nối client Minecraft đến máy chủ backend dựa trên địa chỉ máy chủ được yêu cầu."
+    },
+    "mcprotocollib": {
+      "summary": "Thư viện giao tiếp với client và máy chủ Minecraft."
+    },
+    "mcsm": {
+      "summary": "Bảng điều khiển quản lý máy chủ Minecraft và Steam, hỗ trợ triển khai nhanh, kiến trúc phân tán và nhiều người dùng."
+    },
+    "mcupdater": {
+      "summary": "Launcher và trình quản lý instance Minecraft được duy trì trong workspace MCUpdater hiện tại."
+    },
+    "minecraft-forge": {
+      "summary": "Mod loader và framework cho Java Edition, có bộ cài chính thức và hỗ trợ cài đặt máy chủ."
+    },
+    "minecraft-java-server": {
+      "summary": "Tệp JAR máy chủ chính thức có thể tải từ Mojang để lưu trữ Minecraft Java Edition nhiều người chơi."
+    },
+    "minecraft-launcher": {
+      "summary": "Launcher desktop chính thức của Microsoft để cài Minecraft Java và Bedrock."
+    },
+    "minecraft-protocol": {
+      "summary": "Phân tích và tuần tự hóa gói tin Minecraft, hỗ trợ xác thực và mã hóa."
+    },
+    "minejs": {
+      "summary": "Bản triển khai phần mềm máy chủ Pocket Edition bằng Node.js lịch sử."
+    },
+    "minestom": {
+      "summary": "Thư viện Java và API cho nhà phát triển muốn tự xây dựng phần mềm máy chủ Minecraft."
+    },
+    "minet": {
+      "summary": "Máy chủ Bedrock C# tập trung vào hiệu năng và khả năng mở rộng máy chủ."
+    },
+    "mineturtle": {
+      "summary": "Máy chủ Java Pocket Edition hướng đến gameplay vanilla."
+    },
+    "mirai": {
+      "summary": "Nguyên mẫu máy chủ Bedrock bằng Rust; README cho biết dự án chưa phù hợp để chạy production."
+    },
+    "modrinth-app": {
+      "summary": "Monorepo chứa toàn bộ mã phục vụ nền tảng Modrinth."
+    },
+    "multicraft": {
+      "summary": "Bảng điều khiển thương mại để quản lý máy chủ Minecraft Java."
+    },
+    "multimc": {
+      "summary": "Launcher tùy chỉnh giúp quản lý nhiều bản cài đặt Minecraft."
+    },
+    "nekomine-mp": {
+      "summary": "Máy chủ phát sinh từ PocketMine, bổ sung lệnh và xử lý block."
+    },
+    "neoforge": {
+      "summary": "API modding và loader cộng đồng cho Minecraft Java, dựa trên Forge."
+    },
+    "nethergames-pocketmine-mp": {
+      "summary": "Fork PocketMine-MP Bedrock đa giao thức, xử lý block và item theo từng giao thức."
+    },
+    "netherserv": {
+      "summary": "Thử nghiệm máy chủ Minecraft Pocket Edition bằng C# sơ khai, có giao diện Windows Forms và mã giao thức RakNet."
+    },
+    "netrex": {
+      "summary": "Dự án máy chủ Bedrock Rust và TypeScript giai đoạn đầu."
+    },
+    "nodemine": {
+      "summary": "Dự án máy chủ Pocket Edition Node.js đang phát triển."
+    },
+    "nukkit-mot": {
+      "summary": "Fork máy chủ Bedrock Java Nukkit, hỗ trợ nhiều phiên bản, client NetEase và có bản build để tải."
+    },
+    "nukkit-petterim1-edition": {
+      "summary": "Dự án máy chủ Bedrock Java, phát hành các bản build theo phiên bản và cập nhật tương thích giao thức."
+    },
+    "numerous-alpaca": {
+      "summary": "Bản triển khai máy chủ Pocket Edition bằng JavaScript, có API JavaScript."
+    },
+    "opentouch": {
+      "summary": "Máy chủ Bedrock dựa trên PocketMine đã bị ngừng phát triển, bổ sung API và hỗ trợ mod."
+    },
+    "paper": {
+      "summary": "Bản triển khai máy chủ Java Edition, tập trung sửa các điểm chưa nhất quán trong gameplay và cải thiện hiệu năng."
+    },
+    "paperweight": {
+      "summary": "Plugin build Gradle cho Paper và các fork Paper."
+    },
+    "pcl2": {
+      "summary": "Launcher Minecraft Java trên Windows, quản lý phiên bản và mod."
+    },
+    "piemc": {
+      "summary": "Dự án máy chủ Minecraft Bedrock bằng Python ở giai đoạn đầu."
+    },
+    "pocketmine-mp": {
+      "summary": "Bản triển khai máy chủ Bedrock tùy chỉnh, chủ yếu viết bằng PHP, có API plugin."
+    },
+    "pocketmine-plus-plus-legacy": {
+      "summary": "Máy chủ phát sinh từ PocketMine, hướng đến các phiên bản Pocket Edition đầu tiên."
+    },
+    "pocketnode": {
+      "summary": "Bản triển khai máy chủ Node.js cho Minecraft Pocket Edition."
+    },
+    "podrum": {
+      "summary": "Dự án máy chủ Bedrock chuyển từ nguyên mẫu Python sang bản triển khai C."
+    },
+    "powerallay": {
+      "summary": "Dự án được xác định là phần mềm máy chủ Minecraft Bedrock, viết bằng TypeScript."
+    },
+    "powernukkit": {
+      "summary": "Fork Nukkit bổ sung tính năng giao thức Bedrock."
+    },
+    "powernukkitx": {
+      "summary": "Bản triển khai máy chủ Bedrock mã nguồn mở, viết bằng Java và hỗ trợ plugin."
+    },
+    "prism-launcher": {
+      "summary": "Launcher tùy chỉnh giúp quản lý nhiều bản cài Minecraft (fork của MultiMC)."
+    },
+    "prismarine-0-12": {
+      "summary": "Máy chủ phát sinh từ PocketMinePlusPlus, nhắm đến Minecraft Pocket Edition 0.12.1."
+    },
+    "pufferfish": {
+      "summary": "Fork Paper hiệu năng cao, thiết kế cho máy chủ Minecraft Java quy mô lớn, có bản vá và gói tải riêng."
+    },
+    "pufferpanel": {
+      "summary": "Bảng điều khiển máy chủ game mã nguồn mở, dành cho cả mạng máy chủ nhỏ và nhu cầu cá nhân."
+    },
+    "pumpkin": {
+      "summary": "Máy chủ Minecraft viết bằng Rust, cho phép client Java và Bedrock cùng tham gia một thế giới, có bản build chính thức."
+    },
+    "purpur": {
+      "summary": "Bản phân phối Minecraft Java dựa trên Paper, bổ sung tính năng gameplay có thể cấu hình."
+    },
+    "quilt-loader": {
+      "summary": "Loader cho mod Quilt, cung cấp chức năng nạp mod và API Java công khai."
+    },
+    "rift": {
+      "summary": "Fork mod loader và API Rift, có các bản chuyển cho Minecraft 1.13.1 và 1.13.2."
+    },
+    "rockit-lms": {
+      "summary": "Dự án máy chủ Pocket Edition bằng Go đang lên kế hoạch."
+    },
+    "saddle": {
+      "summary": "Máy chủ Go phát triển trên Dragonfly, thử nghiệm hệ thống plugin Bedrock dạng mô-đun."
+    },
+    "selery": {
+      "summary": "Dự án D nhắm đến Minecraft Bedrock 1.2 và Java 1.10 đến 1.12."
+    },
+    "serenity": {
+      "summary": "Máy chủ Minecraft Bedrock bằng Rust và TypeScript, có API plugin và phát hành binary."
+    },
+    "shadepe": {
+      "summary": "Fork SpigotPE lịch sử cho Minecraft Pocket Edition."
+    },
+    "specter": {
+      "summary": "Bản triển khai máy chủ Bedrock lịch sử, có thể cấu hình và viết bằng Go."
+    },
+    "spidermine": {
+      "summary": "Dự án Java Android sơ khai chứa mã máy chủ, thế giới và mạng cho Minecraft Pocket Edition."
+    },
+    "spigot": {
+      "summary": "Bản phân phối máy chủ Java do SpigotMC BuildTools tạo ra, có hướng dẫn build và cài đặt chính thức."
+    },
+    "spongeforge": {
+      "summary": "Mod Forge lịch sử triển khai SpongeAPI cho máy chủ Java modded."
+    },
+    "spongevanilla": {
+      "summary": "Bản triển khai SpongeAPI độc lập lịch sử, tạo bằng cách vá máy chủ Java Vanilla."
+    },
+    "starrysky": {
+      "summary": "Máy chủ Pocket Edition dựa trên mã PocketMine."
+    },
+    "steadfast-hybrid": {
+      "summary": "Dự án máy chủ Bedrock PHP chưa hoàn thiện, nhắm đến các phiên bản giao thức Pocket Edition từ 20 đến 25."
+    },
+    "steadfast2": {
+      "summary": "Máy chủ phát sinh từ PocketMine, được maintainer kết thúc hỗ trợ tại Bedrock 1.19.70."
+    },
+    "synapsenet": {
+      "summary": "Máy chủ Bedrock PHP với API plugin riêng, không theo PocketMine."
+    },
+    "t-star": {
+      "summary": "Dự án core máy chủ PHP lịch sử liên kết với nhóm PocketMine."
+    },
+    "technic-launcher": {
+      "summary": "Launcher desktop để cài đặt và quản lý modpack Minecraft của Technic."
+    },
+    "tenet": {
+      "summary": "Máy chủ Java hybrid Forge triển khai API Bukkit và Spigot, tiếp tục từ repository Mohist được chuyển giao."
+    },
+    "thermos": {
+      "summary": "Máy chủ Forge Minecraft 1.7.10 lịch sử triển khai API Spigot và Bukkit với các bản vá hiệu năng và tương thích."
+    },
+    "tiny-remapper": {
+      "summary": "Công cụ remap JAR Tiny."
+    },
+    "travertine": {
+      "summary": "Waterfall có hỗ trợ Minecraft 1.7."
+    },
+    "vanillamine": {
+      "summary": "Fork máy chủ Bedrock bổ sung gameplay vanilla nhưng vẫn giữ tương thích plugin PocketMine-MP 5."
+    },
+    "vedrock": {
+      "summary": "Dự án máy chủ Minecraft Bedrock giai đoạn phát triển ban đầu, viết bằng V."
+    },
+    "velocity": {
+      "summary": "Proxy máy chủ Minecraft, có tài liệu về khả năng hỗ trợ máy chủ, mở rộng quy mô và API proxy."
+    },
+    "viaproxy": {
+      "summary": "Proxy độc lập cho phép người chơi kết nối đến máy chủ Minecraft ở mọi phiên bản (Classic, Alpha, Beta, Release, Bedrock)."
+    },
+    "viaversion": {
+      "summary": "Dự án dịch giao thức cho phép client Java mới hơn kết nối đến máy chủ và proxy Java cũ hơn."
+    },
+    "voxelwind": {
+      "summary": "Dự án máy chủ Bedrock Java chưa hoàn thiện, hướng đến API ưu tiên Java."
+    },
+    "waterfall": {
+      "summary": "Fork BungeeCord hướng đến cải thiện hiệu năng và độ ổn định."
+    },
+    "youer": {
+      "summary": "Máy chủ Java hybrid NeoForge triển khai API Paper và Purpur."
+    }
+  }
+}

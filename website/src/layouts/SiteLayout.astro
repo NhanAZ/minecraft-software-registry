@@ -1,21 +1,45 @@
 ---
 import "../styles/global.css";
 import { ThemeMenu } from "../components/ThemeMenu";
+import { LanguageMenu } from "../components/LanguageMenu";
+import { defaultLocale, isLocale, localizedPath, message, messageTemplate, type Locale } from "../i18n";
 import { sitePath } from "../lib/urls";
 import { repositoryUrl } from "../lib/data";
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; locale?: Locale }
+const { title, description, locale: requestedLocale } = Astro.props;
+const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
 const registry = "Minecraft Software Registry";
-const pageTitle = title === registry ? registry : `${title} | ${registry}`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const registryTitle = message(locale, "nav.home");
+const pageTitle = title === registryTitle ? title : `${title} | ${registryTitle}`;
+const base = (import.meta.env.BASE_URL as string).replace(/\/$/, "");
+const relativePath = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
+const routePath = relativePath.replace(/^\/(?:en|vi)(?=\/|$)/, "").replace(/^\//, "");
+const canonicalUrl = localizedPath(locale, routePath);
+const canonical = Astro.site ? new URL(canonicalUrl, Astro.site).href : undefined;
+const englishAlternate = Astro.site ? new URL(localizedPath("en", routePath), Astro.site).href : undefined;
+const vietnameseAlternate = Astro.site ? new URL(localizedPath("vi", routePath), Astro.site).href : undefined;
 const repository = repositoryUrl();
-const primary = [["Explore", "explore/"], ["Archive", "archive/"], ["Rankings", "rankings/"], ["Compare", "compare/"]];
-const reference = [["Open data", "open-data/"], ["Scoring", "scoring/"], ["Policies", "policies/"], ["Licenses", "licenses/"], ["About", "about/"]];
-const active = (path: string) => Astro.url.pathname === sitePath(path);
+const languageName = locale === "vi" ? message(locale, "language.name") : message(locale, "language.nameEnglish");
+const languageLabels = {
+  current: languageName,
+  switchCurrent: message(locale, "language.switchCurrent", { current: languageName }),
+  menu: message(locale, "language.menu"),
+  english: message(locale, "language.english"),
+  vietnamese: message(locale, "language.vietnamese"),
+};
+const themeLabels = {
+  system: message(locale, "theme.system"),
+  light: message(locale, "theme.light"),
+  dark: message(locale, "theme.dark"),
+  label: messageTemplate(locale, "theme.label"),
+};
+const primary = [["nav.explore", "explore/"], ["nav.archive", "archive/"], ["nav.rankings", "rankings/"], ["nav.compare", "compare/"]];
+const reference = [["nav.openData", "open-data/"], ["nav.scoring", "scoring/"], ["nav.policies", "policies/"], ["nav.licenses", "licenses/"], ["nav.about", "about/"]];
+const active = (path: string) => Astro.url.pathname === localizedPath(locale, path);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale === "vi" ? "vi" : "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +54,7 @@ const active = (path: string) => Astro.url.pathname === sitePath(path);
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === "vi" ? "vi_VN" : "en_US"} />
     <meta property="og:type" content="website" />
     <link rel="icon" href={sitePath("favicon-32x32.png")} type="image/png" sizes="32x32" />
     <link rel="icon" href={sitePath("favicon-16x16.png")} type="image/png" sizes="16x16" />
@@ -39,26 +64,36 @@ const active = (path: string) => Astro.url.pathname === sitePath(path);
     <meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#14191d" media="(prefers-color-scheme: dark)" />
     {canonical && <link rel="canonical" href={canonical} />}
+    {englishAlternate && <link rel="alternate" hreflang="en" href={englishAlternate} />}
+    {vietnameseAlternate && <link rel="alternate" hreflang="vi" href={vietnameseAlternate} />}
+    {englishAlternate && <link rel="alternate" hreflang="x-default" href={englishAlternate} />}
+    {Astro.url.pathname === sitePath("/") && <script is:inline>
+      try {
+        const saved = localStorage.getItem("registry-locale");
+        const locale = saved === "vi" ? "vi" : "en";
+        location.replace(`${location.pathname}${locale}/`);
+      } catch {}
+    </script>}
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>
+    <a class="skip-link" href="#main-content" tabindex="0">{message(locale, "nav.skip")}</a>
     <header class="masthead">
       <div class="shell masthead-inner">
-        <a class="brand" href={sitePath("/")} aria-current={active("/") ? "page" : undefined}>{registry}</a>
-        <nav class="main-nav" aria-label="Primary">
-          {primary.map(([label, url]) => <a href={sitePath(url)} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
+        <a class="brand" href={localizedPath(locale)} aria-current={active("") ? "page" : undefined}>{registry}</a>
+        <nav class="main-nav" aria-label={message(locale, "nav.primary")}>
+          {primary.map(([key, url]) => <a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a>)}
         </nav>
-        <div class="theme-control" data-enhancement><ThemeMenu client:load /></div>
+        <div class="theme-control" data-enhancement><LanguageMenu client:load {locale} labels={languageLabels} /><ThemeMenu client:load labels={themeLabels} /></div>
       </div>
     </header>
     <main class="shell" id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <p>Independent community registry.</p>
-        <nav aria-label="Reference">
-          {reference.map(([label, url]) => <a href={sitePath(url)} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
-          {repository && <a href={`${repository}/issues`}>Contribute</a>}
+        <p>{message(locale, "nav.independent")}</p>
+        <nav aria-label={message(locale, "nav.reference")}>
+          {reference.map(([key, url]) => <a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a>)}
+          {repository && <a href={`${repository}/issues`}>{message(locale, "nav.contribute")}</a>}
         </nav>
       </div>
     </footer>

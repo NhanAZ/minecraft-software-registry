@@ -1,15 +1,17 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import type { Locale } from "../i18n";
 
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
 }
 
-const { title, description } = Astro.props;
+const { title, description, locale = "en" } = Astro.props;
 ---
 
-<SiteLayout {title} {description}>
+<SiteLayout {title} {description} {locale}>
   <article class="prose">
     <header class="page-heading">
       <h1>{title}</h1>

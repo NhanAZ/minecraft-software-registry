@@ -4,8 +4,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import FilterField from "../../components/FilterField.astro";
 import LeaderboardTable from "../../components/LeaderboardTable.astro";
 import { getRecords, getScores, getGenerated, getMetricState } from "../../lib/data";
-import { number, options } from "../../lib/presentation";
+import { numberFor, options, label } from "../../lib/presentation";
 import { displayDate, sitePath } from "../../lib/urls";
+import { message, pagePath } from "../../i18n";
 
 interface Entry {
   softwareId: string;
@@ -31,19 +32,23 @@ const byId = new Map(records.map((record) => [record.id, record]));
 const scores = getScores();
 const metrics = getMetricState();
 const boards = getGenerated<{ asOf: string } & Record<BoardKey, Board>>("leaderboards.json");
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const number = numberFor(locale);
+const decimal = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const rankById = new Map<string, number | null>();
 for (const cohort of Object.values(scores.rankings.cohorts)) {
   for (const entry of cohort.entries) rankById.set(entry.softwareId, entry.rank);
 }
-const integer = (value: number | null | undefined) => value == null ? "Unknown" : number.format(value);
-const days = (value: number | null | undefined) => value == null ? "Unknown" : `${number.format(value)} days`;
-const signed = (value: number | null | undefined) => value == null ? "Unknown" : `${value >= 0 ? "+" : ""}${number.format(value)}`;
+const integer = (value: number | null | undefined) => value == null ? t("common.unknown") : number.format(value);
+const days = (value: number | null | undefined) => value == null ? t("common.unknown") : t("common.days", { count: number.format(value) });
+const signed = (value: number | null | undefined) => value == null ? t("common.unknown") : `${value >= 0 ? "+" : ""}${number.format(value)}`;
 const numeric = (label: string) => ({ label, numeric: true });
 const boardList = [
   {
-    id: "basic", title: "Basic Score",
-    description: "Uses human commit and release recency, GitHub stars and forks, and human commits over 90 days.",
-    columns: [numeric("Score"), numeric("Coverage")],
+    id: "basic", title: t("pages.rankings.basic"),
+    description: t("pages.rankings.basicDescription"),
+    columns: [numeric(t("common.score")), numeric(t("common.coverage"))],
     rows: scores.scores
       .filter((score) => score.rankEligible)
       .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.softwareId.localeCompare(b.softwareId))
@@ -52,53 +57,54 @@ const boardList = [
         return record ? [{
           record,
           rank: rankById.get(score.softwareId) ?? null,
-          values: [score.score?.toFixed(1) ?? "Unknown", `${Math.round(score.coverage * 100)}%`],
+          values: [score.score === null ? t("common.unknown") : decimal.format(score.score), `${Math.round(score.coverage * 100)}%`],
           date: score.asOf,
         }] : [];
       }),
   },
-  observed("popularity", "GitHub popularity", [numeric("Stars"), numeric("Forks")], (entry) => [integer(entry.stars), integer(entry.forks)]),
-  observed("developmentActivity", "Development activity", [numeric("Commits in 90 days"), numeric("Contributors in 90 days"), numeric("Latest commit age")],
+  observed("popularity", t("pages.rankings.popularity"), [numeric(t("pages.rankings.stars")), numeric(t("pages.rankings.forks"))], (entry) => [integer(entry.stars), integer(entry.forks)]),
+  observed("developmentActivity", t("pages.rankings.activity"), [numeric(t("pages.rankings.commits90")), numeric(t("pages.rankings.contributors90")), numeric(t("pages.rankings.latestCommitAge"))],
     (entry) => [entry.commitsLast90Days !== undefined && entry.commitsLast90Days >= 500 ? "500+" : integer(entry.commitsLast90Days), integer(entry.contributorsLast90Days), days(entry.latestCommitAgeDays)]),
-  observed("downloads", "Latest release downloads", [numeric("Downloads"), { label: "Release" }, numeric("Release age")],
-    (entry) => [integer(entry.latestReleaseAssetDownloads), entry.releaseTag ?? "Unknown", days(entry.latestReleaseAgeDays)]),
-  observed("trending", "Growing stars", [numeric("Stars gained"), numeric("Forks gained"), { label: "Start of period" }],
-    (entry) => [signed(entry.starsChange), signed(entry.forksChange), entry.periodStart ? displayDate(entry.periodStart) : "Unknown"]),
+  observed("downloads", t("pages.rankings.downloads"), [numeric(t("pages.rankings.releaseDownloads")), { label: t("pages.rankings.release") }, numeric(t("pages.rankings.releaseAge"))],
+    (entry) => [integer(entry.latestReleaseAssetDownloads), entry.releaseTag ?? t("common.unknown"), days(entry.latestReleaseAgeDays)]),
+  observed("trending", t("pages.rankings.trending"), [numeric(t("pages.rankings.starsGained")), numeric(t("pages.rankings.forksGained")), { label: t("pages.rankings.periodStart") }],
+    (entry) => [signed(entry.starsChange), signed(entry.forksChange), entry.periodStart ? displayDate(entry.periodStart, locale) : t("common.unknown")]),
 ];
 
 function observed(id: BoardKey, title: string, columns: { label: string; numeric?: boolean }[], values: (entry: Entry) => string[]) {
-  return { id, title, description: boards[id].limitation, columns, rows: boards[id].entries.flatMap((entry) => {
+  const descriptionKey = id === "popularity" ? "pages.rankings.popularityDescription" : id === "developmentActivity" ? "pages.rankings.activityDescription" : id === "downloads" ? "pages.rankings.downloadsDescription" : "pages.rankings.trendingDescription";
+  return { id, title, description: t(descriptionKey), columns, rows: boards[id].entries.flatMap((entry) => {
     const record = byId.get(entry.softwareId);
     return record ? [{ record, rank: entry.rank, values: values(entry), date: entry.observedAt ?? entry.periodEnd ?? null }] : [];
   }) };
 }
 
-const editions = options("All primary editions", records.map((record) => record.primaryEdition).sort());
-const categories = options("All primary categories", records.map((record) => record.primaryCategory).sort());
+const editions = options(t("common.allEditions"), records.map((record) => record.primaryEdition).sort(), (value) => label(value, locale));
+const categories = options(t("common.allCategories"), records.map((record) => record.primaryCategory).sort(), (value) => label(value, locale));
 ---
-<SiteLayout title="Rankings and metrics" description="Compare published Minecraft software observations across five rankings.">
+<SiteLayout title={t("pages.rankings.title")} description={t("pages.rankings.description")} {locale}>
   <header class="page-heading">
-    <h1>Rankings and metrics</h1>
-    <p class="lede">Compare development activity, popularity, and release downloads. Each board explains what it measures.</p>
-    <p class="note">Snapshot dated {displayDate(boards.asOf)}. {metrics.lastSuccessfulSync ? `Metrics last synced ${displayDate(metrics.lastSuccessfulSync)}.` : "No metrics have been collected yet."}</p>
+    <h1>{t("pages.rankings.title")}</h1>
+    <p class="lede">{t("pages.rankings.lede")}</p>
+    <p class="note">{t("pages.rankings.snapshot", { date: displayDate(boards.asOf, locale) })} {metrics.lastSuccessfulSync ? t("common.metricsLastSynced", { date: displayDate(metrics.lastSuccessfulSync, locale) }) : t("common.noMetrics")}</p>
   </header>
-  <nav class="board-links" aria-label="Rankings on this page">
+  <nav class="board-links" aria-label={t("pages.rankings.nav")}>
     {boardList.map((board) => <a href={`#${board.id}-board`}>{board.title}</a>)}
   </nav>
-  <form class="filters board-filters" id="rank-filters" data-enhancement aria-label="Filter rankings">
-    <FilterField name="edition" id="rank-edition" label="Primary edition" options={editions} />
-    <FilterField name="category" id="rank-category" label="Primary category" options={categories} />
-    <Button variant="outline" type="reset">Clear filters</Button>
+  <form class="filters board-filters" id="rank-filters" data-enhancement aria-label={t("pages.rankings.filter")}>
+    <FilterField name="edition" id="rank-edition" label={t("pages.rankings.edition")} options={editions} />
+    <FilterField name="category" id="rank-category" label={t("pages.rankings.category")} options={categories} />
+    <Button variant="outline" type="reset">{t("common.clearFilters")}</Button>
   </form>
   {boardList.map((board) =>
     <section class="board" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`} data-ranking={board.id}>
       <h2 id={`${board.id}-title`} tabindex="-1">{board.title}</h2>
       <p>{board.description}</p>
-      {board.id === "basic" && <p class="note">{board.rows.length} of {records.length} records meet the score eligibility rules for {scores.profile}. Official ranks require at least three eligible records in the same primary edition and category. Provisional scores use available fresh metrics and rescale their weights.</p>}
-      <LeaderboardTable name={board.title} columns={board.columns} rows={board.rows} />
+      {board.id === "basic" && <p class="note">{t("pages.rankings.basicEligibility", { eligible: number.format(board.rows.length), total: number.format(records.length), profile: scores.profile })}</p>}
+      <LeaderboardTable name={board.title} columns={board.columns} rows={board.rows} {locale} />
     </section>
   )}
-  <p class="actions notes"><a href={sitePath("scoring/")}>Scoring methodology</a><a href={sitePath("api/v1/leaderboards.json")}>Leaderboard JSON</a></p>
+  <p class="actions notes"><a href={pagePath(locale, "scoring/")}>{t("pages.rankings.methodology")}</a><a href={sitePath("api/v1/leaderboards.json")}>{t("pages.rankings.json")}</a></p>
   <script>
     import { mountPagination, pageSlice, selectValue, writeUrl } from "../../lib/browser";
 
@@ -106,6 +112,7 @@ const categories = options("All primary categories", records.map((record) => rec
     const edition = form?.querySelector<HTMLSelectElement>("#rank-edition");
     const category = form?.querySelector<HTMLSelectElement>("#rank-category");
     if (form && edition && category) {
+      const numberFormat = new Intl.NumberFormat(document.documentElement.lang === "vi" ? "vi-VN" : "en-US");
       const filters = { edition, category };
       const boards = Array.from(document.querySelectorAll<HTMLElement>("[data-ranking]"), (section) => {
         const key = `${section.dataset.ranking}Page`;
@@ -130,7 +137,9 @@ const categories = options("All primary categories", records.map((record) => rec
           for (const row of rows) row.hidden = !visible.has(row);
           if (region) region.hidden = active.length === 0;
           if (empty) empty.hidden = active.length > 0;
-          if (count) count.textContent = `${active.length} ${active.length === 1 ? "entry" : "entries"}.`;
+          if (count) count.textContent = (count.dataset.countTemplate ?? "{count} {noun}.")
+            .replace("{count}", numberFormat.format(active.length))
+            .replace("{noun}", active.length === 1 ? count.dataset.entry ?? "entry" : count.dataset.entries ?? "entries");
           paginate(page, slice.pages);
           section.dataset.ready = "";
         }

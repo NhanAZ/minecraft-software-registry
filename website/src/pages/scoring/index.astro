@@ -1,7 +1,8 @@
 ---
 import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, repositoryUrl } from "../../lib/data";
-import { sitePath, displayDate } from "../../lib/urls";
+import { displayDate } from "../../lib/urls";
+import { message, pagePath } from "../../i18n";
 import profile from "../../../../scoring/profiles/basic-v2.json";
 
 interface BoardSummary {
@@ -13,41 +14,43 @@ const statistics = getGenerated<{ scoreStatus: Record<string, number> }>("statis
 const boards = getGenerated<Record<string, BoardSummary>>("leaderboards.json");
 const { build } = getGenerated<{ build: { defaultBranch?: string } }>("manifest.json");
 const repo = repositoryUrl();
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const numbers = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US");
 const labels: Record<string, string> = {
-  commitRecency: "Latest human commit",
-  releaseRecency: "Latest published release",
-  githubStars: "GitHub stars",
-  githubForks: "GitHub forks",
-  commitsLast90Days: "Human commits in 90 days",
+  commitRecency: t("recordUi.scoreComponents.commitRecency"),
+  releaseRecency: t("recordUi.scoreComponents.releaseRecency"),
+  githubStars: t("recordUi.scoreComponents.githubStars"),
+  githubForks: t("recordUi.scoreComponents.githubForks"),
+  commitsLast90Days: t("recordUi.scoreComponents.commitsLast90Days"),
 };
 const freshDays = profile.ttlDays as Record<string, number>;
-const percentage = new Intl.NumberFormat("en", { style: "percent" });
-const formatNumber = new Intl.NumberFormat("en");
+const percentage = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", { style: "percent" });
 const boardNotes = [
-  { key: "popularity", label: "GitHub popularity", text: "Orders public primary repositories by stars and then forks. Both counts measure repository attention." },
-  { key: "developmentActivity", label: "Development activity", text: "Orders human-authored default-branch commits in the last 90 days and distinct named contributors. Excludes bots and fork-inherited history." },
-  { key: "downloads", label: "GitHub release downloads", text: "Counts lifetime asset downloads for each latest published GitHub release. The scope covers the GitHub assets for that release." },
-  { key: "trending", label: "Observed star growth", text: "Requires comparable observations from two real snapshots at least seven days apart." },
+  { key: "popularity", label: t("pages.rankings.popularity"), text: t("referencePages.scoring.boardPopularity") },
+  { key: "developmentActivity", label: t("pages.rankings.activity"), text: t("referencePages.scoring.boardActivity") },
+  { key: "downloads", label: t("pages.rankings.downloads"), text: t("referencePages.scoring.boardDownloads") },
+  { key: "trending", label: t("pages.rankings.trending"), text: t("referencePages.scoring.boardTrending") },
 ];
 ---
 
-<ReferencePage title="Scoring methodology" description="Basic Score summarizes published GitHub observations. Separate leaderboards preserve the meaning of each metric.">
+<ReferencePage title={t("pages.scoring.title")} description={t("pages.scoring.description")} {locale}>
   <section aria-labelledby="inputs">
-    <h2 id="inputs">Basic Score inputs</h2>
-    <p>Methodology {profile.methodologyVersion}. Calculated as of {displayDate(scores.asOf)}. {statistics.scoreStatus.ranked} records have full coverage and {statistics.scoreStatus.provisional} have provisional coverage.</p>
-    <div class="table-scroll" role="region" aria-label="Basic Score weights and freshness" tabindex="0">
+    <h2 id="inputs">{t("pages.scoring.inputs")}</h2>
+    <p>{t("pages.scoring.calculated", { version: profile.methodologyVersion, date: displayDate(scores.asOf, locale), ranked: numbers.format(statistics.scoreStatus.ranked), provisional: numbers.format(statistics.scoreStatus.provisional) })}</p>
+    <div class="table-scroll" role="region" aria-label={t("referencePages.scoring.coverageFreshness")} tabindex="0">
       <table>
-        <caption class="visually-hidden">Freshness windows and formulas for Basic Score inputs</caption>
-        <thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Transform</th><th scope="col">Freshness</th></tr></thead>
+        <caption class="visually-hidden">{t("referencePages.scoring.coverageFreshness")}</caption>
+        <thead><tr><th scope="col">{t("referencePages.scoring.component")}</th><th scope="col">{t("referencePages.scoring.weight")}</th><th scope="col">{t("referencePages.scoring.transform")}</th><th scope="col">{t("referencePages.scoring.freshness")}</th></tr></thead>
         <tbody>
           {profile.components.map((component) => (
             <tr>
               <th scope="row">{labels[component.id]}</th>
               <td>{component.weight}</td>
               <td>{component.halfLifeDays
-                ? `Decay by half every ${component.halfLifeDays} days`
-                : `Log normalization, cap ${formatNumber.format(component.cap ?? 0)}`}</td>
-              <td>{freshDays[component.inputMetric]} days</td>
+                ? t("referencePages.scoring.halfLife", { days: component.halfLifeDays })
+                : t("referencePages.scoring.logCap", { cap: numbers.format(component.cap ?? 0) })}</td>
+              <td>{t("referencePages.scoring.days", { count: freshDays[component.inputMetric] })}</td>
             </tr>
           ))}
         </tbody>
@@ -55,22 +58,22 @@ const boardNotes = [
     </div>
   </section>
   <section>
-    <h2>Coverage and eligibility</h2>
-    <p>Basic Score applies to software with a public primary GitHub repository. At {percentage.format(profile.requiredCoverage)} fresh coverage a score is eligible for ranking. At {percentage.format(profile.minCoverageForProvisional)} coverage or above, a provisional score reweights the available components. At lower coverage the score is withheld. Each cohort groups records by primary edition and category and needs at least {profile.minCohortSize} eligible records for official ranks.</p>
-    <p>Missing or stale observations reduce coverage. The scores describe source activity and popularity. They give no assessment of quality, safety, compatibility, performance, or suitability.</p>
+    <h2>{t("referencePages.scoring.coverageTitle")}</h2>
+    <p>{t("referencePages.scoring.eligibilityText", { rankCoverage: percentage.format(profile.requiredCoverage), provisionalCoverage: percentage.format(profile.minCoverageForProvisional), minimum: profile.minCohortSize })}</p>
+    <p>{t("pages.scoring.coverageText")}</p>
   </section>
   <section>
-    <h2>Individual leaderboards</h2>
+    <h2>{t("referencePages.scoring.boardTitle")}</h2>
     <dl class="board-notes">
       {boardNotes.map(({ key, label, text }) => (
-        <div><dt><a href={sitePath(`rankings/#${key}-board`)}>{label}</a></dt><dd>{text} {boards[key].eligibleCount} eligible records in this build.</dd></div>
+        <div><dt><a href={pagePath(locale, `rankings/#${key}-board`)}>{label}</a></dt><dd>{text} {t("referencePages.scoring.eligible", { count: numbers.format(boards[key].eligibleCount) })}</dd></div>
       ))}
     </dl>
   </section>
   <section>
-    <h2>Scope</h2>
-    <p>The current inputs favor projects hosted on GitHub. Repository age is a repository observation, and the project start date requires its own evidence. Advanced Score remains unpublished pending comparable evidence for its inputs.</p>
-    <p><a href={sitePath("api/v1/rankings/basic-v2.json")}>Basic Score JSON</a> and <a href={sitePath("api/v1/leaderboards.json")}>leaderboard JSON</a> are available for inspection. {repo && build.defaultBranch && <a href={`${repo}/blob/${encodeURIComponent(build.defaultBranch)}/scoring/profiles/basic-v2.json`}>View the profile source</a>}</p>
+    <h2>{t("pages.scoring.scope")}</h2>
+    <p>{t("referencePages.scoring.scopeText")}</p>
+    <p>{t("pages.scoring.exportsIntro")}<a href={pagePath(locale, "api/v1/rankings/basic-v2.json")}>{t("pages.scoring.basicJson")}</a>{t("pages.scoring.exportsJoin")}<a href={pagePath(locale, "api/v1/leaderboards.json")}>{t("pages.scoring.leaderboardJson")}</a>. {repo && build.defaultBranch && <a href={`${repo}/blob/${encodeURIComponent(build.defaultBranch)}/scoring/profiles/basic-v2.json`}>{t("pages.scoring.profileSource")}</a>}</p>
   </section>
 </ReferencePage>
 

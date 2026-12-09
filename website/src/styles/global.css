@@ -150,8 +150,10 @@ main { flex: 1; padding-block: var(--section-space) 64px; }
   .theme-control { margin-inline-start: 0; }
 }
 @media (max-width: 440px) {
-  .brand { flex: 1; min-inline-size: 0; line-height: 1.25; }
-  .theme-control { flex: none; }
+  .brand { flex: 0 0 100%; min-inline-size: 0; margin-inline-end: 0; line-height: 1.25; }
+  .theme-control { flex: 0 0 100%; inline-size: 100%; justify-content: space-between; flex-wrap: wrap; }
+  [data-slot="select-trigger"] { block-size: auto; min-block-size: 44px; white-space: normal; text-align: start; }
+  [data-slot="select-trigger"] > [data-slot="select-value"] { display: block; min-inline-size: 0; overflow-wrap: anywhere; white-space: normal; }
 }
 .site-footer { border-block-start: 1px solid var(--rule); border-block-end: 0; padding-block: 12px; color: var(--secondary); }
 .footer-inner { justify-content: space-between; }

@@ -3,8 +3,9 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getGenerated } from "../lib/data";
-import { label, number } from "../lib/presentation";
-import { displayDate, sitePath } from "../lib/urls";
+import { label, numberFor } from "../lib/presentation";
+import { displayDate } from "../lib/urls";
+import { message, pagePath } from "../i18n";
 
 interface Statistics {
   uniqueSoftware: number;
@@ -14,54 +15,57 @@ interface Statistics {
   lastSuccessfulSync: string | null;
 }
 const statistics = getGenerated<Statistics>("statistics.json");
-const explore = sitePath("explore/");
-const editionNames: Record<string, string> = { bedrock: "Bedrock Edition", java: "Java Edition", "multi-edition": "Multi-edition" };
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const number = numberFor(locale);
+const explore = pagePath(locale, "explore/");
+const editionNames: Record<string, string> = { bedrock: t("pages.home.editionBedrock"), java: t("pages.home.editionJava"), "multi-edition": label("multi-edition", locale) };
 const census = [
-  { name: "All software", count: statistics.uniqueSoftware, href: explore },
+  { name: t("common.allSoftware"), count: statistics.uniqueSoftware, href: explore },
   ...Object.entries(statistics.primaryEdition).map(([edition, count]) => ({
-    name: editionNames[edition] ?? label(edition), count, href: `${explore}?edition=${edition}&editionScope=primary`,
+    name: editionNames[edition] ?? label(edition, locale), count, href: `${explore}?edition=${edition}&editionScope=primary`,
   })),
-  { name: "Historical archive", count: (statistics.lifecycle.discontinued ?? 0) + (statistics.lifecycle["presumed-abandoned"] ?? 0), href: sitePath("archive/") },
+  { name: t("common.historicalArchive"), count: (statistics.lifecycle.discontinued ?? 0) + (statistics.lifecycle["presumed-abandoned"] ?? 0), href: pagePath(locale, "archive/") },
 ];
-const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) => label(a).localeCompare(label(b), "en"));
+const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) => label(a, locale).localeCompare(label(b, locale), locale === "vi" ? "vi" : "en"));
 ---
-<SiteLayout title="Minecraft Software Registry" description="Find Minecraft Java and Bedrock software and check the evidence behind each record.">
+<SiteLayout title={t("pages.home.title")} description={t("pages.home.description")} {locale}>
   <div class="registry-grid home-grid">
     <section class="search-intro" aria-labelledby="home-title">
-      <h1 id="home-title">Minecraft Software Registry</h1>
-      <p class="lede">Find Minecraft Java and Bedrock software. Check compatibility, development history, and the sources behind each record.</p>
-      <form action={explore} role="search" aria-label="Search the registry">
-        <label class="field" for="home-search">Search software
-          <Input id="home-search" name="q" type="search" placeholder="Name, alias, or keyword" />
+      <h1 id="home-title">{t("pages.home.title")}</h1>
+      <p class="lede">{t("pages.home.lede")}</p>
+      <form action={explore} role="search" aria-label={t("pages.home.searchLabel")}>
+        <label class="field" for="home-search">{t("common.searchSoftware")}
+          <Input id="home-search" name="q" type="search" placeholder={t("common.nameAliasKeyword")} />
         </label>
-        <Button type="submit">Search</Button>
+        <Button type="submit">{t("common.search")}</Button>
       </form>
-      <a class="browse" href={explore}>Browse all software</a>
+      <a class="browse" href={explore}>{t("pages.home.browse")}</a>
     </section>
     <section class="census" aria-labelledby="census-title">
-      <h2 id="census-title">Registry census</h2>
+      <h2 id="census-title">{t("pages.home.census")}</h2>
       <ul class="ruled-list">
         {census.map((row) => <li><a href={row.href}>{row.name}</a><strong class="measurement">{number.format(row.count)}</strong></li>)}
       </ul>
-      <p class="note">Counts group records by primary edition.</p>
-      <p class="note">{statistics.lastSuccessfulSync ? `Metrics last synced ${displayDate(statistics.lastSuccessfulSync)}.` : "No metrics have been collected yet."}</p>
-      <a class="browse" href={sitePath("open-data/")}>Open data</a>
+      <p class="note">{t("pages.home.countsNote")}</p>
+      <p class="note">{statistics.lastSuccessfulSync ? t("common.metricsLastSynced", { date: displayDate(statistics.lastSuccessfulSync, locale) }) : t("common.noMetrics")}</p>
+      <a class="browse" href={pagePath(locale, "open-data/")}>{t("pages.home.openData")}</a>
     </section>
   </div>
   <section class="home-index" aria-labelledby="category-title">
-    <h2 id="category-title">Browse by category</h2>
+    <h2 id="category-title">{t("pages.home.categories")}</h2>
     <ul class="category-links">
-      {categories.map(([category]) => <li><a href={`${explore}?category=${category}`}>{label(category)}</a></li>)}
+      {categories.map(([category]) => <li><a href={`${explore}?category=${category}`}>{label(category, locale)}</a></li>)}
     </ul>
   </section>
-  <section class="registry-grid context-links" aria-label="More ways to browse">
+  <section class="registry-grid context-links" aria-label={t("pages.home.more")}>
     <div>
-      <h2><a href={sitePath("archive/")}>Historical archive</a></h2>
-      <p>Follow discontinued and presumed-abandoned projects, and find the separate scopes for dormant and on-hold software.</p>
+        <h2><a href={pagePath(locale, "archive/")}>{t("pages.home.archiveTitle")}</a></h2>
+        <p>{t("pages.home.archiveText")}</p>
     </div>
     <div>
-      <h2><a href={sitePath("rankings/")}>Rankings and metrics</a></h2>
-      <p>Compare observed activity, popularity, release downloads, and star growth.</p>
+        <h2><a href={pagePath(locale, "rankings/")}>{t("pages.home.rankTitle")}</a></h2>
+        <p>{t("pages.home.rankText")}</p>
     </div>
   </section>
 </SiteLayout>

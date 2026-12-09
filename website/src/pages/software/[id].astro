@@ -5,8 +5,17 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import TableRegion from "../../components/TableRegion.astro";
 import Citations from "../../components/Citations.astro";
 import { getGenerated, getRecords, getMetricState, getScores, repositoryUrl } from "../../lib/data";
-import { httpsUrl, label, list, number } from "../../lib/presentation";
-import { sitePath, displayDate } from "../../lib/urls";
+import { httpsUrl, label, list, numberFor } from "../../lib/presentation";
+import { displayDate } from "../../lib/urls";
+import { message, pagePath } from "../../i18n";
+
+interface Props {
+  record?: import("../../lib/data").SourceRecord;
+  identities?: Record<string, string>;
+  downstream?: { id: string; name: string; type: string; difference: string }[];
+  id?: string;
+  locale?: import("../../i18n").Locale;
+}
 
 export function getStaticPaths() {
   const records = getRecords();
@@ -27,7 +36,18 @@ export function getStaticPaths() {
   }));
 }
 
-const { record, identities, downstream } = Astro.props;
+const allRecords = getRecords();
+const record = Astro.props.record ?? allRecords.find((item) => item.id === (Astro.props.id ?? Astro.params.id));
+if (!record) throw new Error(`Software record not found for ${String(Astro.props.id ?? Astro.params.id)}`);
+const identities = Astro.props.identities ?? Object.fromEntries(allRecords.map((item) => [item.id, item.name]));
+const downstream = Astro.props.downstream ?? allRecords.flatMap((source) => source.relationships.flatMap((relation) => relation.target.softwareId === record.id
+  ? [{ id: source.id, name: source.name, type: relation.type, difference: relation.differenceSummary }]
+  : []));
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string, values: Record<string, string | number> = {}) => message(locale, key, values);
+const summary = t(`softwareRecords.${record.id}.summary`);
+const number = numberFor(locale);
+const decimal = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const lifecycle = record.lifecycle;
 const directions = record.compatibility?.directions ?? [];
 const versions = record.compatibility?.minecraftVersions ?? [];
@@ -45,159 +65,150 @@ const repositories = record.links.repositories ?? [];
 const repository = httpsUrl(repositories.find((link) => link.role === "primary")?.url);
 const website = httpsUrl(record.links.website?.url);
 const official = [
-  ...repositories.map((link) => ({ title: `${label(link.role)} repository`, href: httpsUrl(link.url), sourceId: link.sourceId })),
+  ...repositories.map((link) => ({ title: t("recordUi.repositoryLink", { role: label(link.role, locale) }), href: httpsUrl(link.url), sourceId: link.sourceId })),
   ...Object.entries(record.links).flatMap(([key, link]) => !Array.isArray(link) && link
-    ? [{ title: key === "docs" ? "Documentation" : label(key), href: httpsUrl(link.url), sourceId: link.sourceId }] : []),
+    ? [{ title: label(key, locale), href: httpsUrl(link.url), sourceId: link.sourceId }] : []),
 ].filter((link) => link.href);
 
 const classification = [
-  ["Primary edition", label(record.primaryEdition)], ["Editions", list(record.editions)],
-  ["Primary category", label(record.primaryCategory)], ["Categories", list(record.categories)],
-  ["Implementation base", label(record.implementationBase)], ["Delivery", list(record.deliveryTypes)],
-  ["Languages", list(record.languages, (language) => language)], ["Source availability", label(record.sourceAvailability)],
-  ["Maturity", label(record.maturity)], ["Pricing", label(record.pricing ?? "unknown")],
-  ...(record.tags.length ? [["Tags", list(record.tags)]] : []),
+  [t("recordUi.fields.primaryEdition"), label(record.primaryEdition, locale)], [t("recordUi.fields.editions"), list(record.editions, (value) => label(value, locale), locale)],
+  [t("recordUi.fields.primaryCategory"), label(record.primaryCategory, locale)], [t("recordUi.fields.categories"), list(record.categories, (value) => label(value, locale), locale)],
+  [t("recordUi.fields.implementationBase"), label(record.implementationBase, locale)], [t("recordUi.fields.delivery"), list(record.deliveryTypes, (value) => label(value, locale), locale)],
+  [t("recordUi.fields.languages"), list(record.languages, (language) => language, locale)], [t("recordUi.fields.sourceAvailability"), label(record.sourceAvailability, locale)],
+  [t("recordUi.fields.maturity"), label(record.maturity, locale)], [t("recordUi.fields.pricing"), label(record.pricing ?? "unknown", locale)],
+  ...(record.tags.length ? [[t("recordUi.fields.tags"), list(record.tags, (value) => label(value, locale), locale)]] : []),
 ];
 const metricNames: Record<string, { title: string; format?: "date" | "days" }> = {
-  githubStars: { title: "GitHub stars" },
-  githubForks: { title: "GitHub forks" },
-  githubSubscribers: { title: "Subscribers" },
-  githubOpenIssues: { title: "Open issues" },
-  githubOpenPullRequests: { title: "Open pull requests" },
-  releaseCount: { title: "Published releases" },
-  latestReleaseTag: { title: "Latest release" },
-  latestReleasePublishedAt: { title: "Latest release date", format: "date" },
-  latestReleaseDownloads: { title: "Latest release asset downloads" },
-  repoCreatedAt: { title: "Primary repository creation", format: "date" },
-  latestHumanCommitAt: { title: "Latest named human commit", format: "date" },
-  activityAgeDays: { title: "Age of latest named human commit", format: "days" },
-  commitsLast90Days: { title: "Default branch commits in 90 days" },
-  contributorsLast90Days: { title: "Named contributors in 90 days" },
-  contributorCount: { title: "Lifetime contributors" },
-  repoArchived: { title: "Repository archived" },
-  repoIsFork: { title: "Repository is a fork" },
-  repoPushedAt: { title: "Repository push time", format: "date" },
+  githubStars: { title: t("recordUi.metric.githubStars") }, githubForks: { title: t("recordUi.metric.githubForks") },
+  githubSubscribers: { title: t("recordUi.metric.githubSubscribers") }, githubOpenIssues: { title: t("recordUi.metric.githubOpenIssues") },
+  githubOpenPullRequests: { title: t("recordUi.metric.githubOpenPullRequests") }, releaseCount: { title: t("recordUi.metric.releaseCount") },
+  latestReleaseTag: { title: t("recordUi.metric.latestReleaseTag") }, latestReleasePublishedAt: { title: t("recordUi.metric.latestReleasePublishedAt"), format: "date" },
+  latestReleaseDownloads: { title: t("recordUi.metric.latestReleaseDownloads") }, repoCreatedAt: { title: t("recordUi.metric.repoCreatedAt"), format: "date" },
+  latestHumanCommitAt: { title: t("recordUi.metric.latestHumanCommitAt"), format: "date" }, activityAgeDays: { title: t("recordUi.metric.activityAgeDays"), format: "days" },
+  commitsLast90Days: { title: t("recordUi.metric.commitsLast90Days") }, contributorsLast90Days: { title: t("recordUi.metric.contributorsLast90Days") },
+  contributorCount: { title: t("recordUi.metric.contributorCount") }, repoArchived: { title: t("recordUi.metric.repoArchived") },
+  repoIsFork: { title: t("recordUi.metric.repoIsFork") }, repoPushedAt: { title: t("recordUi.metric.repoPushedAt"), format: "date" },
 };
-const metricStatus = { ok: "Observed", missing: "Not observed", "not-applicable": "Not applicable", stale: "Stale observation", error: "Collection error" };
+const metricStatus: Record<string, string> = { ok: t("recordUi.metricStatus.ok"), missing: t("recordUi.metricStatus.missing"), "not-applicable": t("recordUi.metricStatus.notApplicable"), stale: t("recordUi.metricStatus.stale"), error: t("recordUi.metricStatus.error") };
 const componentNames: Record<string, string> = {
-  commitRecency: "Human commit recency", releaseRecency: "Release recency", githubStars: "GitHub stars",
-  githubForks: "GitHub forks", commitsLast90Days: "Human commits in 90 days",
+  commitRecency: t("recordUi.scoreComponents.commitRecency"), releaseRecency: t("recordUi.scoreComponents.releaseRecency"), githubStars: t("recordUi.scoreComponents.githubStars"),
+  githubForks: t("recordUi.scoreComponents.githubForks"), commitsLast90Days: t("recordUi.scoreComponents.commitsLast90Days"),
 };
 function showMetric(metric: Metric | undefined, format?: "date" | "days") {
   const value = metric?.value;
   if (value == null || (metric?.status !== "ok" && metric?.status !== "stale")) return metricStatus[metric?.status ?? "missing"];
-  if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (format === "date" && typeof value === "string") return displayDate(value);
-  if (format === "days" && typeof value === "number") return `${number.format(value)} days`;
+  if (typeof value === "boolean") return t(value ? "common.yes" : "common.no");
+  if (format === "date" && typeof value === "string") return displayDate(value, locale);
+  if (format === "days" && typeof value === "number") return t("common.days", { count: number.format(value) });
   return typeof value === "number" ? number.format(value) : value;
 }
 ---
-<SiteLayout title={record.name} description={record.summary}>
+<SiteLayout title={record.name} description={summary} {locale}>
   <article>
     <header class="page-heading identity">
-      <nav aria-label="Breadcrumb"><a href={sitePath("explore/")}>Explore software</a><span aria-hidden="true"> / </span><a href={`${sitePath("explore/")}?category=${record.primaryCategory}`}>{label(record.primaryCategory)}</a></nav>
+      <nav aria-label={t("pages.software.breadcrumb")}><a href={pagePath(locale, "explore/")}>{t("pages.software.breadcrumb")}</a><span aria-hidden="true"> / </span><a href={`${pagePath(locale, "explore/")}?category=${record.primaryCategory}`}>{label(record.primaryCategory, locale)}</a></nav>
       <h1>{record.name}</h1>
-      <p class="lede">{record.summary}</p>
+      <p class="lede">{summary}</p>
       {record.description && <p>{record.description}</p>}
-      {record.aliases.length > 0 && <p class="note">Also known as {record.aliases.join(", ")}.</p>}
-      {record.authors && record.authors.length > 0 && <p class="note">Authors {record.authors.map((author, index) => {
+      {record.aliases.length > 0 && <p class="note">{t("pages.software.aliases", { aliases: record.aliases.join(", ") })}</p>}
+      {record.authors && record.authors.length > 0 && <p class="note">{t("pages.software.authors")} {record.authors.map((author, index) => {
         const url = httpsUrl(author.url);
         return <>{index > 0 && ", "}{url ? <a href={url}>{author.name}</a> : author.name}</>;
       })}</p>}
       <div class="actions">
-        {website && <ActionLink primary href={website}>Official website</ActionLink>}
-        {repository && <ActionLink primary={!website} href={repository}>Primary repository</ActionLink>}
-        <ActionLink href={`${sitePath("compare/")}?id=${record.id}`}>Compare software</ActionLink>
-        <ActionLink href={sitePath(`api/v1/software/${record.id}.json`)}>View raw JSON</ActionLink>
+        {website && <ActionLink primary href={website}>{t("pages.software.officialWebsite")}</ActionLink>}
+        {repository && <ActionLink primary={!website} href={repository}>{t("pages.software.primaryRepository")}</ActionLink>}
+        <ActionLink href={`${pagePath(locale, "compare/")}?id=${record.id}`}>{t("pages.software.compare")}</ActionLink>
+        <ActionLink href={pagePath(locale, `api/v1/software/${record.id}.json`)}>{t("pages.software.rawJson")}</ActionLink>
       </div>
     </header>
 
     <div class="registry-grid record-grid">
       <aside class="record-meta" aria-labelledby="record-meta-title">
-        <h2 id="record-meta-title">Classification</h2>
+        <h2 id="record-meta-title">{t("pages.software.classification")}</h2>
         <dl class="facts stacked-facts">
           {classification.map(([key, value]) => <><dt>{key}</dt><dd>{value}</dd></>)}
-          <dt>License</dt><dd>{record.license?.expression ?? "Unknown"}{record.license && <Citations ids={record.license.sourceIds} known={sources} />}</dd>
-          <dt>Project start</dt><dd>{displayDate(record.projectStart?.value)}{record.projectStart && <Citations ids={record.projectStart.sourceIds} known={sources} />}</dd>
-          {record.firstRelease && <><dt>First release</dt><dd>{displayDate(record.firstRelease.value)}<Citations ids={record.firstRelease.sourceIds} known={sources} /></dd></>}
-          <dt>Registry ID</dt><dd><code>{record.id}</code></dd>
-          <dt>Added to the registry</dt><dd>{displayDate(record.addedAt)}</dd>
-          <dt>Record reviewed</dt><dd>{displayDate(record.lastReviewedAt)}</dd>
+          <dt>{t("pages.software.license")}</dt><dd>{record.license?.expression ?? t("common.unknown")}{record.license && <Citations ids={record.license.sourceIds} known={sources} locale={locale} />}</dd>
+          <dt>{t("pages.software.projectStart")}</dt><dd>{displayDate(record.projectStart?.value, locale)}{record.projectStart && <Citations ids={record.projectStart.sourceIds} known={sources} locale={locale} />}</dd>
+          {record.firstRelease && <><dt>{t("pages.software.firstRelease")}</dt><dd>{displayDate(record.firstRelease.value, locale)}<Citations ids={record.firstRelease.sourceIds} known={sources} locale={locale} /></dd></>}
+          <dt>{t("pages.software.registryId")}</dt><dd><code>{record.id}</code></dd>
+          <dt>{t("pages.software.added")}</dt><dd>{displayDate(record.addedAt, locale)}</dd>
+          <dt>{t("pages.software.reviewed")}</dt><dd>{displayDate(record.lastReviewedAt, locale)}</dd>
         </dl>
         {official.length > 0 && <section class="meta-section" aria-labelledby="official">
-          <h3 id="official">Official links</h3>
-          <ul class="ruled-list">{official.map((link) => <li><a href={link.href}>{link.title}</a><Citations ids={[link.sourceId]} known={sources} /></li>)}</ul>
+          <h3 id="official">{t("pages.software.officialLinks")}</h3>
+          <ul class="ruled-list">{official.map((link) => <li><a href={link.href}>{link.title}</a><Citations ids={[link.sourceId]} known={sources} {locale} /></li>)}</ul>
         </section>}
         <section class="meta-section" aria-labelledby="listing">
-          <h3 id="listing">Registry listing</h3>
-          <p><strong>{label(record.listing.level)}</strong></p>
+          <h3 id="listing">{t("pages.software.listing")}</h3>
+          <p><strong>{label(record.listing.level, locale)}</strong></p>
           <p>{record.listing.reason}</p>
-          <p class="note">{displayDate(record.listing.reviewedAt)} review under policy {record.listing.policyVersion}. <a href={sitePath("policies/")}>{record.listing.ruleIds.join(", ")}</a></p>
-          {curatedSource && <p><a href={curatedSource}>Curated record source</a></p>}
+          <p class="note">{displayDate(record.listing.reviewedAt, locale)} {t("pages.software.reviewed")} {record.listing.policyVersion}. <a href={pagePath(locale, "policies/")}>{record.listing.ruleIds.join(", ")}</a></p>
+          {curatedSource && <p><a href={curatedSource}>{t("pages.software.curatedSource")}</a></p>}
         </section>
       </aside>
 
       <div class="record-body">
         <section aria-labelledby="lifecycle-title">
-          <h2 id="lifecycle-title">Development lifecycle</h2>
-          <p class="record-status"><strong>{label(lifecycle.status)}</strong> <span class="note">{label(lifecycle.confidence)} confidence</span></p>
-          <p>{lifecycle.reason}<Citations ids={lifecycle.sourceIds} known={sources} /></p>
+          <h2 id="lifecycle-title">{t("pages.software.lifecycle")}</h2>
+          <p class="record-status"><strong>{label(lifecycle.status, locale)}</strong> <span class="note">{t("pages.software.confidence", { level: label(lifecycle.confidence, locale) })}</span></p>
+          <p>{lifecycle.reason}<Citations ids={lifecycle.sourceIds} known={sources} locale={locale} /></p>
           <dl class="facts">
-            <dt>Meaningful activity</dt><dd>{displayDate(lifecycle.lastMeaningfulActivity)}</dd>
-            {lifecycle.discontinuedAt && <><dt>Discontinued</dt><dd>{displayDate(lifecycle.discontinuedAt)}</dd></>}
-            <dt>Availability</dt><dd>{label(lifecycle.availability ?? "unknown")}</dd>
-            <dt>Repository state</dt><dd>{label(lifecycle.repositoryState ?? "unknown")}</dd>
-            <dt>Lifecycle reviewed</dt><dd>{displayDate(lifecycle.reviewedAt)}</dd>
+            <dt>{t("pages.software.meaningfulActivity")}</dt><dd>{displayDate(lifecycle.lastMeaningfulActivity, locale)}</dd>
+            {lifecycle.discontinuedAt && <><dt>{t("pages.software.discontinued")}</dt><dd>{displayDate(lifecycle.discontinuedAt, locale)}</dd></>}
+            <dt>{t("pages.software.availability")}</dt><dd>{label(lifecycle.availability ?? "unknown", locale)}</dd>
+            <dt>{t("pages.software.repositoryState")}</dt><dd>{label(lifecycle.repositoryState ?? "unknown", locale)}</dd>
+            <dt>{t("pages.software.lifecycleReviewed")}</dt><dd>{displayDate(lifecycle.reviewedAt, locale)}</dd>
           </dl>
           {lifecycle.history.length > 0 && <>
-            <h3>Project history</h3>
+            <h3>{t("pages.software.history")}</h3>
             <ol class="ruled-list">
-              {lifecycle.history.map((event) => <li><strong>{label(event.event)}</strong> <span class="note">{displayDate(event.date)}</span>
-                <p>{event.reason}<Citations ids={event.sourceIds} known={sources} /></p></li>)}
+              {lifecycle.history.map((event) => <li><strong>{label(event.event, locale)}</strong> <span class="note">{displayDate(event.date, locale)}</span>
+                <p>{event.reason}<Citations ids={event.sourceIds} known={sources} locale={locale} /></p></li>)}
             </ol>
           </>}
         </section>
 
         <section aria-labelledby="compatibility-title">
-          <h2 id="compatibility-title">Compatibility</h2>
-          <p>Minecraft versions {versions.join(", ") || "not recorded"}.</p>
-          {directions.length > 0 && <TableRegion label="Client and server edition compatibility"><table class="detail-table">
-            <caption class="visually-hidden">Client and server edition compatibility</caption>
-            <thead><tr><th scope="col">Client</th><th scope="col">Server</th><th scope="col">Status</th><th scope="col">Sources</th></tr></thead>
-            <tbody>{directions.map((direction) => <tr><th scope="row">{label(direction.clientEdition)}</th><td>{label(direction.serverEdition)}</td><td>{label(direction.status)}</td><td><Citations ids={direction.sourceIds} known={sources} /></td></tr>)}</tbody>
+          <h2 id="compatibility-title">{t("pages.software.compatibility")}</h2>
+          <p>{t("pages.software.minecraftVersions")} {versions.join(", ") || t("recordUi.versionNotRecorded")}.</p>
+          {directions.length > 0 && <TableRegion label={t("pages.software.clientServerCompatibility")}><table class="detail-table">
+            <caption class="visually-hidden">{t("pages.software.clientServerCompatibility")}</caption>
+            <thead><tr><th scope="col">{t("pages.software.client")}</th><th scope="col">{t("pages.software.server")}</th><th scope="col">{t("pages.software.status")}</th><th scope="col">{t("pages.software.sources")}</th></tr></thead>
+            <tbody>{directions.map((direction) => <tr><th scope="row">{label(direction.clientEdition, locale)}</th><td>{label(direction.serverEdition, locale)}</td><td>{label(direction.status, locale)}</td><td><Citations ids={direction.sourceIds} known={sources} locale={locale} /></td></tr>)}</tbody>
           </table></TableRegion>}
-          {capabilities.length > 0 && <><h3>Capabilities</h3><ul class="ruled-list">{capabilities.map((item) =>
-            <li><strong>{item.name}</strong> <span>{label(item.status)}</span><Citations ids={item.sourceIds} known={sources} />
+          {capabilities.length > 0 && <><h3>{t("pages.software.capabilities")}</h3><ul class="ruled-list">{capabilities.map((item) =>
+            <li><strong>{item.name}</strong> <span>{label(item.status, locale)}</span><Citations ids={item.sourceIds} known={sources} locale={locale} />
               {item.versionScope && <p class="note">{item.versionScope}</p>}</li>)}</ul></>}
         </section>
 
         <section aria-labelledby="lineage-title">
-          <h2 id="lineage-title">Lineage and relationships</h2>
-          {record.relationships.length === 0 && downstream.length === 0 && <p>No relationships are documented in this snapshot.</p>}
+          <h2 id="lineage-title">{t("pages.software.lineage")}</h2>
+          {record.relationships.length === 0 && downstream.length === 0 && <p>{t("pages.software.noRelationships")}</p>}
           {record.relationships.length > 0 && <>
-            <h3>Links from this record</h3>
+            <h3>{t("pages.software.outgoing")}</h3>
             <ul class="ruled-list">{record.relationships.map((relation) => {
               const id = relation.target.softwareId;
               const name = id ? identities[id] : relation.target.url;
-              const href = id ? (name ? sitePath(`software/${id}/`) : undefined) : httpsUrl(relation.target.url);
-              return <li><strong>{label(relation.type)}</strong> {href ? <a href={href}>{name}</a> : name ?? id}<Citations ids={relation.sourceIds} known={sources} />
+              const href = id ? (name ? pagePath(locale, `software/${id}/`) : undefined) : httpsUrl(relation.target.url);
+              return <li><strong>{label(relation.type, locale)}</strong> {href ? <a href={href}>{name}</a> : name ?? id}<Citations ids={relation.sourceIds} known={sources} locale={locale} />
                 <p>{relation.differenceSummary}</p></li>;
             })}</ul>
           </>}
           {downstream.length > 0 && <>
-            <h3>Links from other records</h3>
+            <h3>{t("pages.software.incoming")}</h3>
             <ul class="ruled-list">{downstream.map((relation) =>
-              <li><a href={sitePath(`software/${relation.id}/`)}>{relation.name}</a> <span>{label(relation.type).toLowerCase()} {record.name}</span><p>{relation.difference}</p></li>)}
+              <li><a href={pagePath(locale, `software/${relation.id}/`)}>{relation.name}</a> <span>{label(relation.type, locale).toLowerCase()} {record.name}</span><p>{relation.difference}</p></li>)}
             </ul>
           </>}
         </section>
 
         <section aria-labelledby="metrics-title">
-          <h2 id="metrics-title">Observed project metrics</h2>
-          <p class="note">{snapshot.lastSuccessfulSync ? `Metrics last synced ${displayDate(snapshot.lastSuccessfulSync)}.` : "No metrics have been collected yet."}</p>
-          <TableRegion label="Observed project metrics"><table class="detail-table">
-            <caption class="visually-hidden">Project metrics, observation status, and provenance</caption>
-            <thead><tr><th scope="col">Metric</th><th scope="col">Value and status</th><th scope="col">Observed</th><th scope="col">Source and method</th></tr></thead>
+          <h2 id="metrics-title">{t("pages.software.metrics")}</h2>
+          <p class="note">{snapshot.lastSuccessfulSync ? t("common.metricsLastSynced", { date: displayDate(snapshot.lastSuccessfulSync, locale) }) : t("common.noMetrics")}</p>
+          <TableRegion label={t("recordUi.metricsTable")}><table class="detail-table">
+            <caption class="visually-hidden">{t("pages.software.metricTable")}</caption>
+            <thead><tr><th scope="col">{t("pages.software.metric")}</th><th scope="col">{t("pages.software.valueStatus")}</th><th scope="col">{t("pages.software.observed")}</th><th scope="col">{t("pages.software.sourceMethod")}</th></tr></thead>
             <tbody>{Object.entries(metricNames).map(([key, metric]) => {
               const entry = observed[key];
               const value = showMetric(entry, metric.format);
@@ -206,47 +217,47 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
               return <tr>
                 <th scope="row">{metric.title}</th>
                 <td class="measurement">{value}{value !== signal && <small class="note metric-note">{signal}</small>}</td>
-                <td>{displayDate(entry?.observedAt)}</td>
+                <td>{displayDate(entry?.observedAt, locale)}</td>
                 <td>{entry?.source && entry.source !== "none" && <span>{sourceUrl ? <a href={sourceUrl}>{entry.source}</a> : entry.source}<br /></span>}
                   {entry?.method && entry.method !== "not-collected" && <span>{entry.method}<br /></span>}
                   {entry?.window && <span>{entry.window}<br /></span>}
-                  {entry?.scope && entry?.status === "ok" && <span class="note">{label(entry.scope)} scope<br /></span>}
-                  {entry?.reason ?? (entry ? "" : "No observation collected.")}</td>
+                  {entry?.scope && entry?.status === "ok" && <span class="note">{t("pages.software.sourceScope", { label: label(entry.scope, locale) })}<br /></span>}
+                  {entry?.reason ?? (entry ? "" : t("pages.software.noObservation"))}</td>
               </tr>;
             })}</tbody>
           </table></TableRegion>
         </section>
 
         <section aria-labelledby="score-title">
-          <h2 id="score-title">Basic Score</h2>
+          <h2 id="score-title">{t("pages.software.score")}</h2>
           {score ? <>
-            <p class="record-status"><strong>{score.score !== null ? `${score.score.toFixed(1)} / 100` : score.status === "not-applicable" ? "Not applicable" : "Score withheld"}</strong>
-              <span class="note">{Math.round(score.coverage * 100)}% fresh input coverage</span></p>
+            <p class="record-status"><strong>{score.score !== null ? `${decimal.format(score.score)} / 100` : score.status === "not-applicable" ? t("recordUi.notApplicable") : t("recordUi.scoreWithheld")}</strong>
+              <span class="note">{t("pages.software.freshCoverage", { coverage: Math.round(score.coverage * 100) })}</span></p>
             <p>{score.rankReason}</p>
-            <p class="note">Profile {score.profile}, methodology {score.methodologyVersion}, as of {displayDate(score.asOf)}.</p>
-            {score.components.length > 0 && <TableRegion label="Basic Score components"><table class="detail-table">
-              <caption class="visually-hidden">Basic Score inputs and contributions</caption>
-              <thead><tr><th scope="col">Component</th><th scope="col" class="number">Weight</th><th scope="col">Status</th><th scope="col" class="number">Contribution</th></tr></thead>
+            <p class="note">{t("pages.software.profile", { profile: score.profile, methodology: score.methodologyVersion, date: displayDate(score.asOf, locale) })}</p>
+            {score.components.length > 0 && <TableRegion label={t("pages.software.scoreComponents")}><table class="detail-table">
+              <caption class="visually-hidden">{t("pages.software.scoreInputs")}</caption>
+              <thead><tr><th scope="col">{t("common.softwareColumn")}</th><th scope="col" class="number">{t("recordUi.weight")}</th><th scope="col">{t("pages.software.status")}</th><th scope="col" class="number">{t("recordUi.contribution")}</th></tr></thead>
               <tbody>{score.components.map((component) => <tr>
                 <th scope="row">{componentNames[component.id] ?? component.id}</th>
                 <td class="number">{component.weight}</td>
-                <td>{label(component.status)}</td>
-                <td class="number">{component.status === "ok" ? component.contribution.toFixed(1) : "Not available"}</td>
+                <td>{label(component.status, locale)}</td>
+                <td class="number">{component.status === "ok" ? decimal.format(component.contribution) : t("recordUi.notAvailable")}</td>
               </tr>)}</tbody>
             </table></TableRegion>}
-          </> : <p>No score information is available in this snapshot.</p>}
-          <p><a href={sitePath("scoring/")}>Read the scoring methodology</a></p>
+          </> : <p>{t("recordUi.scoreReason")}</p>}
+          <p><a href={pagePath(locale, "scoring/")}>{t("pages.software.methodologyLink")}</a></p>
         </section>
 
         <section aria-labelledby="sources-title">
-          <h2 id="sources-title">Evidence and sources</h2>
+          <h2 id="sources-title">{t("pages.software.evidence")}</h2>
           <ul class="ruled-list">
             {record.sources.map((source) => {
               const href = httpsUrl(source.url);
               return <li id={`source-${source.id}`}>
-                <h3>{label(source.type)} <code>{source.id}</code></h3>
+                <h3>{label(source.type, locale)} <code>{source.id}</code></h3>
                 <p>{href ? <a href={href}>{source.url}</a> : source.url}</p>
-                <p class="note">Checked {displayDate(source.checkedAt)}.</p>
+                <p class="note">{t("pages.software.checked", { date: displayDate(source.checkedAt, locale) })}</p>
                 <ul>{source.claims.map((claim) => <li>{claim}</li>)}</ul>
                 {source.note && <p class="note">{source.note}</p>}
               </li>;

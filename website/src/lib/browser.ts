@@ -22,7 +22,9 @@ export function mountPagination(root: ParentNode, onPage: (change: number) => vo
     if (nav) nav.hidden = pageCount <= 1;
     if (previous) previous.disabled = page <= 1;
     if (next) next.disabled = page >= pageCount;
-    if (status) status.textContent = `Page ${page} of ${pageCount}`;
+    if (status && nav?.dataset.statusTemplate) {
+      status.textContent = nav.dataset.statusTemplate.replace("{page}", String(page)).replace("{pages}", String(pageCount));
+    }
   };
 }
 

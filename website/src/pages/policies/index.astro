@@ -1,34 +1,35 @@
 ---
 import ReferencePage from "../../components/ReferencePage.astro";
 import { getGenerated, repositoryUrl } from "../../lib/data";
+import { message } from "../../i18n";
 
 const repo = repositoryUrl();
 const { build } = getGenerated<{ build: { defaultBranch?: string } }>("manifest.json");
 const branch = build.defaultBranch ? encodeURIComponent(build.defaultBranch) : null;
+const locale = Astro.props.locale === "vi" ? "vi" : "en";
+const t = (key: string) => message(locale, key);
 const policyGroups = [
-  { name: "Editorial decisions", files: [
-    ["Inclusion", "inclusion"], ["Forks and variants", "forks"], ["Project identity", "identity"],
-    ["Classification", "classification"], ["Lifecycle", "lifecycle"], ["Archive", "archive"],
-    ["Evidence", "evidence"], ["Record review", "review"],
+  { name: t("pages.policies.editorial"), files: [
+    "inclusion", "forks", "identity", "classification", "lifecycle", "archive", "evidence", "review",
   ] },
-  { name: "Maintenance", files: [["Automation", "automation"], ["Storage", "storage"], ["Security", "security"]] },
+  { name: t("pages.policies.maintenance"), files: ["automation", "storage", "security"] },
 ];
 ---
 
-<ReferencePage title="Registry policies" description="Policies guide which records are included, how claims are verified, and how the registry is maintained.">
+<ReferencePage title={t("pages.policies.title")} description={t("pages.policies.description")} {locale}>
   {policyGroups.map((group) => (
     <section>
       <h2>{group.name}</h2>
       <ul class="policy-index">
-        {group.files.map(([label, file]) => (
+        {group.files.map((file) => (
           <li>{repo && branch
-            ? <a href={`${repo}/blob/${branch}/policies/${file}.md`}>{label}</a>
-            : <><span>{label}</span><code>policies/{file}.md</code></>}</li>
+            ? <a href={`${repo}/blob/${branch}/policies/${file}.md`}>{t(`pages.policies.items.${file}`)}</a>
+            : <><span>{t(`pages.policies.items.${file}`)}</span><code>policies/{file}.md</code></>}</li>
         ))}
       </ul>
     </section>
   ))}
-  {(!repo || !branch) && <p class="note">Repository links are unavailable in this build. The paths above are relative to the source checkout.</p>}
+  {(!repo || !branch) && <p class="note">{t("pages.policies.unavailable")}</p>}
 </ReferencePage>
 
 <style>

@@ -5,6 +5,7 @@ if (directory) mountDirectory(directory);
 
 function mountDirectory(root: HTMLElement) {
   const archive = root.dataset.directory === "archive";
+  const locale = root.dataset.locale === "vi" ? "vi-VN" : "en-US";
   const historical = ["discontinued", "presumed-abandoned"];
   const form = root.querySelector<HTMLFormElement>("form");
   const input = form?.querySelector<HTMLInputElement>('input[name="q"]');
@@ -23,7 +24,8 @@ function mountDirectory(root: HTMLElement) {
   const results = root.querySelector<HTMLElement>("[data-results]");
   const empty = root.querySelector<HTMLElement>("[data-empty]");
   const params = new URLSearchParams(location.search);
-  const index = new Intl.Collator("en", { sensitivity: "base" });
+  const index = new Intl.Collator(locale, { sensitivity: "base" });
+  const formatter = new Intl.NumberFormat(locale);
   let currentPage = pageNumber(params);
   const renderPagination = mountPagination(root, (change) => {
     currentPage += change;
@@ -41,7 +43,7 @@ function mountDirectory(root: HTMLElement) {
   function render(resetPage = false) {
     if (resetPage) currentPage = 1;
     const term = input?.value.trim() ?? "";
-    const search = term.toLocaleLowerCase("en");
+    const search = term.toLocaleLowerCase(locale);
     const filters = Object.fromEntries(selects.map((select) => [select.name, select.value]));
     const [column, direction] = (sort?.value ?? "name:ascending").split(":");
     const directionFactor = direction === "ascending" ? 1 : -1;
@@ -80,12 +82,15 @@ function mountDirectory(root: HTMLElement) {
     for (const row of slice.current) tbody?.append(row.element);
     if (region) region.hidden = filtered.length === 0;
     if (empty) empty.hidden = filtered.length > 0;
-    const noun = filtered.length === 1 ? "record" : "records";
-    if (results) results.textContent = `${filtered.length} ${archive ? "archive" : "software"} ${noun}.`;
+    if (results) results.textContent = (root.dataset.resultTemplate ?? "{count} {noun}.")
+      .replace("{count}", formatter.format(filtered.length))
+      .replace("{noun}", root.dataset.noun ?? "software");
     renderPagination(currentPage, slice.pages);
 
     const activeExtras = extra.filter((select) => select.value).length;
-    if (extraCount) extraCount.textContent = activeExtras ? `(${activeExtras} active)` : "";
+    if (extraCount) extraCount.textContent = activeExtras
+      ? (root.dataset.activeFormat ?? "({count} active)").replace("{count}", formatter.format(activeExtras))
+      : "";
     for (const heading of headings) {
       const header = heading.closest("th");
       if (heading.value === column) header?.setAttribute("aria-sort", direction);

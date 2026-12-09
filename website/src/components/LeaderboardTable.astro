@@ -1,7 +1,8 @@
 ---
 import type { SourceRecord } from "../lib/data";
 import { label } from "../lib/presentation";
-import { displayDate, sitePath } from "../lib/urls";
+import { displayDate } from "../lib/urls";
+import { localizedPath, message, messageTemplate, type Locale } from "../i18n";
 import Pagination from "./Pagination.astro";
 import TableRegion from "./TableRegion.astro";
 
@@ -9,37 +10,38 @@ interface Props {
   name: string;
   columns: { label: string; numeric?: boolean }[];
   rows: { record: SourceRecord; rank: number | null; values: string[]; date: string | null }[];
+  locale?: Locale;
 }
-const { name, columns, rows } = Astro.props;
+const { name, columns, rows, locale = "en" } = Astro.props;
 ---
-<p class="note" data-board-count aria-live="polite">{rows.length} entries.</p>
-<TableRegion label={`${name} results`} class={rows.length ? undefined : "unpopulated"}>
+<p class="note" data-board-count aria-live="polite" data-count-template={messageTemplate(locale, "common.resultCount")} data-entry={message(locale, "common.entry")} data-entries={message(locale, "common.entries")}>{message(locale, "common.resultCount", { count: rows.length, noun: message(locale, rows.length === 1 ? "common.entry" : "common.entries") })}</p>
+<TableRegion label={`${name} ${message(locale, "common.entries")}`} class={rows.length ? undefined : "unpopulated"}>
   <table class="ranking-table">
     <caption class="visually-hidden">{name} results</caption>
     <thead><tr>
-      <th scope="col" class="number">Rank</th>
-      <th scope="col">Software</th>
-      <th scope="col">Primary edition</th>
-      <th scope="col">Primary category</th>
+      <th scope="col" class="number">{message(locale, "common.rank")}</th>
+      <th scope="col">{message(locale, "common.softwareColumn")}</th>
+      <th scope="col">{message(locale, "common.primaryEdition")}</th>
+      <th scope="col">{message(locale, "common.primaryCategory")}</th>
       {columns.map((column) => <th scope="col" class:list={[column.numeric && "number"]}>{column.label}</th>)}
-      <th scope="col">Observation</th>
+      <th scope="col">{message(locale, "common.observation")}</th>
     </tr></thead>
     <tbody>
       {rows.map(({ record, rank, values, date }) =>
         <tr data-board-row data-edition={record.primaryEdition} data-category={record.primaryCategory}>
-          <td class="number">{rank ?? "Unranked"}</td>
-          <th scope="row"><a href={sitePath(`software/${record.id}/`)}>{record.name}</a></th>
-          <td>{label(record.primaryEdition)}</td>
-          <td>{label(record.primaryCategory)}</td>
+          <td class="number">{rank ?? message(locale, "common.unranked")}</td>
+          <th scope="row"><a href={localizedPath(locale, `software/${record.id}/`)}>{record.name}</a></th>
+          <td>{label(record.primaryEdition, locale)}</td>
+          <td>{label(record.primaryCategory, locale)}</td>
           {values.map((value, index) => <td class:list={[columns[index].numeric && "number"]}>{value}</td>)}
-          <td>{date ? displayDate(date) : "Unknown"}</td>
+          <td>{date ? displayDate(date, locale) : message(locale, "common.unknown")}</td>
         </tr>
       )}
     </tbody>
   </table>
 </TableRegion>
-<p class="empty-state" data-board-empty hidden={rows.length > 0}>No published entries for this view.</p>
-<Pagination label={`${name} pages`} total={rows.length} size={15} />
+<p class="empty-state" data-board-empty hidden={rows.length > 0}>{message(locale, "common.noPublishedEntries")}</p>
+<Pagination label={`${name} ${message(locale, "common.pages")}`} total={rows.length} size={15} {locale} />
 <style>
   [data-board-count] { margin-block: 12px 8px; }
   .ranking-table { min-inline-size: 715px; }
