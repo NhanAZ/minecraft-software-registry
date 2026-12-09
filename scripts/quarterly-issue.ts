@@ -21,6 +21,7 @@ const apiBase = (process.env.GITHUB_API_URL ?? "https://api.github.com").replace
 const server = (process.env.GITHUB_SERVER_URL ?? "https://github.com").replace(/\/$/, "");
 const repositoryUrl = `${server}/${owner}/${repo}`;
 const marker = `<!-- registry-quarter: ${quarter.marker} -->`;
+let labelsReady = false;
 
 try {
   const issues = await listIssues();
@@ -60,7 +61,6 @@ try {
   process.exitCode = 1;
 }
 
-let labelsReady = false;
 async function ensureLabels() {
   if (labelsReady) return;
   await ensureLabel("quarterly-research", "315C36", "Quarterly registry research and audit tracking.");
