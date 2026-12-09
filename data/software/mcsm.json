@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mcsm",
+  "name": "MCSManager",
+  "aliases": [],
+  "summary": "Quick deployment, distributed, multi-user, modern management panel for Minecraft and Steam game servers / 快速安装，分布式架构，多用户，现代化的 Minecraft 和 Steam 游戏服务器管理面板",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "management-panel"
+  ],
+  "primaryCategory": "management-panel",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "TypeScript"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "MCSManager is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "mcsm-repository",
+      "mcsm-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/MCSManager/MCSManager",
+        "role": "primary",
+        "sourceId": "mcsm-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "mcsm-repository",
+      "url": "https://github.com/MCSManager/MCSManager",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies MCSManager and provides source and project history."
+      ]
+    },
+    {
+      "id": "mcsm-readme",
+      "url": "https://github.com/MCSManager/MCSManager/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "mcsm-repository"
+    ]
+  }
+}

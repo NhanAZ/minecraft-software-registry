@@ -41,9 +41,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "The current Rust Chorus repository has recent project activity. The former Kotlin project is archived and documents the move to this Rust implementation.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
@@ -60,6 +60,11 @@
         "url": "https://github.com/bedrock-crustaceans/Chorus",
         "role": "primary",
         "sourceId": "chorus-primary"
+      },
+      {
+        "url": "https://github.com/Chorus-OSS/Chorus",
+        "role": "archive",
+        "sourceId": "chorus-kotlin-archive"
       }
     ]
   },
@@ -74,6 +79,15 @@
         "The project describes Chorus as Minecraft Bedrock server software written in Rust.",
         "The README documents a Cargo build path and describes its bedrock-rs and Bevy ECS foundations.",
         "The repository identifies Apache-2.0 licensing."
+      ]
+    },
+    {
+      "id": "chorus-kotlin-archive",
+      "url": "https://github.com/Chorus-OSS/Chorus",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The archived Kotlin project README says Chorus moved to the Rust implementation maintained by Bedrock Crustaceans."
       ]
     }
   ],

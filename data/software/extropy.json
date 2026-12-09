@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "extropy",
+  "name": "Extropy",
+  "aliases": [],
+  "summary": "A historical Pocket Edition protocol server derived from PocketMine-Soft.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Extropy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "extropy-repository",
+      "extropy-wiki-review",
+      "extropy-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/ConflictPE/Extropy",
+        "role": "primary",
+        "sourceId": "extropy-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "extropy-repository",
+      "url": "https://github.com/ConflictPE/Extropy",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Custom version of PocketMine-MP for the @ConflictPE network! 🚀🕹️"
+      ]
+    },
+    {
+      "id": "extropy-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Extropy under its discontinued software section."
+      ]
+    },
+    {
+      "id": "extropy-readme",
+      "url": "https://github.com/ConflictPE/Extropy/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "extropy-repository"
+    ]
+  }
+}

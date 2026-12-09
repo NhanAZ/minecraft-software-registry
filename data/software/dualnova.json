@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dualnova",
+  "name": "DualNova",
+  "aliases": [],
+  "summary": "A Java server for Minecraft Pocket Edition and Windows 10 clients.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "DualNova is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "dualnova-repository",
+      "dualnova-wiki-review",
+      "dualnova-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/DualNova-Team/DualNova",
+        "role": "primary",
+        "sourceId": "dualnova-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "dualnova-repository",
+      "url": "https://github.com/DualNova-Team/DualNova",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "DualNova is a stable 1.0.0 fork of PocketMine-MP (pmmp)."
+      ]
+    },
+    {
+      "id": "dualnova-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists DualNova under its discontinued software section."
+      ]
+    },
+    {
+      "id": "dualnova-readme",
+      "url": "https://github.com/DualNova-Team/DualNova/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "dualnova-repository"
+    ]
+  }
+}

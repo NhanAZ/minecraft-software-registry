@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rift",
+  "name": "Rift (Chocohead fork)",
+  "aliases": [
+    "Rift"
+  ],
+  "summary": "A fork of the Rift mod loader and API with ports for Minecraft 1.13.1 and 1.13.2.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "mod-loader",
+    "general-library"
+  ],
+  "primaryCategory": "mod-loader",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "loader",
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "fork"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The fork provides a concrete 1.13.1 and 1.13.2 port path and install instructions distinct from the original Rift repository.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004",
+      "FRK-001",
+      "FRK-003",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The fork's latest code change is dated 2019-05-10, and its own README limits the forked ports to Minecraft 1.13.1 and 1.13.2. The repository is public and no formal end-of-life statement was found.",
+    "lastMeaningfulActivity": "2019-05-10",
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "rift-repository"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/Chocohead/Rift",
+        "role": "primary",
+        "sourceId": "rift-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "url": "https://github.com/DimensionalDevelopment/Rift"
+      },
+      "sourceIds": [
+        "rift-repository"
+      ],
+      "differenceSummary": "This fork documents additional 1.13.1 and 1.13.2 ports and installation instructions."
+    }
+  ],
+  "sources": [
+    {
+      "id": "rift-repository",
+      "url": "https://github.com/Chocohead/Rift",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README describes Rift as a lightweight modding API, library, and loader for Minecraft 1.13.",
+        "The repository identifies itself as a fork of DimensionalDevelopment/Rift and documents its 1.13.1 and 1.13.2 ports.",
+        "The latest code change is dated 2019-05-10; the repository is MIT licensed."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "rift-repository"
+    ]
+  },
+  "compatibility": {
+    "minecraftVersions": [
+      "1.13",
+      "1.13.1",
+      "1.13.2"
+    ]
+  }
+}

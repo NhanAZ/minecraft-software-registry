@@ -1,54 +1,131 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import StatusTag from "../../components/StatusTag.astro";
-import { getRecords, getScores } from "../../lib/data";
-import { sitePath, readable, displayDate } from "../../lib/urls";
+import LeaderboardTable from "../../components/LeaderboardTable.astro";
+import { getRecords, getScores, getGenerated } from "../../lib/data";
+import { displayDate, readable, sitePath } from "../../lib/urls";
+
 const records = getRecords();
 const output = getScores();
-const byId = new Map(records.map((record) => [record.id, record]));
-const scores = [...output.scores].sort((a, b) => Number(b.score ?? -1) - Number(a.score ?? -1) || a.softwareId.localeCompare(b.softwareId));
-const eligible = scores.filter((score) => score.rankEligible);
-const coverageLabel = (value: number) => `${Math.round(value * 100)}%`;
+const boards = getGenerated<any>("leaderboards.json");
+const recordsById = new Map(records.map((record) => [record.id, record]));
+const basic = output.scores.filter((score: any) => score.rankEligible).sort((a: any, b: any) => (b.score ?? -1) - (a.score ?? -1) || a.softwareId.localeCompare(b.softwareId));
+const basicRanks = new Map<string, number | null>();
+for (const cohort of Object.values(output.rankings.cohorts) as any[]) {
+  for (const entry of cohort.entries) basicRanks.set(entry.softwareId, entry.rank);
+}
+const basicRows = basic.map((score: any) => ({ ...score, rank: basicRanks.get(score.softwareId) ?? null }));
+const editions = [...new Set(records.flatMap((record) => record.editions))].sort();
+const categories = [...new Set(records.flatMap((record) => record.categories))].sort();
+const boardList = [
+  { id: "basic", title: "Basic Score", description: "Human commit recency, release recency, GitHub stars and forks, and human commits over 90 days. Missing components are omitted and the remaining weights are rescaled.", entries: basicRows },
+  { id: "popularity", title: "GitHub popularity", description: boards.popularity.limitation, entries: boards.popularity.entries },
+  { id: "developmentActivity", title: "Development activity", description: boards.developmentActivity.limitation, entries: boards.developmentActivity.entries },
+  { id: "downloads", title: "Latest release downloads", description: boards.downloads.limitation, entries: boards.downloads.entries },
+  { id: "trending", title: "Growing stars", description: boards.trending.limitation, entries: boards.trending.entries },
+];
+const basicSummary = `${basic.length} of ${records.length} records meet the Basic Score minimum of 50% fresh metric coverage.`;
 ---
 
-<SiteLayout title="Rankings" description="Read versioned Minecraft software activity scores with coverage and eligibility limits.">
-  <section class="page-wrap">
-    <header class="page-intro">
-      <p class="eyebrow">Basic profile {output.methodologyVersion}</p>
-      <h1>Rankings with their limits in view.</h1>
-      <p class="lede">These scores combine observed activity, release recency, GitHub stars and forks, and verified project age. They are not quality, safety, or performance ratings.</p>
-      <p class="quiet-meta">As of {displayDate(output.asOf)}. A cohort needs three fully eligible records before it displays ranks.</p>
+<SiteLayout title="Rankings" description="Compare Minecraft software using transparent scores and observed GitHub metrics for popularity, development activity, downloads, and growth.">
+  <section class="page-wrap rankings-page">
+    <header class="rankings-heading">
+      <div>
+        <p class="eyebrow">Observed measures, separate from lifecycle</p>
+        <h1>Rankings and metrics</h1>
+        <p class="lede">These tables compare published observations. None is a rating of software quality, security, compatibility, or suitability.</p>
+      </div>
+      <p class="quiet-meta">Metrics observed {displayDate(boards.asOf)} · <a href={sitePath("scoring/")}>Scoring method</a></p>
     </header>
 
-    <div class="callout warning">
-      <strong>{eligible.length} records are currently eligible for a cohort rank.</strong>
-      <p>Official ranks require fresh inputs, 100 percent coverage, independent listing, and an active or maintained editorial lifecycle status. Unknown values are not converted to zero.</p>
-      <p><a href={sitePath("scoring/")}>Read the full formula and caveats</a></p>
+    <nav class="ranking-nav" aria-label="Rankings on this page">
+      {boardList.map((board) => <a href={`#${board.id}-board`}>{board.title}</a>)}
+    </nav>
+
+    <div class="ranking-filters" aria-label="Filter rankings">
+      <div class="filter-field"><span class="filter-label" id="rank-edition-label">Edition</span>
+        <ore-dropdown id="rank-edition" aria-labelledby="rank-edition-label" variant="bordered" value="">
+          <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter rankings by edition"><span class="ore-dropdown-trigger-label">All editions</span></ore-button>
+          <div class="ore-dropdown-menu"><button class="ore-dropdown-item" type="button" data-value="">All editions</button>{editions.map((edition) => <button class="ore-dropdown-item" type="button" data-value={edition}>{readable(edition)}</button>)}</div>
+        </ore-dropdown>
+      </div>
+      <div class="filter-field"><span class="filter-label" id="rank-category-label">Category</span>
+        <ore-dropdown id="rank-category" aria-labelledby="rank-category-label" variant="bordered" value="">
+          <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter rankings by category"><span class="ore-dropdown-trigger-label">All categories</span></ore-button>
+          <div class="ore-dropdown-menu"><button class="ore-dropdown-item" type="button" data-value="">All categories</button>{categories.map((category) => <button class="ore-dropdown-item" type="button" data-value={category}>{readable(category)}</button>)}</div>
+        </ore-dropdown>
+      </div>
+      <p id="rank-filter-summary" aria-live="polite"></p>
     </div>
 
-    <section style="margin-top:2rem" aria-labelledby="score-table-title">
-      <div class="section-heading"><h2 id="score-table-title">Observed score coverage</h2></div>
-      {scores.length > 0 ? <ore-table class="data-table-wrap" variant="striped"><table>
-        <caption class="visually-hidden">Score completeness and rank eligibility for each project.</caption>
-        <thead><tr><th scope="col">Software</th><th scope="col">Category</th><th scope="col">Coverage</th><th scope="col">Score</th><th scope="col">Rank status</th></tr></thead>
-        <tbody>{scores.map((score) => {
-          const record = byId.get(score.softwareId)!;
-          return <tr>
-            <td><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a></td>
-            <td>{readable(record.primaryCategory)}</td>
-            <td>{coverageLabel(score.coverage)}</td>
-            <td>{score.score === null ? "Withheld" : score.score.toFixed(1)}</td>
-            <td>{score.rankEligible ? <StatusTag value="active" label="Rank eligible" /> : score.rankReason}</td>
-          </tr>;
-        })}</tbody>
-      </table></ore-table> : <div class="empty-state"><p>No score records are available yet.</p></div>}
-    </section>
+    {boardList.map((board) => <section class="ranking-section" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`}>
+      <div class="ranking-section-heading">
+        <div><h2 id={`${board.id}-title`}>{board.title}{board.id === "basic" && <span class="method-version">{output.methodologyVersion}</span>}</h2><p>{board.description}</p></div>
+        <span class="board-count">{board.entries.length} observed</span>
+      </div>
+      {board.id === "basic" && <p class="quiet-meta">{basicSummary} Rank numbers are assigned within each primary category and edition only when that cohort has at least three records; otherwise the score and coverage remain visible without a rank. Unknown metrics stay out of the formula. Projects on other Git hosts do not have comparable GitHub inputs.</p>}
+      <LeaderboardTable board={board.id} entries={board.entries} recordsById={recordsById} />
+    </section>)}
 
-    <section class="prose" style="margin-top:3rem">
-      <h2>What the score measures</h2>
-      <p>The basic profile assigns 45 points to qualifying activity recency, 20 to official release recency, 15 to GitHub stars, 10 to GitHub forks, and 10 to verified project age. Every input has a freshness window and a public explanation.</p>
-      <h2>Why a record can be unranked</h2>
-      <p>A repository without a verified release channel or exact project start date may have incomplete coverage. A project with a complete score can still be excluded from current rankings when its lifecycle is unknown or it is a variant. Category and edition cohorts stay separate.</p>
-    </section>
+    <p class="quiet-meta methodology-link"><a href={sitePath("scoring/")}>Read formulas, freshness windows, and limitations</a> · <a href={sitePath("api/v1/leaderboards.json")}>Metrics API</a>.</p>
   </section>
 </SiteLayout>
+
+<script>
+  import "oreui-web/dropdown";
+
+  type FilterDropdown = HTMLElement & { value: string };
+  const edition = document.querySelector<FilterDropdown>("#rank-edition");
+  const category = document.querySelector<FilterDropdown>("#rank-category");
+  const summary = document.querySelector<HTMLElement>("#rank-filter-summary");
+  const boardTables = Array.from(document.querySelectorAll<HTMLElement>("ore-table[data-board]"));
+  const params = new URLSearchParams(location.search);
+  const pageSize = 15;
+
+  function setDropdown(dropdown: FilterDropdown | null, value: string) {
+    if (!dropdown) return;
+    const validValue = Array.from(dropdown.querySelectorAll<HTMLElement>(".ore-dropdown-item")).some((item) => item.dataset.value === value);
+    dropdown.value = validValue ? value : "";
+    const selected = Array.from(dropdown.querySelectorAll<HTMLElement>(".ore-dropdown-item")).find((item) => item.dataset.value === dropdown.value);
+    const label = dropdown.querySelector<HTMLElement>(".ore-dropdown-trigger-label");
+    if (selected && label) label.textContent = selected.textContent ?? "";
+  }
+  setDropdown(edition, params.get("edition") ?? "");
+  setDropdown(category, params.get("category") ?? "");
+
+  function updateBoards() {
+    for (const table of boardTables) {
+      const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>("[data-board-row]"));
+      const section = table.closest<HTMLElement>(".ranking-section");
+      const empty = section?.querySelector<HTMLElement>(".board-empty");
+      const pagination = section?.querySelector<HTMLElement>(".board-pagination");
+      const previous = pagination?.querySelector<HTMLElement & { disabled: boolean }>("[data-page-previous]");
+      const next = pagination?.querySelector<HTMLElement & { disabled: boolean }>("[data-page-next]");
+      const status = pagination?.querySelector<HTMLElement>("[data-page-status]");
+      const visible = rows.filter((row) => (!edition?.value || row.dataset.edition === edition.value) && (!category?.value || row.dataset.category === category.value));
+      const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
+      const page = Math.min(Math.max(1, Number(table.dataset.page ?? "1")), pageCount);
+      table.dataset.page = String(page);
+      const pageRows = new Set(visible.slice((page - 1) * pageSize, page * pageSize));
+      for (const row of rows) row.hidden = !pageRows.has(row);
+      if (empty) empty.hidden = visible.length !== 0;
+      if (status) status.textContent = `Page ${page} of ${pageCount} · ${visible.length} rows`;
+      if (previous) previous.disabled = page <= 1;
+      if (next) next.disabled = page >= pageCount;
+    }
+    const readableLabel = (value: string) => value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+    if (summary) summary.textContent = `${edition?.value ? readableLabel(edition.value) : "All editions"}${category?.value ? ` · ${readableLabel(category.value)}` : ""}.`;
+    const query = new URLSearchParams();
+    if (edition?.value) query.set("edition", edition.value);
+    if (category?.value) query.set("category", category.value);
+    history.replaceState(null, "", `${location.pathname}${query.size ? `?${query}` : ""}`);
+  }
+
+  for (const table of boardTables) {
+    const section = table.closest<HTMLElement>(".ranking-section");
+    section?.querySelector("[data-page-previous]")?.addEventListener("click", () => { table.dataset.page = String(Math.max(1, Number(table.dataset.page ?? "1") - 1)); updateBoards(); });
+    section?.querySelector("[data-page-next]")?.addEventListener("click", () => { table.dataset.page = String(Number(table.dataset.page ?? "1") + 1); updateBoards(); });
+  }
+  edition?.addEventListener("change", () => { for (const table of boardTables) table.dataset.page = "1"; updateBoards(); });
+  category?.addEventListener("change", () => { for (const table of boardTables) table.dataset.page = "1"; updateBoards(); });
+  updateBoards();
+</script>

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "steadfast2",
+  "name": "SteadFast2",
+  "aliases": [],
+  "summary": "A PocketMine-derived server whose maintainers ended support at Bedrock 1.19.70.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "SteadFast2 is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "steadfast2-repository",
+      "steadfast2-wiki-review",
+      "steadfast2-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/Hydreon/Steadfast2",
+        "role": "primary",
+        "sourceId": "steadfast2-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "steadfast2-repository",
+      "url": "https://github.com/Hydreon/Steadfast2",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "0.14 Minecraft: Pocket Edition server based on PocketMine 1.4 with all the new API methods."
+      ]
+    },
+    {
+      "id": "steadfast2-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists SteadFast2 under its discontinued software section."
+      ]
+    },
+    {
+      "id": "steadfast2-readme",
+      "url": "https://github.com/Hydreon/Steadfast2/blob/master/README.md",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "steadfast2-repository"
+    ]
+  }
+}

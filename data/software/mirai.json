@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mirai",
+  "name": "Mirai",
+  "aliases": [],
+  "summary": "A Rust Bedrock server prototype whose README says it is not fit for production.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Rust"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "alpha",
+  "listing": {
+    "level": "watchlist",
+    "reason": "Mirai is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "unknown",
+    "repositoryState": "public",
+    "sourceIds": [
+      "mirai-repository",
+      "mirai-wiki-review",
+      "mirai-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/teampathfinders/mirai",
+        "role": "primary",
+        "sourceId": "mirai-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "mirai-repository",
+      "url": "https://github.com/teampathfinders/mirai",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Robust dedicated server software for Minecraft: Bedrock Edition"
+      ]
+    },
+    {
+      "id": "mirai-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Mirai under its discontinued software section."
+      ]
+    },
+    {
+      "id": "mirai-readme",
+      "url": "https://github.com/teampathfinders/mirai/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "mirai-repository"
+    ]
+  }
+}

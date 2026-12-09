@@ -1,60 +1,110 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import SoftwareCard from "../../components/SoftwareCard.astro";
+import StatusTag from "../../components/StatusTag.astro";
 import { getRecords, getMetricState } from "../../lib/data";
-import { sitePath, displayDate } from "../../lib/urls";
+import { displayDate, readable, sitePath } from "../../lib/urls";
+
 const records = getRecords();
-const archived = records.filter((record) => ["discontinued", "presumed-abandoned"].includes(record.lifecycle.status));
 const snapshot = getMetricState();
+const archiveCount = records.filter((record) => ["discontinued", "presumed-abandoned"].includes(record.lifecycle.status)).length;
+const statuses = ["discontinued", "presumed-abandoned", "dormant", "on-hold", "unknown", "all"];
 ---
 
-<SiteLayout title="Software archive" description="Browse discontinued and presumed-abandoned Minecraft software with clear lifecycle evidence.">
-  <section class="page-wrap">
-    <header class="page-intro">
-      <p class="eyebrow">History without a dead label</p>
-      <h1>Software archive</h1>
-      <p class="lede">This view contains discontinued and presumed-abandoned records from the same dataset. Dormant, on-hold, and unknown projects are not treated as discontinued.</p>
-      <p class="quiet-meta">Archive view generated from {records.length} unique records. Last successful metrics sync: {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}.</p>
+<SiteLayout title="Software archive" description="Search historical and dormant Minecraft software while keeping lifecycle evidence and current project records distinct.">
+  <section class="page-wrap archive-page">
+    <header class="directory-heading">
+      <div><p class="eyebrow">Current and past software</p><h1>Historical archive</h1></div>
+      <p class="quiet-meta">{archiveCount} discontinued or presumed-abandoned records · {records.length} total</p>
     </header>
-    <div class="filter-field" style="max-width:22rem;margin-bottom:1rem">
-      <label for="archive-status">Archive status</label>
-      <select id="archive-status">
-        <option value="archived" selected>Discontinued and presumed abandoned</option>
-        <option value="dormant">Dormant</option>
-        <option value="on-hold">On hold</option>
-        <option value="unknown">Unknown</option>
-        <option value="all">All lifecycle states</option>
-      </select>
+    <p class="archive-intro">Discontinued and presumed-abandoned projects appear first. Dormant, on-hold, and unknown remain separate states and can be included with the lifecycle filter. Repository activity is a review signal, not a status verdict.</p>
+    <p class="quiet-meta">Metrics observed {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}. Last lifecycle source review dates are shown on each record.</p>
+
+    <div class="archive-controls">
+      <ore-textfield id="archive-search" type="search" label="Search archive" placeholder="Name or project summary" autocomplete="off"></ore-textfield>
+      <div class="filter-field"><span class="filter-label" id="archive-status-label">Lifecycle</span>
+        <ore-dropdown id="archive-status" aria-labelledby="archive-status-label" variant="bordered" value="archive">
+          <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter archive by lifecycle"><span class="ore-dropdown-trigger-label">Discontinued and presumed-abandoned</span></ore-button>
+          <div class="ore-dropdown-menu">
+            <button class="ore-dropdown-item" type="button" data-value="archive">Discontinued and presumed-abandoned</button>
+            {statuses.map((status) => <button class="ore-dropdown-item" type="button" data-value={status}>{status === "all" ? "All lifecycle states" : readable(status)}</button>)}
+          </div>
+        </ore-dropdown>
+      </div>
     </div>
-    <div class="software-grid" id="archive-results">
-      {records.map((record) => {
-        const inDefaultArchive = ["discontinued", "presumed-abandoned"].includes(record.lifecycle.status);
-        return <div data-archive-card data-status={record.lifecycle.status} hidden={!inDefaultArchive}><SoftwareCard record={record} stars="" /></div>;
-      })}
-    </div>
-    <div class="empty-state" id="archive-empty" hidden={archived.length !== 0}>
-      <h2>No records currently meet the archive filters</h2>
-      <p>No project in the initial dataset has a reviewed discontinued or presumed-abandoned status. Missing lifecycle evidence remains unknown.</p>
-      <p><a href={sitePath("explore/")}>Browse all records and lifecycle states</a></p>
-    </div>
-    <p class="notice-line" style="margin-top:1.5rem">Automated observations can create review candidates. They do not change canonical lifecycle states.</p>
+
+    <p id="archive-summary" class="results-summary" aria-live="polite"></p>
+    <ore-table class="data-table-wrap archive-table" variant="striped"><table>
+      <caption class="visually-hidden">Minecraft software archive with edition, category, lifecycle state, and last source review date.</caption>
+      <thead><tr><th scope="col">Software</th><th scope="col">Edition</th><th scope="col">Category</th><th scope="col">Lifecycle</th><th scope="col">Reviewed</th></tr></thead>
+      <tbody id="archive-results">
+        {records.map((record) => {
+          const search = [record.name, ...record.aliases, record.summary].join(" ").toLocaleLowerCase("en");
+          return <tr data-archive-row data-status={record.lifecycle.status} data-search={search} hidden={!(["discontinued", "presumed-abandoned"].includes(record.lifecycle.status))}>
+            <th scope="row" data-label="Software"><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a><span class="row-summary">{record.summary}</span></th>
+            <td data-label="Edition">{record.editions.map((edition) => readable(edition)).join(", ")}</td>
+            <td data-label="Category">{record.categories.map((category) => readable(category)).join(", ")}</td>
+            <td data-label="Lifecycle"><StatusTag value={record.lifecycle.status} /></td>
+            <td data-label="Reviewed">{displayDate(record.lifecycle.reviewedAt)}</td>
+          </tr>;
+        })}
+      </tbody>
+    </table></ore-table>
+    <div class="empty-state" id="archive-empty" hidden><p>No records match these filters.</p><p><a href={sitePath("explore/")}>Browse every project lifecycle state</a></p></div>
+    <nav class="pagination" aria-label="Archive pages"><ore-button id="archive-previous" type="button" color="secondary" disabled>Previous</ore-button><span id="archive-page" aria-live="polite"></span><ore-button id="archive-next" type="button" color="secondary">Next</ore-button></nav>
+    <p class="notice-line">Automated signals create review candidates. They do not change canonical lifecycle statuses.</p>
   </section>
   <script>
-    const filter = document.querySelector<HTMLSelectElement>("#archive-status");
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-archive-card]"));
-    const emptyState = document.querySelector<HTMLElement>("#archive-empty");
-    function updateArchive() {
-      const value = filter?.value ?? "archived";
-      let visible = 0;
-      for (const item of items) {
-        const status = item.dataset.status ?? "unknown";
-        const match = value === "all" || value === "archived" && ["discontinued", "presumed-abandoned"].includes(status) || value === status;
-        item.hidden = !match;
-        if (match) visible += 1;
-      }
-      if (emptyState) emptyState.hidden = visible > 0;
+    import "oreui-web/dropdown";
+
+    type FilterDropdown = HTMLElement & { value: string };
+    const filter = document.querySelector<FilterDropdown>("#archive-status");
+    const search = document.querySelector<HTMLElement & { value: string }>("#archive-search");
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-archive-row]"));
+    const tbody = document.querySelector<HTMLTableSectionElement>("#archive-results");
+    const summary = document.querySelector<HTMLElement>("#archive-summary");
+    const empty = document.querySelector<HTMLElement>("#archive-empty");
+    const previous = document.querySelector<HTMLElement & { disabled: boolean }>("#archive-previous");
+    const next = document.querySelector<HTMLElement & { disabled: boolean }>("#archive-next");
+    const pageLabel = document.querySelector<HTMLElement>("#archive-page");
+    const params = new URLSearchParams(location.search);
+    const pageSize = 25;
+    let page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
+    search && (search.value = params.get("q") ?? "");
+    if (filter) {
+      const value = params.get("lifecycle") ?? "archive";
+      const valid = Array.from(filter.querySelectorAll<HTMLElement>(".ore-dropdown-item")).some((item) => item.dataset.value === value);
+      filter.value = valid ? value : "archive";
+      const label = Array.from(filter.querySelectorAll<HTMLElement>(".ore-dropdown-item")).find((item) => item.dataset.value === filter.value)?.textContent;
+      const trigger = filter.querySelector<HTMLElement>(".ore-dropdown-trigger-label");
+      if (label && trigger) trigger.textContent = label;
     }
-    filter?.addEventListener("change", updateArchive);
-    updateArchive();
+    function update(resetPage = false) {
+      if (resetPage) page = 1;
+      const term = (search?.value ?? "").trim().toLocaleLowerCase("en");
+      const status = filter?.value ?? "archive";
+      const visible = rows.filter((row) => (!term || (row.dataset.search ?? "").includes(term)) && (status === "all" || status === "archive" && ["discontinued", "presumed-abandoned"].includes(row.dataset.status ?? "") || status === row.dataset.status));
+      const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+      page = Math.min(page, pages);
+      const visibleRows = new Set(visible.slice((page - 1) * pageSize, page * pageSize));
+      for (const row of rows) {
+        row.hidden = !visibleRows.has(row);
+        if (visibleRows.has(row)) tbody?.append(row);
+      }
+      if (summary) summary.textContent = `${visible.length} archive records match your filters.`;
+      if (empty) empty.hidden = visible.length > 0;
+      if (pageLabel) pageLabel.textContent = `Page ${page} of ${pages}`;
+      if (previous) previous.disabled = page <= 1;
+      if (next) next.disabled = page >= pages;
+      const query = new URLSearchParams();
+      if (term) query.set("q", term);
+      if (status !== "archive") query.set("lifecycle", status);
+      if (page > 1) query.set("page", String(page));
+      history.replaceState(null, "", `${location.pathname}${query.size ? `?${query}` : ""}`);
+    }
+    filter?.addEventListener("change", () => update(true));
+    search?.addEventListener("input", () => update(true));
+    previous?.addEventListener("click", () => { page -= 1; update(); });
+    next?.addEventListener("click", () => { page += 1; update(); });
+    update();
   </script>
 </SiteLayout>

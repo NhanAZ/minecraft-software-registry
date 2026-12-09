@@ -39,9 +39,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "Mojang continues to distribute the official Java server and publish current Java release information.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

@@ -12,7 +12,36 @@
     "asOf": {"type": "string", "format": "date"},
     "generatedAt": {"type": "string", "format": "date-time"},
     "lastSuccessfulSync": {"type": ["string", "null"], "format": "date-time"},
-    "records": {"type": "object", "patternProperties": {"^[a-z0-9]+(?:-[a-z0-9]+)*$": {"type": "object", "additionalProperties": false, "properties": {"githubStars": {"$ref": "#/$defs/metric"}, "githubForks": {"$ref": "#/$defs/metric"}, "githubSubscribers": {"$ref": "#/$defs/metric"}, "repoCreatedAt": {"$ref": "#/$defs/metric"}, "repoPushedAt": {"$ref": "#/$defs/metric"}, "repoArchived": {"$ref": "#/$defs/metric"}, "latestReleaseTag": {"$ref": "#/$defs/metric"}, "latestReleasePublishedAt": {"$ref": "#/$defs/metric"}, "activityAgeDays": {"$ref": "#/$defs/metric"}}, "required": ["githubStars", "githubForks", "repoCreatedAt", "repoPushedAt", "repoArchived", "latestReleaseTag", "latestReleasePublishedAt", "activityAgeDays"]}}, "additionalProperties": false},
+    "records": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "githubStars": {"$ref": "#/$defs/metric"},
+            "githubForks": {"$ref": "#/$defs/metric"},
+            "githubSubscribers": {"$ref": "#/$defs/metric"},
+            "githubOpenIssues": {"$ref": "#/$defs/metric"},
+            "githubOpenPullRequests": {"$ref": "#/$defs/metric"},
+            "repoCreatedAt": {"$ref": "#/$defs/metric"},
+            "repoPushedAt": {"$ref": "#/$defs/metric"},
+            "repoArchived": {"$ref": "#/$defs/metric"},
+            "repoIsFork": {"$ref": "#/$defs/metric"},
+            "releaseCount": {"$ref": "#/$defs/metric"},
+            "latestReleaseDownloads": {"$ref": "#/$defs/metric"},
+            "contributorCount": {"$ref": "#/$defs/metric"},
+            "commitsLast90Days": {"$ref": "#/$defs/metric"},
+            "contributorsLast90Days": {"$ref": "#/$defs/metric"},
+            "latestReleaseTag": {"$ref": "#/$defs/metric"},
+            "latestReleasePublishedAt": {"$ref": "#/$defs/metric"},
+            "activityAgeDays": {"$ref": "#/$defs/metric"}
+          },
+          "required": ["githubStars", "githubForks", "repoCreatedAt", "repoPushedAt", "repoArchived", "latestReleaseTag", "latestReleasePublishedAt", "activityAgeDays"]
+        }
+      },
+      "additionalProperties": false
+    },
     "history": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["period", "asOf", "records"], "properties": {"period": {"enum": ["daily", "weekly", "monthly"]}, "asOf": {"type": "string", "format": "date"}, "records": {"type": "object", "additionalProperties": false, "patternProperties": {"^[a-z0-9]+(?:-[a-z0-9]+)*$": {"type": "object", "additionalProperties": false, "properties": {"githubStars": {"type": ["integer", "null"], "minimum": 0}, "githubForks": {"type": ["integer", "null"], "minimum": 0}}, "required": ["githubStars", "githubForks"]}}}}}},
     "errors": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["softwareId", "source", "attemptedAt", "reason"], "properties": {"softwareId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}, "source": {"type": "string"}, "attemptedAt": {"type": "string", "format": "date-time"}, "reason": {"type": "string", "maxLength": 300}}}},
     "integrity": {"type": "object", "additionalProperties": false, "required": ["algorithm", "value"], "properties": {"algorithm": {"const": "sha256"}, "value": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}

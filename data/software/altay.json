@@ -43,19 +43,29 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "medium",
+    "reason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
     "sourceIds": [
       "altay-primary",
-      "altay-release"
+      "altay-release",
+      "altay-wiki-status"
     ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-09",
+        "event": "status-changed",
+        "reason": "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row.",
+        "sourceIds": [
+          "altay-wiki-status"
+        ]
+      }
+    ]
   },
   "links": {
     "downloads": {
@@ -101,6 +111,15 @@
         "The project publishes versioned Altay server builds and identifies the Bedrock version supported by a release."
       ],
       "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "altay-wiki-status",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Altay in its Active software section."
+      ]
     }
   ],
   "addedAt": "2026-12-09",

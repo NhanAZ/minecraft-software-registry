@@ -32,8 +32,9 @@ function scoreFixture() {
     ...emptyRecordMetrics(),
     activityAgeDays: observed(0, snapshot.asOf),
     latestReleasePublishedAt: observed(`${snapshot.asOf}T00:00:00Z`, snapshot.asOf),
-    githubStars: observed(10_000, snapshot.asOf),
-    githubForks: observed(2_000, snapshot.asOf),
+    githubStars: observed(50_000, snapshot.asOf),
+    githubForks: observed(10_000, snapshot.asOf),
+    commitsLast90Days: observed(50, snapshot.asOf),
   };
   return { record, snapshot };
 }
@@ -49,7 +50,7 @@ test("score primitives use bounded logarithmic and half-life formulas", () => {
 
 test("complete fresh coverage produces an explainable deterministic score", async () => {
   const { record, snapshot } = scoreFixture();
-  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
   const score = calculateBasicScore(record, snapshot, profile, snapshot.asOf);
   assert.equal(score.status, "ranked");
   assert.equal(score.coverage, 1);
@@ -61,27 +62,28 @@ test("complete fresh coverage produces an explainable deterministic score", asyn
 
 test("missing and stale inputs reduce coverage without treating unknown as zero", async () => {
   const { record, snapshot } = scoreFixture();
-  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
   snapshot.records[record.id].activityAgeDays = { value: null, status: "missing", observedAt: null, source: "none", scope: "project", method: "not-collected", reason: "No qualifying observation." };
   const score = calculateBasicScore(record, snapshot, profile, snapshot.asOf);
-  assert.equal(score.status, "insufficient-data");
-  assert.equal(score.coverage, 0.55);
-  assert.equal(score.score, null);
+  assert.equal(score.status, "provisional");
+  assert.equal(score.coverage, 0.65);
+  assert.equal(score.score, 100);
   assert.equal(score.components[0].contribution, 0);
   assert.equal(score.components[0].status, "missing");
 
   snapshot.records[record.id].activityAgeDays = observed(1, "2026-11-01");
   const staleScore = calculateBasicScore(record, snapshot, profile, snapshot.asOf);
   assert.equal(staleScore.components[0].status, "stale");
-  assert.equal(staleScore.score, null);
+  assert.equal(staleScore.status, "provisional");
+  assert.equal(staleScore.score, 100);
 });
 
 test("cohorts below the configured size cannot show ordinal ranks", async () => {
   const { record, snapshot } = scoreFixture();
-  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
   const score = calculateBasicScore(record, snapshot, profile, snapshot.asOf);
   const ranking = buildRankings([score], [record], 3);
-  const cohort = ranking.cohorts["basic-v1:server-software:java"];
+  const cohort = ranking.cohorts["basic-v2:server-software:java"];
   assert.equal(cohort.eligible, false);
   assert.equal(cohort.entries[0].rank, null);
 });
@@ -89,12 +91,26 @@ test("cohorts below the configured size cannot show ordinal ranks", async () => 
 test("records without a GitHub repository are unranked and score as not applicable", async () => {
   const { record, snapshot } = scoreFixture();
   const recordWithoutRepository = { ...record, links: {} };
-  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
   const score = calculateBasicScore(recordWithoutRepository, snapshot, profile, snapshot.asOf);
   assert.equal(score.status, "not-applicable");
   assert.equal(score.rankEligible, false);
   assert.equal(score.score, null);
   assert.match(score.rankReason, /verified GitHub primary repository/);
+});
+
+test("incomplete lower-bound commit scans are excluded from coverage and comparable activity ranks", async () => {
+  const { record, snapshot } = scoreFixture();
+  const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
+  snapshot.records[record.id].commitsLast90Days = {
+    ...observed(100, snapshot.asOf),
+    method: "Lower bound: 100 commits were scanned; the commit leaderboard omits this incomplete count.",
+  };
+  const score = calculateBasicScore(record, snapshot, profile, snapshot.asOf);
+  assert.equal(score.status, "provisional");
+  assert.equal(score.coverage, 0.85);
+  assert.equal(score.components.at(-1)?.status, "incomplete");
+  assert.equal(score.rankEligible, true);
 });
 
 test("metric snapshot checksum detects tampering and missing files only bootstrap empty state", async () => {

@@ -1,9 +1,11 @@
 # Scoring
 
 Scores describe a limited combination of recent project activity, release
-recency, GitHub stars, forks, and verified project age. They do not describe
-code quality, security, server performance, or suitability.
+recency, GitHub stars and forks, and recent commits. They do not describe code
+quality, security, server performance, or suitability.
 
-The basic profile is versioned in `profiles/basic-v1.json`. The experimental
-advanced design is not an official public leaderboard. Read the methodology,
-metric definitions, limitations, and anti-gaming notes before using a score.
+The current profile is `profiles/basic-v2.json`. The retired v1 endpoint is a
+deprecation notice and contains no scores. An Advanced Score is not published
+because comparable health, compatibility, safety, and performance inputs are
+not available across this catalog. Read `methodology.md`, metric definitions,
+and the anti-gaming notes before using the Basic Score.

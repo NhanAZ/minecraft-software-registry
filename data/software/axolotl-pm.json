@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "axolotl-pm",
+  "name": "Axolotl-PM",
+  "aliases": [],
+  "summary": "An actively maintained PocketMine-MP fork continuing the PHP Bedrock server and plugin ecosystem.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Axolotl-PM is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "Official migration documentation identifies Axolotl-PM as an actively maintained fork continuing from PMMP version 5.44.3.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "axolotl-pm-repository",
+      "axolotl-pm-docs",
+      "axolotl-pm-faq"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/axolotl-pm/PocketMine-MP",
+        "role": "primary",
+        "sourceId": "axolotl-pm-repository"
+      }
+    ],
+    "website": {
+      "url": "https://axolotl-pm.org/",
+      "sourceId": "axolotl-pm-docs"
+    },
+    "docs": {
+      "url": "https://axolotl-pm.org/docs/migrating-from-pocketmine-mp",
+      "sourceId": "axolotl-pm-docs"
+    }
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "axolotl-pm-docs"
+      ],
+      "differenceSummary": "Axolotl-PM continues the project after the original PMMP team stopped updates and starts its version sequence at 5.45.0."
+    }
+  ],
+  "sources": [
+    {
+      "id": "axolotl-pm-repository",
+      "url": "https://github.com/axolotl-pm/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies Axolotl-PM as Bedrock server software."
+      ]
+    },
+    {
+      "id": "axolotl-pm-docs",
+      "url": "https://axolotl-pm.org/docs/migrating-from-pocketmine-mp",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Axolotl-PM says it is an actively maintained fork starting at version 5.45.0, after PMMP 5.44.3.",
+        "The migration guide documents migration from original PocketMine-MP."
+      ]
+    },
+    {
+      "id": "axolotl-pm-faq",
+      "url": "https://axolotl-pm.org/docs/faq/about/pocketmine-vs-pmmp",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official FAQ records the PMMP end-of-support announcement dated July 9, 2026."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

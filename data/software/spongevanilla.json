@@ -38,9 +38,9 @@
   "lifecycle": {
     "status": "discontinued",
     "confidence": "high",
-    "reason": "The maintainers marked this repository obsolete and archived it. Their README says modern development continues in the Sponge repository.",
+    "reason": "The maintainers mark this repository obsolete and archive it; their README says modern development continues in the Sponge repository. The archive date is not treated as a project discontinuation date.",
     "lastMeaningfulActivity": null,
-    "discontinuedAt": "2024-02-27",
+    "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "archived",
     "sourceIds": [

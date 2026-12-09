@@ -43,9 +43,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "The project has recent repository activity and current official loader documentation, though no release inside the last 30 days was verified.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

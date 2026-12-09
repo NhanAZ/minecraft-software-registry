@@ -1,0 +1,407 @@
+{
+  "title": "Java Edition software research and category sweep",
+  "reviewedAt": "2026-12-09",
+  "method": "Independent discovery from official project sites, project documentation, GitHub and GitLab repositories, release metadata, and first-party maintainer notices. The list is not limited to Bedrock Wiki or GitHub. No popularity threshold is used. Scores are limited to comparable public repository data. Search-result candidates that were not separate scoped software records, duplicates, or lifecycle-conflicted identities are explicitly listed with a disposition and reason.",
+  "categoriesReviewed": [
+    "server-software",
+    "proxies",
+    "protocol bridges",
+    "mod loaders",
+    "launchers",
+    "management panels",
+    "protocol libraries",
+    "general libraries",
+    "developer tools"
+  ],
+  "dispositions": {
+    "accepted": 61,
+    "rejected": 3,
+    "needsVerification": 0
+  },
+  "entries": [
+    {
+      "name": "Minecraft Java Server",
+      "disposition": "accepted",
+      "recordId": "minecraft-java-server",
+      "rationale": "Mojang distributes the official server and documents its supported release."
+    },
+    {
+      "name": "Arclight",
+      "disposition": "accepted",
+      "recordId": "arclight",
+      "rationale": "Current Java commits support an active codebase; the latest release is older, so lifecycle is maintained."
+    },
+    {
+      "name": "BungeeCord",
+      "disposition": "accepted",
+      "recordId": "bungeecord",
+      "rationale": "The maintainers published Minecraft 26.4 support in December 2026."
+    },
+    {
+      "name": "Cuberite",
+      "disposition": "accepted",
+      "recordId": "cuberite",
+      "rationale": "A documented historical C++ server with a 1.7 EOL release and no current protocol support; lifecycle remains dormant."
+    },
+    {
+      "name": "Fabric Loader",
+      "disposition": "accepted",
+      "recordId": "fabric-loader",
+      "rationale": "Current releases and official documentation establish its mod-loader and developer-tool roles."
+    },
+    {
+      "name": "Forge",
+      "disposition": "accepted",
+      "recordId": "minecraft-forge",
+      "rationale": "The official Forge project publishes current loader and development tooling."
+    },
+    {
+      "name": "NeoForge",
+      "disposition": "accepted",
+      "recordId": "neoforge",
+      "rationale": "The official project publishes current mod-loader releases."
+    },
+    {
+      "name": "Quilt Loader",
+      "disposition": "accepted",
+      "recordId": "quilt-loader",
+      "rationale": "Official docs describe a distinct Fabric-compatible mod loader and toolchain."
+    },
+    {
+      "name": "Paper",
+      "disposition": "accepted",
+      "recordId": "paper",
+      "rationale": "The official project publishes current server releases."
+    },
+    {
+      "name": "Spigot",
+      "disposition": "accepted",
+      "recordId": "spigot",
+      "rationale": "Official build tooling and project pages establish the server and plugin platform despite the absence of GitHub metrics."
+    },
+    {
+      "name": "Folia",
+      "disposition": "accepted",
+      "recordId": "folia",
+      "rationale": "A separately maintained Paper server fork with regionized multithreading."
+    },
+    {
+      "name": "Purpur",
+      "disposition": "accepted",
+      "recordId": "purpur",
+      "rationale": "A separately named Paper fork with documented server configuration and releases."
+    },
+    {
+      "name": "Pufferfish",
+      "disposition": "accepted",
+      "recordId": "pufferfish",
+      "rationale": "A distinct Paper fork with its own optimizations. Current lifecycle is dormant after no project work since December 2025."
+    },
+    {
+      "name": "Geyser",
+      "disposition": "accepted",
+      "recordId": "geyser",
+      "rationale": "A current Bedrock-to-Java protocol bridge with official compatibility documentation."
+    },
+    {
+      "name": "Floodgate",
+      "disposition": "accepted",
+      "recordId": "floodgate",
+      "rationale": "An independently maintained authentication and account bridge for Geyser networks."
+    },
+    {
+      "name": "Velocity",
+      "disposition": "accepted",
+      "recordId": "velocity",
+      "rationale": "A maintained proxy with current releases."
+    },
+    {
+      "name": "ViaVersion",
+      "disposition": "accepted",
+      "recordId": "viaversion",
+      "rationale": "A protocol compatibility library and server extension with current releases."
+    },
+    {
+      "name": "Prism Launcher",
+      "disposition": "accepted",
+      "recordId": "prism-launcher",
+      "rationale": "Separate MultiMC fork with current app releases and official distribution."
+    },
+    {
+      "name": "MultiMC",
+      "disposition": "accepted",
+      "recordId": "multimc",
+      "rationale": "Launcher source and current repository activity are verified, while its release cadence is slower."
+    },
+    {
+      "name": "ATLauncher",
+      "disposition": "accepted",
+      "recordId": "atlauncher",
+      "rationale": "Official repository, downloads, changelog and current release are verified."
+    },
+    {
+      "name": "Hello Minecraft! Launcher",
+      "disposition": "accepted",
+      "recordId": "hmcl",
+      "rationale": "Official repository, downloads and current release are verified."
+    },
+    {
+      "name": "GDLauncher Legacy",
+      "disposition": "accepted",
+      "recordId": "gdlauncher",
+      "rationale": "The original app is discontinued and its official migration docs direct users to Carbon."
+    },
+    {
+      "name": "GDLauncher Carbon",
+      "disposition": "accepted",
+      "recordId": "gdlauncher-carbon",
+      "rationale": "Official current app and migration documentation establish the rewritten successor."
+    },
+    {
+      "name": "Modrinth App",
+      "disposition": "accepted",
+      "recordId": "modrinth-app",
+      "rationale": "Current desktop app is in the Modrinth code monorepo, which is not used as app-only ranking input."
+    },
+    {
+      "name": "CurseForge App",
+      "disposition": "accepted",
+      "recordId": "curseforge-app",
+      "rationale": "Official support lists supported platforms and Minecraft Java Edition."
+    },
+    {
+      "name": "FTB App",
+      "disposition": "accepted",
+      "recordId": "ftb-app",
+      "rationale": "Official app, launcher documentation and current changelog are available."
+    },
+    {
+      "name": "PCL2",
+      "disposition": "accepted",
+      "recordId": "pcl2",
+      "rationale": "Official site and FAQ publish the current 2026 version and explain the removal of in-app game downloads."
+    },
+    {
+      "name": "Minecraft Launcher",
+      "disposition": "accepted",
+      "recordId": "minecraft-launcher",
+      "rationale": "Official Minecraft Help and download pages document Java and Bedrock launcher support."
+    },
+    {
+      "name": "Technic Launcher",
+      "disposition": "accepted",
+      "recordId": "technic-launcher",
+      "rationale": "Official site provides current launcher downloads and modpack management."
+    },
+    {
+      "name": "Pterodactyl Panel",
+      "disposition": "accepted",
+      "recordId": "pterodactyl-panel",
+      "rationale": "Official panel and docs cover Minecraft server management."
+    },
+    {
+      "name": "Pelican Panel",
+      "disposition": "accepted",
+      "recordId": "pelican-panel",
+      "rationale": "Official panel and repository have current releases."
+    },
+    {
+      "name": "PufferPanel",
+      "disposition": "accepted",
+      "recordId": "pufferpanel",
+      "rationale": "Official 3.x docs and current release support Minecraft server imports."
+    },
+    {
+      "name": "MCSManager",
+      "disposition": "accepted",
+      "recordId": "mcsm",
+      "rationale": "Current official repository and site describe Minecraft server management."
+    },
+    {
+      "name": "Crafty Controller",
+      "disposition": "accepted",
+      "recordId": "crafty-controller",
+      "rationale": "Official docs link the GitLab source and document current server management."
+    },
+    {
+      "name": "AMP",
+      "disposition": "accepted",
+      "recordId": "amp",
+      "rationale": "Commercial product page and docs cover Minecraft instance management."
+    },
+    {
+      "name": "Multicraft",
+      "disposition": "accepted",
+      "recordId": "multicraft",
+      "rationale": "Commercial Minecraft server control panel with an official product page."
+    },
+    {
+      "name": "Waterfall",
+      "disposition": "accepted",
+      "recordId": "waterfall",
+      "rationale": "The README declares end of life and recommends Velocity; a later code push does not change the maintainer status."
+    },
+    {
+      "name": "Travertine",
+      "disposition": "accepted",
+      "recordId": "travertine",
+      "rationale": "Archived historical Waterfall variant with additional older protocol support."
+    },
+    {
+      "name": "Gate",
+      "disposition": "accepted",
+      "recordId": "gate-proxy",
+      "rationale": "Current Go proxy releases and official docs are available."
+    },
+    {
+      "name": "ViaProxy",
+      "disposition": "accepted",
+      "recordId": "viaproxy",
+      "rationale": "Current standalone proxy docs cover Java and Bedrock versions."
+    },
+    {
+      "name": "FlameCord",
+      "disposition": "accepted",
+      "recordId": "flamecord",
+      "rationale": "Official release documentation describes a BungeeCord-compatible proxy; its source is not publicly available."
+    },
+    {
+      "name": "Gale",
+      "disposition": "accepted",
+      "recordId": "gale",
+      "rationale": "Distinct Paper fork with current repository activity and its own releases."
+    },
+    {
+      "name": "Adventure",
+      "disposition": "accepted",
+      "recordId": "adventure",
+      "rationale": "Current Java server-side component library with official documentation."
+    },
+    {
+      "name": "MCProtocolLib",
+      "disposition": "accepted",
+      "recordId": "mcprotocollib",
+      "rationale": "Current Java protocol library with dependency and usage docs."
+    },
+    {
+      "name": "node-minecraft-protocol",
+      "disposition": "accepted",
+      "recordId": "minecraft-protocol",
+      "rationale": "Current JavaScript Minecraft protocol library and releases."
+    },
+    {
+      "name": "Docker Minecraft Server",
+      "disposition": "accepted",
+      "recordId": "itzg-docker-minecraft-server",
+      "rationale": "Current Docker distribution and deployment documentation for Java Edition."
+    },
+    {
+      "name": "mc-router",
+      "disposition": "accepted",
+      "recordId": "mc-router",
+      "rationale": "Current Go proxy routes Java Edition connections by host name."
+    },
+    {
+      "name": "Fabric Loom",
+      "disposition": "accepted",
+      "recordId": "fabric-loom",
+      "rationale": "Current Gradle development tooling in the Fabric ecosystem."
+    },
+    {
+      "name": "paperweight",
+      "disposition": "accepted",
+      "recordId": "paperweight",
+      "rationale": "Current Gradle tooling for Paper builds, forks and internals development."
+    },
+    {
+      "name": "ForgeGradle",
+      "disposition": "accepted",
+      "recordId": "forgegradle",
+      "rationale": "Current Forge and FML mod development framework."
+    },
+    {
+      "name": "Tiny Remapper",
+      "disposition": "accepted",
+      "recordId": "tiny-remapper",
+      "rationale": "Current Java bytecode remapping tool in the Fabric toolchain."
+    },
+    {
+      "name": "MCUpdater",
+      "disposition": "accepted",
+      "recordId": "mcupdater",
+      "rationale": "The old app repository redirects to the current workspace repository, which was updated in September 2026."
+    },
+    {
+      "name": "Cleanroom",
+      "disposition": "accepted",
+      "recordId": "cleanroom",
+      "rationale": "Official docs and source repository describe a current Minecraft 1.12.2 Forge continuation, loader, server runtime, and development ecosystem."
+    },
+    {
+      "name": "CanaryMod",
+      "disposition": "accepted",
+      "recordId": "canarymod",
+      "rationale": "Historical server wrapper/library with a concrete API purpose and repository lineage to CanaryRecode; lifecycle is dormant, not formally discontinued."
+    },
+    {
+      "name": "CatServer",
+      "disposition": "accepted",
+      "recordId": "catserver",
+      "rationale": "Official site and repository document a distinct Forge plus Bukkit/Spigot hybrid with usable builds for three Minecraft versions."
+    },
+    {
+      "name": "CraftBukkit",
+      "disposition": "accepted",
+      "recordId": "craftbukkit",
+      "rationale": "SpigotMC BuildTools documents CraftBukkit as a separate runnable server artifact alongside Spigot, with its own compile option."
+    },
+    {
+      "name": "Thermos",
+      "disposition": "accepted",
+      "recordId": "thermos",
+      "rationale": "Maintainer README confirms a distinct KCauldron fork, documented improvements, GPL source, and an explicit end-of-development notice."
+    },
+    {
+      "name": "SpongeForge",
+      "disposition": "accepted",
+      "recordId": "spongeforge",
+      "rationale": "Official repository identifies a Forge SpongeAPI implementation and directs modern development to Sponge; archive date is not used as its end date."
+    },
+    {
+      "name": "Rift (Chocohead fork)",
+      "disposition": "accepted",
+      "recordId": "rift",
+      "rationale": "The fork documents 1.13.1 and 1.13.2 ports and installation steps distinct from the original Rift repository."
+    },
+    {
+      "name": "LiteLoader",
+      "disposition": "accepted",
+      "recordId": "liteloader",
+      "rationale": "The official site still publishes historical installers through Minecraft 1.12.2; source terms and compatibility are documented by the original developer."
+    },
+    {
+      "name": "Mohist / Tenet",
+      "disposition": "accepted",
+      "recordId": "tenet",
+      "rationale": "Official transfer notice and destination repository identify the current Tenet record; conflicting EOL and later repository activity are retained as an unknown lifecycle pending maintainer clarification."
+    },
+    {
+      "name": "Canary Mod performance mod",
+      "disposition": "rejected",
+      "recordId": null,
+      "rationale": "This is an individual gameplay optimization mod, not a software platform, loader, server, proxy, library, launcher, panel, or developer tool in the current registry scope. It is distinct from historical CanaryMod."
+    },
+    {
+      "name": "CatServer / CatMC mirror",
+      "disposition": "rejected",
+      "recordId": null,
+      "rationale": "The site and GitHub repository refer to the same CatServer project; the mirror is not a second software record."
+    },
+    {
+      "name": "Mohist legacy record separate from Tenet",
+      "disposition": "rejected",
+      "recordId": null,
+      "rationale": "The official site states the Mohist repository was transferred to the current Tenet repository; separate rows would duplicate one repository lineage. Lifecycle conflict remains recorded on Tenet."
+    }
+  ]
+}

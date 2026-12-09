@@ -4,43 +4,108 @@
   "name": "Endstone",
   "aliases": [],
   "summary": "A Bedrock Dedicated Server based implementation with vanilla features and a Python and C++ plugin API.",
-  "editions": ["bedrock"],
+  "editions": [
+    "bedrock"
+  ],
   "primaryEdition": "bedrock",
-  "categories": ["server-software", "server-extension"],
+  "categories": [
+    "server-software",
+    "server-extension"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "vanilla-based",
-  "deliveryTypes": ["server", "extension"],
-  "languages": ["C++", "Python"],
-  "tags": ["plugins", "python", "bds-based"],
+  "deliveryTypes": [
+    "server",
+    "extension"
+  ],
+  "languages": [
+    "C++",
+    "Python"
+  ],
+  "tags": [
+    "plugins",
+    "python",
+    "bds-based"
+  ],
   "sourceAvailability": "open-source",
-  "license": {"expression": "Apache-2.0", "sourceIds": ["endstone-repository"]},
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "endstone-repository"
+    ]
+  },
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "Endstone has a public repository, documented installation, and a distinct Bedrock server runtime with a plugin API.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "medium",
+    "reason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["endstone-repository"],
+    "sourceIds": [
+      "endstone-repository",
+      "endstone-wiki-status"
+    ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-09",
+        "event": "status-changed",
+        "reason": "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row.",
+        "sourceIds": [
+          "endstone-wiki-status"
+        ]
+      }
+    ]
   },
   "links": {
-    "website": {"url": "https://endstone.dev/", "sourceId": "endstone-repository"},
-    "repositories": [{"url": "https://github.com/EndstoneMC/endstone", "role": "primary", "sourceId": "endstone-repository"}]
+    "website": {
+      "url": "https://endstone.dev/",
+      "sourceId": "endstone-repository"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/EndstoneMC/endstone",
+        "role": "primary",
+        "sourceId": "endstone-repository"
+      }
+    ]
   },
   "relationships": [],
   "sources": [
-    {"id": "endstone-repository", "url": "https://github.com/EndstoneMC/endstone", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes Endstone as BDS-based Bedrock server software with vanilla features and a plugin API.", "The README documents installation and Python and C++ plugins.", "The repository identifies the project license as Apache-2.0."]}
+    {
+      "id": "endstone-repository",
+      "url": "https://github.com/EndstoneMC/endstone",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes Endstone as BDS-based Bedrock server software with vanilla features and a plugin API.",
+        "The README documents installation and Python and C++ plugins.",
+        "The repository identifies the project license as Apache-2.0."
+      ]
+    },
+    {
+      "id": "endstone-wiki-status",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Endstone in its Active software section."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bluelight",
+  "name": "BlueLight",
+  "aliases": [],
+  "summary": "A historical Pocket Edition server fork based on PocketMine-derived code.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "BlueLight is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "bluelight-repository",
+      "bluelight-wiki-review",
+      "bluelight-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/BlueLightJapan/BlueLight",
+        "role": "primary",
+        "sourceId": "bluelight-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "bluelight-repository",
+      "url": "https://github.com/BlueLightJapan/BlueLight",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A server software for Minecraft Pocket Edition"
+      ]
+    },
+    {
+      "id": "bluelight-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists BlueLight under its discontinued software section."
+      ]
+    },
+    {
+      "id": "bluelight-readme",
+      "url": "https://github.com/BlueLightJapan/BlueLight/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "bluelight-repository"
+    ]
+  }
+}

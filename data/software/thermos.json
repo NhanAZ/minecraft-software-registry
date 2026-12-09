@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "thermos",
+  "name": "Thermos",
+  "aliases": [
+    "Cauldron",
+    "MCPC",
+    "KCauldron fork"
+  ],
+  "summary": "A historical Minecraft 1.7.10 Forge server that implemented the Spigot and Bukkit APIs with performance and compatibility patches.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "forge",
+    "bukkit",
+    "spigot"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Thermos is a distinct historical KCauldron fork with documented fixes and optimizations, a usable build path, and an explicit maintainer statement that development ended.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The maintainer explicitly states that Thermos is no longer developed. GitHub archived the repository in 2019; the archive date is not used as a project discontinuation date.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "thermos-repository",
+      "thermos-site",
+      "kcauldron-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://cyberdynecc.github.io/Thermos/",
+      "sourceId": "thermos-site"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/CyberdyneCC/Thermos",
+        "role": "primary",
+        "sourceId": "thermos-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "url": "https://gitlab.prok.pw/Prototik/KCauldron"
+      },
+      "sourceIds": [
+        "thermos-repository",
+        "kcauldron-readme"
+      ],
+      "differenceSummary": "Thermos identifies itself as a KCauldron fork and documents additional performance, protection, and Spigot patches for Minecraft 1.7.10."
+    }
+  ],
+  "sources": [
+    {
+      "id": "thermos-repository",
+      "url": "https://github.com/CyberdyneCC/Thermos",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Thermos is a Forge server implementing Spigot/Bukkit APIs for Minecraft 1.7.10.",
+        "The repository is archived and the project README says it is no longer being developed.",
+        "The repository is licensed under GPL-3.0."
+      ]
+    },
+    {
+      "id": "thermos-site",
+      "url": "https://cyberdynecc.github.io/Thermos/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project site provides a historical installation and build path for Thermos."
+      ]
+    },
+    {
+      "id": "kcauldron-readme",
+      "url": "https://github.com/djoveryde/KCauldron/blob/master/README.md",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The KCauldron README gives the original GitLab source URL and describes KCauldron as a continuation of Cauldron."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "thermos-repository",
+      "thermos-site",
+      "kcauldron-readme"
+    ]
+  },
+  "compatibility": {
+    "minecraftVersions": [
+      "1.7.10"
+    ]
+  }
+}

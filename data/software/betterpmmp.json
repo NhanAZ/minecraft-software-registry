@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "betterpmmp",
+  "name": "BetterPMMP",
+  "aliases": [
+    "Better PocketMine-MP"
+  ],
+  "summary": "A PocketMine-MP derivative that documents performance, gameplay and quality-of-life changes.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "bedrock",
+    "fork",
+    "historical"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "betterpmmp-repository"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "The README documents a distinct derivative and its performance and gameplay changes. The fork is retained with an unresolved lifecycle because current documentation and archived repository state conflict.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "low",
+    "reason": "The README describes a distinct continuation based on PMMP 5.44.3 and documents specific changes. The repository was archived in August 2026 while the project README still calls it maintained, so current lifecycle is unresolved.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "betterpmmp-repository"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/jv2w/BetterPMMP",
+        "role": "primary",
+        "sourceId": "betterpmmp-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "betterpmmp-repository"
+      ],
+      "differenceSummary": "The README identifies BetterPMMP as a PMMP 5.44.3 derivative with its own performance, gameplay and quality-of-life changes."
+    },
+    {
+      "type": "successor-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "betterpmmp-repository"
+      ],
+      "differenceSummary": "The README presents BetterPMMP as a continuation after PocketMine-MP was archived."
+    }
+  ],
+  "sources": [
+    {
+      "id": "betterpmmp-repository",
+      "url": "https://github.com/jv2w/BetterPMMP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes BetterPMMP as a derivative based on PocketMine-MP 5.44.3.",
+        "The README documents performance changes, optional gameplay changes and attribution.",
+        "GitHub marks the repository archived in August 2026."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

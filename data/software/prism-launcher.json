@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "prism-launcher",
+  "name": "Prism Launcher",
+  "aliases": [],
+  "summary": "A custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once (Fork of MultiMC)",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "launcher"
+  ],
+  "primaryCategory": "launcher",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "C++"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Prism Launcher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "prism-launcher-repository",
+      "prism-launcher-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/PrismLauncher/PrismLauncher",
+        "role": "primary",
+        "sourceId": "prism-launcher-repository"
+      }
+    ],
+    "website": {
+      "url": "https://prismlauncher.org/",
+      "sourceId": "prism-launcher-readme"
+    }
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "url": "https://github.com/MultiMC/Launcher"
+      },
+      "sourceIds": [
+        "prism-launcher-repository"
+      ],
+      "differenceSummary": "Prism is a separately maintained launcher fork with its own releases and distribution."
+    }
+  ],
+  "sources": [
+    {
+      "id": "prism-launcher-repository",
+      "url": "https://github.com/PrismLauncher/PrismLauncher",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies Prism Launcher and provides source and project history."
+      ]
+    },
+    {
+      "id": "prism-launcher-readme",
+      "url": "https://github.com/PrismLauncher/PrismLauncher/blob/develop/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "prism-launcher-repository"
+    ]
+  }
+}

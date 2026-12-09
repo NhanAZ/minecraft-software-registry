@@ -5,10 +5,12 @@ const dryRun = process.argv.slice(2).includes("--dry-run");
 const date = process.env.REGISTRY_QUARTER_DATE ? new Date(`${process.env.REGISTRY_QUARTER_DATE}T00:00:00Z`) : new Date();
 if (!Number.isFinite(date.valueOf())) throw new Error("REGISTRY_QUARTER_DATE must be an ISO calendar date.");
 const quarter = quarterFor(date);
+const roundKey = process.env.REGISTRY_RESEARCH_ROUND?.trim() || date.toISOString().slice(0, 7);
+if (!/^\d{4}-(?:0[1-9]|1[0-2])(?:-[a-z0-9][a-z0-9-]{0,20})?$/.test(roundKey)) throw new Error("REGISTRY_RESEARCH_ROUND must look like YYYY-MM or YYYY-MM-round-name.");
 const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? "").split("/");
 const branch = process.env.GITHUB_REF_NAME ?? "";
 if (dryRun) {
-  console.log(`Dry run. Quarter=${quarter.marker}, marker=<!-- registry-quarter: ${quarter.marker} -->, repository=${owner && repo ? `${owner}/${repo}` : "not configured"}. No network request or issue write was performed.`);
+  console.log(`Dry run. Quarter=${quarter.marker}, research-round=${roundKey}, repository=${owner && repo ? `${owner}/${repo}` : "not configured"}. No network request or issue write was performed.`);
   process.exit(0);
 }
 if (!/^[A-Za-z0-9_.-]+$/.test(owner ?? "") || !/^[A-Za-z0-9_.-]+$/.test(repo ?? "")) throw new Error("GITHUB_REPOSITORY is missing or invalid.");
@@ -22,21 +24,32 @@ const marker = `<!-- registry-quarter: ${quarter.marker} -->`;
 
 try {
   const issues = await listIssues();
-  const existing = issues.filter((issue) => !issue.pull_request && typeof issue.body === "string" && issue.body.includes(marker));
-  if (existing.length > 0) {
-    if (existing.length > 1) console.warn(`::warning::Found ${existing.length} existing issues for ${quarter.marker}. No duplicate was created.`);
-    const message = `Quarter ${quarter.marker} already has an issue (#${existing[0].number}, state ${existing[0].state}). No issue was created.`;
-    console.log(message);
-    await summarize(message);
-    process.exit(0);
+  const candidates = issues.filter((issue) => !issue.pull_request && typeof issue.body === "string");
+  const quarterIssues = candidates.filter((issue) => issue.body.includes(marker));
+  const roundMarker = `<!-- registry-research-round: ${roundKey} -->`;
+  const roundIssues = candidates.filter((issue) => issue.body.includes(roundMarker));
+  const actions: string[] = [];
+  if (quarterIssues.length > 0) {
+    if (quarterIssues.length > 1) console.warn(`::warning::Found ${quarterIssues.length} issues marked ${quarter.marker}. No duplicate was created.`);
+    actions.push(`quarter ${quarter.marker} already exists as #${quarterIssues[0].number}`);
+  } else {
+    await ensureLabels();
+    const title = `Quarterly Registry Research & Audit - ${quarter.marker}`;
+    const body = quarterIssueBody(quarter.year, quarter.quarter, repositoryUrl, branch);
+    const created = await createIssue(title, body);
+    actions.push(`created quarter ${quarter.marker} as #${created.number}`);
   }
-
-  await ensureLabel("quarterly-research", "315C36", "Quarterly registry research and audit tracking.");
-  await ensureLabel("agent-task", "6E8B5A", "A maintainer may assign evidence-based agent work.");
-  const title = `Quarterly Registry Research & Audit - ${quarter.marker}`;
-  const body = quarterIssueBody(quarter.year, quarter.quarter, repositoryUrl, branch);
-  const created = await api(`/repos/${owner}/${repo}/issues`, { method: "POST", body: JSON.stringify({ title, body, labels: ["quarterly-research", "agent-task"] }) });
-  const message = `Created the quarterly issue for ${quarter.marker} as #${created.number}.`;
+  if (roundIssues.length > 0) {
+    if (roundIssues.length > 1) console.warn(`::warning::Found ${roundIssues.length} issues marked ${roundKey}. No duplicate was created.`);
+    actions.push(`research round ${roundKey} already exists as #${roundIssues[0].number}`);
+  } else {
+    await ensureLabels();
+    const title = `Registry Research Round - ${roundKey}`;
+    const body = researchRoundBody(roundKey, quarter.marker, repositoryUrl, branch, roundMarker);
+    const created = await createIssue(title, body);
+    actions.push(`created research round ${roundKey} as #${created.number}`);
+  }
+  const message = actions.join("; ") + ".";
   console.log(message);
   await summarize(message);
 } catch (error) {
@@ -45,6 +58,22 @@ try {
   console.error(`::warning::${message}`);
   await summarize(message);
   process.exitCode = 1;
+}
+
+let labelsReady = false;
+async function ensureLabels() {
+  if (labelsReady) return;
+  await ensureLabel("quarterly-research", "315C36", "Quarterly registry research and audit tracking.");
+  await ensureLabel("agent-task", "6E8B5A", "A maintainer may assign evidence-based agent work.");
+  labelsReady = true;
+}
+
+async function createIssue(title: string, body: string) {
+  return api(`/repos/${owner}/${repo}/issues`, { method: "POST", body: JSON.stringify({ title, body, labels: ["quarterly-research", "agent-task"] }) });
+}
+
+function researchRoundBody(key: string, quarterKey: string, repository: string, branchName: string, markerText: string) {
+  return `${markerText}\n\n## Monthly research round ${key}\n\nThis is a separately tracked research pass within ${quarterKey}. Further rounds can be created in the same quarter using a distinct \`REGISTRY_RESEARCH_ROUND\` key. The quarterly issue remains the audit index.\n\n### Scope\n\n- Continue discovery across Java and Bedrock server software, proxies, protocol bridges, loaders, launchers, management panels, libraries, and developer tools.\n- Review lifecycle and fork lineage from official project sources. Record successor, relocation, last supported Minecraft version, and discontinuation reason only when evidenced.\n- Add every checked source-list candidate to the research ledger as accepted, excluded, or awaiting verification with a reason.\n- Apply this repository's inclusion and fork policies. Do not use stars or popularity as an inclusion threshold.\n\n### Deliverables\n\n- Update source-backed JSON records and stable IDs. Keep unknown values when research is inconclusive.\n- Record source URLs and checked dates. Separate repository timestamps from meaningful project activity and from lifecycle decisions.\n- Validate the changed records and add findings to the quarterly audit issue ${quarterKey}.\n\nRepository: ${repository}\nDefault branch: \`${branchName}\`\n`;
 }
 
 async function listIssues(): Promise<any[]> {

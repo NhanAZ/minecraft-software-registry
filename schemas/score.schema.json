@@ -17,6 +17,6 @@
     "maximum": {"type": "number", "minimum": 0, "maximum": 100},
     "rankEligible": {"type": "boolean"},
     "rankReason": {"type": "string"},
-    "components": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "weight", "input", "contribution", "status", "method"], "properties": {"id": {"type": "string"}, "weight": {"type": "number", "minimum": 0}, "input": {"type": ["number", "string", "null"]}, "contribution": {"type": "number", "minimum": 0}, "status": {"enum": ["ok", "missing", "stale", "not-applicable", "invalid"]}, "method": {"type": "string"}, "source": {"type": ["string", "null"]}, "observedAt": {"type": ["string", "null"]}}}}
+    "components": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "weight", "input", "contribution", "status", "method"], "properties": {"id": {"type": "string"}, "weight": {"type": "number", "minimum": 0}, "input": {"type": ["number", "string", "null"]}, "contribution": {"type": "number", "minimum": 0}, "status": {"enum": ["ok", "missing", "stale", "not-applicable", "invalid", "incomplete"]}, "method": {"type": "string"}, "source": {"type": ["string", "null"]}, "observedAt": {"type": ["string", "null"]}}}}
   }
 }

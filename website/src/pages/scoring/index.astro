@@ -2,45 +2,47 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getGenerated } from "../../lib/data";
 import { sitePath, displayDate } from "../../lib/urls";
-const scores = getGenerated<any>("rankings/basic-v1.json");
+const scores = getGenerated<any>("rankings/basic-v2.json");
+const statistics = getGenerated<any>("statistics.json");
+const boards = getGenerated<any>("leaderboards.json");
 ---
 
-<SiteLayout title="Scoring methodology" description="Read the deterministic basic-v1 activity score formula, inputs, eligibility, and limitations.">
+<SiteLayout title="Scoring methodology" description="Transparent deterministic Minecraft software rankings and separate GitHub metrics leaderboards.">
   <section class="page-wrap prose">
     <header class="page-intro">
-      <p class="eyebrow">Methodology {scores.methodologyVersion}</p>
-      <h1>A score is an activity index.</h1>
-      <p class="lede">The basic profile combines recent project-specific activity, official release recency, GitHub stars and forks, and verified project age.</p>
-      <p class="quiet-meta">Scores are calculated as of {displayDate(scores.asOf)}. The weights are initial design defaults and are not calibrated against a representative ecosystem dataset.</p>
+      <p class="eyebrow">Basic Score {scores.methodologyVersion}</p>
+      <h1>Compare observations, not software quality.</h1>
+      <p class="lede">The score combines recent human-authored activity, release recency, GitHub stars and forks, and commits during the previous 90 days. It does not rate quality, safety, compatibility, performance, or suitability.</p>
+      <p class="quiet-meta">Observed {displayDate(scores.asOf)}. {statistics.scoreStatus.ranked} records have full coverage and {statistics.scoreStatus.provisional} are provisional. Missing inputs are omitted, never set to zero.</p>
     </header>
 
     <ore-table class="data-table-wrap" variant="striped"><table>
-      <thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Transform</th><th scope="col">Freshness</th></tr></thead>
+      <caption>Basic Score inputs and data freshness windows</caption>
+      <thead><tr><th scope="col">Component</th><th scope="col">Weight</th><th scope="col">Deterministic transform</th><th scope="col">Freshness</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Qualifying project-specific activity</th><td>45</td><td>Half-life decay, 90 days</td><td>14 days</td></tr>
-        <tr><th scope="row">Official release recency</th><td>20</td><td>Half-life decay, 180 days</td><td>14 days</td></tr>
-        <tr><th scope="row">GitHub stars</th><td>15</td><td>Log normalization, cap 10,000</td><td>3 days</td></tr>
-        <tr><th scope="row">GitHub forks</th><td>10</td><td>Log normalization, cap 2,000</td><td>3 days</td></tr>
-        <tr><th scope="row">Verified project age</th><td>10</td><td>Log normalization, cap 1,826 days</td><td>Curated source review</td></tr>
+        <tr><th scope="row">Latest human commit</th><td>35</td><td>Half-life decay over 90 days</td><td>2 days</td></tr>
+        <tr><th scope="row">Latest published release</th><td>15</td><td>Half-life decay over 180 days</td><td>14 days</td></tr>
+        <tr><th scope="row">GitHub stars</th><td>25</td><td>Log normalization, cap 50,000</td><td>3 days</td></tr>
+        <tr><th scope="row">GitHub forks</th><td>10</td><td>Log normalization, cap 10,000</td><td>3 days</td></tr>
+        <tr><th scope="row">Human commits in 90 days</th><td>15</td><td>Log normalization, cap 50</td><td>2 days</td></tr>
       </tbody>
     </table></ore-table>
 
-    <h2>Coverage and eligibility</h2>
-    <p>Every input must be present and fresh for 100 percent coverage. At 80 percent or more, the site may show the observed contribution and possible range as provisional. Below that, the score is withheld as insufficient data. Missing values are never silently reweighted or converted to zero.</p>
-    <p>A current rank also requires an independent listing, active or maintained lifecycle, a compatible GitHub profile, fresh inputs, and at least three comparable records in a primary-category and edition cohort. Cross-category or cross-profile global ranks are not created.</p>
+    <h2>Coverage and ranking</h2>
+    <p>A project needs a public GitHub primary repository for the Basic Score. Full fresh coverage is labeled ranked. From 50% through less than 100%, only observed component weights are reweighted and the result is labeled provisional. Below 50%, the score is withheld. Cohort ranks group by primary edition and category and require at least three eligible records. The website's overall score table is a browsing order, not a universal category rank.</p>
+    <p>Software without a public GitHub repository remains listed. It is not scored with invented zeros or estimates. The popularity table requires observed stars and forks; development activity requires comparable non-fork default-branch commit data; downloads count assets on the latest GitHub release only.</p>
 
-    <h2>Formula</h2>
-    <p><code>N(x,c) = min(1, ln(1+x) / ln(1+c))</code> for capped counts. <code>R(d,h) = 2^(-d/h)</code> for elapsed days and a half-life. Future events and negative or non-finite inputs are invalid.</p>
-    <p>Repository push time is not used as meaningful activity. It is displayed as a limited observation only. Forks do not inherit upstream activity or popularity.</p>
+    <h2>Separate metric leaderboards</h2>
+    <ul>
+      <li>GitHub popularity orders public primary repositories by stars, then forks. These counts measure attention.</li>
+      <li>Development activity orders human-authored default-branch commits over 90 days and distinct named contributors. Bot accounts and fork-inherited history are excluded.</li>
+      <li>Downloads orders lifetime GitHub asset downloads for each latest published release. Package registries and mirrors are not included.</li>
+      <li>Trending needs two real snapshots at least seven days apart. Historical counts are never fabricated, so this board fills as scheduled snapshots accrue.</li>
+    </ul>
+    <p>Current eligible totals: {boards.popularity.eligibleCount} popularity, {boards.developmentActivity.eligibleCount} activity, {boards.downloads.eligibleCount} downloads, and {boards.trending.eligibleCount} trending records.</p>
 
     <h2>Known limits</h2>
-    <ul>
-      <li>GitHub visibility favors projects that use GitHub.</li>
-      <li>Stars and forks measure attention, not quality or safety.</li>
-      <li>Release endpoints do not represent every official distribution channel.</li>
-      <li>Project age needs a verified day-precision start date.</li>
-      <li>The current seed has no qualifying activity or project-start observations. No production ranking is expected yet.</li>
-    </ul>
-    <p><a href={sitePath("api/v1/rankings/basic-v1.json")}>Read current score explanations</a>. The profile file is <code>scoring/profiles/basic-v1.json</code> in the source repository.</p>
+    <p>GitHub-only inputs favor projects hosted on GitHub. Repository age is shown as a raw observation, not used as project age. Project start dates are recorded only when a source supports them. The separate Advanced Score is not published because comparable health, compatibility, safety, and performance inputs are not available for this catalog.</p>
+    <p><a href={sitePath("api/v1/rankings/basic-v2.json")}>Read Basic Score explanations</a>. See also the <a href={sitePath("api/v1/leaderboards.json")}>metrics leaderboard data</a> and <code>scoring/profiles/basic-v2.json</code>.</p>
   </section>
 </SiteLayout>

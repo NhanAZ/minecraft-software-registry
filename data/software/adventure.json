@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "adventure",
+  "name": "Adventure",
+  "aliases": [],
+  "summary": "A user-interface library for Minecraft: Java Edition",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "general-library"
+  ],
+  "primaryCategory": "general-library",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Adventure is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "adventure-repository",
+      "adventure-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/PaperMC/adventure",
+        "role": "primary",
+        "sourceId": "adventure-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "adventure-repository",
+      "url": "https://github.com/PaperMC/adventure",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies Adventure and provides source and project history."
+      ]
+    },
+    {
+      "id": "adventure-readme",
+      "url": "https://github.com/PaperMC/adventure/blob/main/5/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "adventure-repository"
+    ]
+  }
+}

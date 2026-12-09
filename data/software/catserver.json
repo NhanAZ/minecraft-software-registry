@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "catserver",
+  "name": "CatServer",
+  "aliases": [],
+  "summary": "A Forge and Bukkit hybrid Java server with separately published branches for Minecraft 1.12.2, 1.16.5, and 1.18.2.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "forge",
+    "bukkit",
+    "spigot",
+    "historical-game-versions"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "CatServer has an official project site, source repository, and distinct Forge plus Bukkit/Spigot server builds for multiple Minecraft versions.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The official site and repository still provide usable builds for Minecraft 1.12.2, 1.16.5, and 1.18.2. The latest confirmed substantive default-branch fix is dated 2024-04-21; no official discontinuation notice was found.",
+    "lastMeaningfulActivity": "2024-04-21",
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "catserver-site",
+      "catserver-repository"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://catmc.org/",
+      "sourceId": "catserver-site"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/Luohuayu/CatServer",
+        "role": "primary",
+        "sourceId": "catserver-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "catserver-site",
+      "url": "https://catmc.org/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project site describes CatServer as a Forge plus Bukkit/Spigot hybrid server and publishes builds for Minecraft 1.12.2, 1.16.5, and 1.18.2."
+      ]
+    },
+    {
+      "id": "catserver-repository",
+      "url": "https://github.com/Luohuayu/CatServer",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository identifies itself as a high-performance, high-compatibility Forge, Bukkit, and Spigot server.",
+        "The repository license is LGPL-3.0.",
+        "The latest confirmed substantive default-branch commit fixes player respawn behavior on 2024-04-21."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "catserver-site",
+      "catserver-repository"
+    ]
+  },
+  "compatibility": {
+    "minecraftVersions": [
+      "1.12.2",
+      "1.16.5",
+      "1.18.2"
+    ]
+  }
+}

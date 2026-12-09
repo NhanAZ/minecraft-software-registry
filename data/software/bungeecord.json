@@ -4,41 +4,75 @@
   "name": "BungeeCord",
   "aliases": [],
   "summary": "A layer 7 proxy and API designed to connect players across multiple Minecraft servers.",
-  "editions": ["java"],
+  "editions": [
+    "java"
+  ],
   "primaryEdition": "java",
-  "categories": ["proxy"],
+  "categories": [
+    "proxy"
+  ],
   "primaryCategory": "proxy",
   "implementationBase": "unknown",
-  "deliveryTypes": ["proxy"],
-  "languages": ["Java"],
-  "tags": ["network", "proxy"],
+  "deliveryTypes": [
+    "proxy"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "network",
+    "proxy"
+  ],
   "sourceAvailability": "source-available",
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "BungeeCord has a public repository, documented use and precompiled builds, and a distinct multi-server proxy role.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "The maintainers published current Minecraft 26.4 support and the primary repository has current commits.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["bungeecord-repository"],
+    "sourceIds": [
+      "bungeecord-repository"
+    ],
     "reviewedAt": "2026-12-09",
     "history": []
   },
   "links": {
-    "repositories": [{"url": "https://github.com/SpigotMC/BungeeCord", "role": "primary", "sourceId": "bungeecord-repository"}]
+    "repositories": [
+      {
+        "url": "https://github.com/SpigotMC/BungeeCord",
+        "role": "primary",
+        "sourceId": "bungeecord-repository"
+      }
+    ]
   },
   "relationships": [],
   "sources": [
-    {"id": "bungeecord-repository", "url": "https://github.com/SpigotMC/BungeeCord", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes BungeeCord as a proxy and API for connecting multiple Minecraft servers.", "The README documents use and links to precompiled builds.", "The repository is public and states that its source code is available on GitHub."]}
+    {
+      "id": "bungeecord-repository",
+      "url": "https://github.com/SpigotMC/BungeeCord",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes BungeeCord as a proxy and API for connecting multiple Minecraft servers.",
+        "The README documents use and links to precompiled builds.",
+        "The repository is public and states that its source code is available on GitHub."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

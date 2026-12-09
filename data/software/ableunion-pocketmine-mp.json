@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ableunion-pocketmine-mp",
+  "name": "AbleUnion PocketMine-MP",
+  "aliases": [
+    "Able-MP"
+  ],
+  "summary": "A historical PocketMine-MP fork published by AbleUnion for Bedrock servers.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "AbleUnion PocketMine-MP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "ableunion-pocketmine-mp-repository",
+      "ableunion-pocketmine-mp-wiki-review",
+      "ableunion-pocketmine-mp-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/AbleUnion/PocketMine-MP",
+        "role": "primary",
+        "sourceId": "ableunion-pocketmine-mp-repository"
+      },
+      {
+        "url": "https://github.com/AbleUnion/able-mp",
+        "role": "archive",
+        "sourceId": "ableunion-pocketmine-mp-move-able-mp"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "ableunion-pocketmine-mp-repository"
+      ],
+      "differenceSummary": "The repository identifies the project as an AbleUnion PocketMine-MP fork."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ableunion-pocketmine-mp-repository",
+      "url": "https://github.com/AbleUnion/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A server software for Minecraft: Bedrock in PHP"
+      ]
+    },
+    {
+      "id": "ableunion-pocketmine-mp-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists AbleUnion/PocketMine-MP under its discontinued software section."
+      ]
+    },
+    {
+      "id": "ableunion-pocketmine-mp-readme",
+      "url": "https://github.com/AbleUnion/PocketMine-MP/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "ableunion-pocketmine-mp-move-ableunion-pocketmine-mp",
+      "url": "https://github.com/AbleUnion/PocketMine-MP",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    },
+    {
+      "id": "ableunion-pocketmine-mp-move-able-mp",
+      "url": "https://github.com/AbleUnion/able-mp",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "ableunion-pocketmine-mp-move-able-mp"
+    ]
+  }
+}

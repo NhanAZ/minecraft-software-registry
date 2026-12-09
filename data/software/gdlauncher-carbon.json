@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gdlauncher-carbon",
+  "name": "GDLauncher Carbon",
+  "aliases": [],
+  "summary": "The current GDLauncher desktop application rewritten from its legacy client.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "launcher"
+  ],
+  "primaryCategory": "launcher",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "GDLauncher Carbon is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "unknown",
+    "sourceIds": [
+      "gdlauncher-carbon-official",
+      "gdlauncher-carbon-docs"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://gdlauncher.com/",
+      "sourceId": "gdlauncher-carbon-official"
+    },
+    "docs": {
+      "url": "https://gdlauncher.com/docs/gdlauncher-vs-gdlauncher-carbon/",
+      "sourceId": "gdlauncher-carbon-docs"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "gdlauncher-carbon-official",
+      "url": "https://gdlauncher.com/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official site distributes the Carbon app."
+      ]
+    },
+    {
+      "id": "gdlauncher-carbon-docs",
+      "url": "https://gdlauncher.com/docs/gdlauncher-vs-gdlauncher-carbon/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Official documentation describes setup or Minecraft use."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

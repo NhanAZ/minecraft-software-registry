@@ -2,44 +2,107 @@
   "schemaVersion": "1.0.0",
   "id": "pocketmine-mp",
   "name": "PocketMine-MP",
-  "aliases": ["PocketMine"],
+  "aliases": [
+    "PocketMine"
+  ],
   "summary": "A customizable Bedrock server implementation with a plugin API, written primarily in PHP.",
-  "editions": ["bedrock"],
+  "editions": [
+    "bedrock"
+  ],
   "primaryEdition": "bedrock",
-  "categories": ["server-software"],
+  "categories": [
+    "server-software"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "standalone",
-  "deliveryTypes": ["server"],
-  "languages": ["PHP", "C", "C++"],
-  "tags": ["plugins", "historical"],
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP",
+    "C",
+    "C++"
+  ],
+  "tags": [
+    "plugins",
+    "historical"
+  ],
   "sourceAvailability": "open-source",
-  "license": {"expression": "LGPL-3.0", "sourceIds": ["pocketmine-repository"]},
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "pocketmine-repository"
+    ]
+  },
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "PocketMine-MP has a public historical repository, documented server and plugin usage, and a distinct Bedrock server role.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "ARC-001"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "The public repository is archived and read-only and contains a maintainer end-of-support announcement. Editorial lifecycle classification remains pending.",
-    "lastMeaningfulActivity": null,
-    "discontinuedAt": null,
-    "availability": "available",
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The PMMP team ended official updates for new Minecraft versions. The repository was archived on 2026-07-09 and the final release was 5.44.3 for Bedrock 1.26.30.",
+    "lastMeaningfulActivity": "2026-07-09",
+    "discontinuedAt": "2026-07-09",
+    "availability": "partially-available",
     "repositoryState": "archived",
-    "sourceIds": ["pocketmine-repository"],
+    "sourceIds": [
+      "pocketmine-farewell",
+      "pocketmine-repository"
+    ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-07-09",
+        "event": "discontinued",
+        "reason": "The PMMP team announced that it would provide no further updates and archived its repository.",
+        "sourceIds": [
+          "pocketmine-farewell",
+          "pocketmine-repository"
+        ]
+      }
+    ]
   },
   "links": {
-    "repositories": [{"url": "https://github.com/pmmp/PocketMine-MP", "role": "primary", "sourceId": "pocketmine-repository"}]
+    "repositories": [
+      {
+        "url": "https://github.com/pmmp/PocketMine-MP",
+        "role": "primary",
+        "sourceId": "pocketmine-repository"
+      }
+    ]
   },
   "relationships": [],
   "sources": [
-    {"id": "pocketmine-repository", "url": "https://github.com/pmmp/PocketMine-MP", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes PocketMine-MP as customizable Minecraft Bedrock server software with a plugin API.", "The project is built primarily in PHP with C and C++ components, and its repository identifies LGPL-3.0 licensing.", "The repository was archived on July 9, 2026 and contains an end-of-support announcement from the maintainers."]}
+    {
+      "id": "pocketmine-repository",
+      "url": "https://github.com/pmmp/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes PocketMine-MP as customizable Minecraft Bedrock server software with a plugin API.",
+        "The project is built primarily in PHP with C and C++ components, and its repository identifies LGPL-3.0 licensing.",
+        "The repository was archived on July 9, 2026 and contains an end-of-support announcement from the maintainers."
+      ]
+    },
+    {
+      "id": "pocketmine-farewell",
+      "url": "https://pmmp.io/",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "PMMP maintainers state that no team member remains to update new Minecraft versions and that no further team updates will be provided."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

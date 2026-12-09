@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "multicraft",
+  "name": "Multicraft",
+  "aliases": [],
+  "summary": "A commercial control panel for managing Minecraft Java servers.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "management-panel"
+  ],
+  "primaryCategory": "management-panel",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "closed-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Multicraft is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "The official site publishes a current download or product page and documentation for the Minecraft-specific application.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "unknown",
+    "sourceIds": [
+      "multicraft-official"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://www.multicraft.org/site/page?view=home",
+      "sourceId": "multicraft-official"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "multicraft-official",
+      "url": "https://www.multicraft.org/site/page?view=home",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Multicraft offers a commercial Minecraft server control panel."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "pricing": "paid"
+}

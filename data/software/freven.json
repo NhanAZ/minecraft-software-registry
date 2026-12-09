@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "freven",
+  "name": "Freven",
+  "aliases": [],
+  "summary": "A PocketMine and Genisys-derived server with plugin and packet debugging features.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Freven is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "freven-repository",
+      "freven-wiki-review",
+      "freven-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/FrevenTeam/Freven",
+        "role": "primary",
+        "sourceId": "freven-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "freven-repository",
+      "url": "https://github.com/FrevenTeam/Freven",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Freven is a stable software for MCPE 1.0 servers. An experience's fusion of PocketMine (pmmp) and Genisys."
+      ]
+    },
+    {
+      "id": "freven-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Freven under its discontinued software section."
+      ]
+    },
+    {
+      "id": "freven-readme",
+      "url": "https://github.com/FrevenTeam/Freven/blob/master/README.md",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "NOASSERTION",
+    "sourceIds": [
+      "freven-repository"
+    ]
+  }
+}

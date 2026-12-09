@@ -41,9 +41,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "The latest named human commit fixes server setup behavior and was published in December 2026. The old release tag does not override current project work.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

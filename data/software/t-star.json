@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "t-star",
+  "name": "T-STAR",
+  "aliases": [],
+  "summary": "A historical PHP server core project linked to the PocketMine team.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "alpha",
+  "listing": {
+    "level": "watchlist",
+    "reason": "T-STAR is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "t-star-repository",
+      "t-star-wiki-review",
+      "t-star-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/TaleStar/T-STAR",
+        "role": "primary",
+        "sourceId": "t-star-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "t-star-repository",
+      "url": "https://github.com/TaleStar/T-STAR",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A Minecraft server core written by PocketMineTeam."
+      ]
+    },
+    {
+      "id": "t-star-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists T-STAR under its discontinued software section."
+      ]
+    },
+    {
+      "id": "t-star-readme",
+      "url": "https://github.com/TaleStar/T-STAR/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

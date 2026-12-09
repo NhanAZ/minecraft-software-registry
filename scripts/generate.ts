@@ -3,12 +3,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { assertNoFailures, loadRegistry, readJson, validateAgainstSchema } from "./lib/registry.ts";
 import { emptyRecordMetrics, loadSnapshotOrEmpty, sealSnapshot, snapshotPath, verifySnapshot, type MetricSnapshot } from "./lib/metrics.ts";
-import { buildRankings, calculateBasicScore } from "./lib/score-basic.ts";
+import { buildMetricLeaderboards, buildRankings, calculateBasicScore } from "./lib/score-basic.ts";
 import { resolveSiteConfig, sitePath } from "./lib/site.ts";
 
 const registry = await loadRegistry();
 assertNoFailures(registry.failures);
-const profile = await readJson<any>(join(registry.root, "scoring", "profiles", "basic-v1.json"));
+const profile = await readJson<any>(join(registry.root, "scoring", "profiles", "basic-v2.json"));
 const liveStatePath = snapshotPath(registry.root);
 const snapshot: MetricSnapshot = await loadSnapshotOrEmpty(
   liveStatePath,
@@ -31,6 +31,13 @@ const scoreChecks = await Promise.all(scores.map(async (score) => ({ score, fail
 const scoreFailures = scoreChecks.flatMap(({ score, failures }) => failures.map((failure) => `${score.softwareId}: ${failure}`));
 if (scoreFailures.length > 0) throw new Error(`Generated scores failed schema validation:\n${scoreFailures.map((failure) => `- ${failure}`).join("\n")}`);
 const rankings = buildRankings(scores, registry.records, profile.minCohortSize);
+const leaderboards = buildMetricLeaderboards(registry.records, snapshot, snapshot.asOf);
+const leaderboardCounts = {
+  popularity: leaderboards.popularity.eligibleCount,
+  developmentActivity: leaderboards.developmentActivity.eligibleCount,
+  downloads: leaderboards.downloads.eligibleCount,
+  trending: leaderboards.trending.eligibleCount,
+};
 const index = registry.records.map((record) => ({
   id: record.id,
   name: record.name,
@@ -65,6 +72,17 @@ for (const record of registry.records) {
     const key = `${record.id}:repository-archived`;
     candidates.set(key, { key, softwareId: record.id, reasonClass: "repository-archived", status: "open", observedAt: archived.observedAt, reason: "The primary repository reports an archived flag. Verify relocation and project continuity before any lifecycle decision.", source: archived.source });
   }
+  const activity = snapshot.records[record.id]?.activityAgeDays;
+  const fastCycle = record.categories.some((category: string) => ["server-software", "proxy", "protocol-bridge", "mod-loader", "protocol-library"].includes(category));
+  const dormantThreshold = fastCycle ? 180 : 365;
+  if (activity?.status === "ok" && typeof activity.value === "number" && activity.value >= dormantThreshold && record.lifecycle.status !== "discontinued") {
+    const key = `${record.id}:lifecycle-review:stale-activity`;
+    candidates.set(key, { key, softwareId: record.id, reasonClass: "lifecycle-review", status: "open", observedAt: activity.observedAt, reason: `The latest named non-bot default-branch commit is ${activity.value} days old, beyond the ${dormantThreshold}-day review threshold for this category. Review project announcements, release activity, repository moves, and support before changing lifecycle.`, source: activity.source });
+  }
+  if (activity?.status === "ok" && typeof activity.value === "number" && activity.value <= 30 && ["on-hold", "dormant", "presumed-abandoned", "discontinued"].includes(record.lifecycle.status)) {
+    const key = `${record.id}:lifecycle-review:possible-revival`;
+    candidates.set(key, { key, softwareId: record.id, reasonClass: "possible-revival", status: "open", observedAt: activity.observedAt, reason: `A named non-bot default-branch commit was observed ${activity.value} days ago. Verify that this is sustained, project-specific work before changing the historical lifecycle record.`, source: activity.source });
+  }
 }
 
 const generatedAt = new Date().toISOString();
@@ -79,6 +97,7 @@ const stats = {
   metricObservationStatus: metricStatusCounts,
   scoreStatus: Object.fromEntries(["ranked", "provisional", "insufficient-data", "not-applicable"].map((status) => [status, scores.filter((score) => score.status === status).length])),
   reviewCandidateCount: candidates.size,
+  leaderboardCounts,
   lastSuccessfulSync: snapshot.lastSuccessfulSync,
   metricsAsOf: snapshot.asOf,
 };
@@ -87,7 +106,9 @@ const payloads: Record<string, unknown> = {
   "index.json": index,
   "search-index.json": index.map((record) => ({ id: record.id, name: record.name, aliases: record.aliases, summary: record.summary, tags: record.tags })),
   "metrics-state.json": snapshot,
-  "rankings/basic-v1.json": { profile: profile.profile, methodologyVersion: profile.methodologyVersion, asOf: snapshot.asOf, scores, rankings, note: "Scores describe a limited activity and interest profile. They are not quality ratings." },
+  "rankings/basic-v2.json": { profile: profile.profile, methodologyVersion: profile.methodologyVersion, asOf: snapshot.asOf, scores, rankings, note: "Scores describe a limited activity and interest profile. They are not quality ratings." },
+  "rankings/basic-v1.json": { profile: "basic-v1", deprecated: true, replacement: "rankings/basic-v2.json", note: "The original strict profile is retired. This endpoint contains no scores; use the replacement profile." },
+  "leaderboards.json": leaderboards,
   "statistics.json": stats,
   "review-candidates.json": { generatedAt, candidateCount: candidates.size, candidates: [...candidates.values()].sort((a, b) => a.key.localeCompare(b.key)) },
 };
@@ -97,7 +118,8 @@ const endpointLinks = {
   searchIndex: sitePath("api/v1/search-index.json", site.basePath),
   software: sitePath("api/v1/software/<id>.json", site.basePath),
   metrics: sitePath("api/v1/metrics-state.json", site.basePath),
-  rankings: sitePath("api/v1/rankings/basic-v1.json", site.basePath),
+  rankings: sitePath("api/v1/rankings/basic-v2.json", site.basePath),
+  leaderboards: sitePath("api/v1/leaderboards.json", site.basePath),
   statistics: sitePath("api/v1/statistics.json", site.basePath),
   reviewCandidates: sitePath("api/v1/review-candidates.json", site.basePath),
   schemas: {
@@ -144,6 +166,7 @@ const llms = [
   `- [Open data and API paths](${sitePath("open-data/", site.basePath)})`,
   `- [Machine-readable manifest](${endpointLinks.manifest})`,
   `- [Compact software index](${endpointLinks.index})`,
+  `- [Metrics leaderboards](${endpointLinks.leaderboards})`,
   `- [Scoring methodology](${sitePath("scoring/", site.basePath)})`,
   `- [Repository policies](${sitePath("about/", site.basePath)})`,
   "",

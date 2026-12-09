@@ -37,9 +37,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The latest project commit only updates upstream Paper from December 2025. No subsequent project release or maintenance work was found in the current repository.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "craftbukkit",
+  "name": "CraftBukkit",
+  "aliases": [
+    "Bukkit server"
+  ],
+  "summary": "The Bukkit plugin server implementation that SpigotMC BuildTools compiles alongside Spigot.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "vanilla-based",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "plugin-platform"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "CraftBukkit is a distinct runnable Bukkit-compatible server artifact with an official build path documented by SpigotMC, even though source and patch management share its BuildTools pipeline.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "The official SpigotMC BuildTools documentation still describes compiling CraftBukkit and provides the current build path. CraftBukkit is excluded from GitHub-only metric cohorts because its source is not hosted in a public GitHub repository.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "craftbukkit-buildtools",
+      "craftbukkit-docs"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://www.spigotmc.org/wiki/buildtools/",
+      "sourceId": "craftbukkit-buildtools"
+    },
+    "docs": {
+      "url": "https://www.spigotmc.org/wiki/spigot-installation/",
+      "sourceId": "craftbukkit-docs"
+    },
+    "downloads": {
+      "url": "https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar",
+      "sourceId": "craftbukkit-buildtools"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "craftbukkit-buildtools",
+      "url": "https://www.spigotmc.org/wiki/buildtools/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "BuildTools is the official SpigotMC path for building CraftBukkit, Spigot, and the Spigot API.",
+        "The documentation says CraftBukkit is compiled with the --compile craftbukkit option for Minecraft 1.14 and newer."
+      ]
+    },
+    {
+      "id": "craftbukkit-docs",
+      "url": "https://www.spigotmc.org/wiki/spigot-installation/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official installation guide describes CraftBukkit and Spigot as separate server JARs; it identifies Spigot as a fork of CraftBukkit."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

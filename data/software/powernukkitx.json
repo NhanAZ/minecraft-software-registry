@@ -2,44 +2,104 @@
   "schemaVersion": "1.0.0",
   "id": "powernukkitx",
   "name": "PowerNukkitX",
-  "aliases": ["PNX"],
+  "aliases": [
+    "PNX"
+  ],
   "summary": "An open-source Bedrock Edition server implementation written in Java with plugin support.",
-  "editions": ["bedrock"],
+  "editions": [
+    "bedrock"
+  ],
   "primaryEdition": "bedrock",
-  "categories": ["server-software"],
+  "categories": [
+    "server-software"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "unknown",
-  "deliveryTypes": ["server"],
-  "languages": ["Java"],
-  "tags": ["plugins", "nukkit"],
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "plugins",
+    "nukkit"
+  ],
   "sourceAvailability": "open-source",
-  "license": {"expression": "LGPL-3.0", "sourceIds": ["powernukkitx-repository"]},
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "powernukkitx-repository"
+    ]
+  },
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "PowerNukkitX has a public repository, documented setup, and a distinct Java-based Bedrock server implementation.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "medium",
+    "reason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["powernukkitx-repository"],
+    "sourceIds": [
+      "powernukkitx-repository",
+      "powernukkitx-wiki-status"
+    ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-09",
+        "event": "status-changed",
+        "reason": "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row.",
+        "sourceIds": [
+          "powernukkitx-wiki-status"
+        ]
+      }
+    ]
   },
   "links": {
-    "repositories": [{"url": "https://github.com/PowerNukkitX/PowerNukkitX", "role": "primary", "sourceId": "powernukkitx-repository"}]
+    "repositories": [
+      {
+        "url": "https://github.com/PowerNukkitX/PowerNukkitX",
+        "role": "primary",
+        "sourceId": "powernukkitx-repository"
+      }
+    ]
   },
   "relationships": [],
   "sources": [
-    {"id": "powernukkitx-repository", "url": "https://github.com/PowerNukkitX/PowerNukkitX", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes PowerNukkitX as Minecraft Bedrock Edition server software written in Java.", "The project describes plugin support and documents a getting-started path.", "The repository identifies the project license as LGPL-3.0."]}
+    {
+      "id": "powernukkitx-repository",
+      "url": "https://github.com/PowerNukkitX/PowerNukkitX",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes PowerNukkitX as Minecraft Bedrock Edition server software written in Java.",
+        "The project describes plugin support and documents a getting-started path.",
+        "The repository identifies the project license as LGPL-3.0."
+      ]
+    },
+    {
+      "id": "powernukkitx-wiki-status",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists PowerNukkitX in its Active software section."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

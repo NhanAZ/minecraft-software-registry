@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bdsx",
+  "name": "BDSX",
+  "aliases": [],
+  "summary": "A Node.js extension framework that modifies Mojang’s Bedrock Dedicated Server.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "BDSX is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "bdsx-repository",
+      "bdsx-wiki-review",
+      "bdsx-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/bdsx/bdsx",
+        "role": "primary",
+        "sourceId": "bdsx-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "bdsx-repository",
+      "url": "https://github.com/bdsx/bdsx",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Minecraft, Bedrock Dedicated Server mod with node.js"
+      ]
+    },
+    {
+      "id": "bdsx-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists BDSX under its discontinued software section."
+      ]
+    },
+    {
+      "id": "bdsx-readme",
+      "url": "https://github.com/bdsx/bdsx/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "bdsx-repository"
+    ]
+  }
+}

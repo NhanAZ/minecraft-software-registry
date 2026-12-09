@@ -41,9 +41,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "Current repository commits remain visible, though the latest published release is older. No maintainer end-of-support notice was found.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spongeforge",
+  "name": "SpongeForge",
+  "aliases": [],
+  "summary": "A historical Forge mod that implemented the SpongeAPI for modded Java servers.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software",
+    "server-extension"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "server",
+    "extension"
+  ],
+  "languages": [
+    "Java",
+    "Kotlin"
+  ],
+  "tags": [
+    "historical",
+    "forge",
+    "spongeapi"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "SpongeForge is an independently identifiable server integration with its own releases and documented migration to the current Sponge repository.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The maintainers call this repository obsolete and state that modern 1.16+ development continues in the Sponge repository. The repository was archived in 2024, but that archive date is not treated as the project discontinuation date.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "spongeforge-repository",
+      "spongeforge-releases"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://www.spongepowered.org/",
+      "sourceId": "spongeforge-repository"
+    },
+    "docs": {
+      "url": "https://docs.spongepowered.org/",
+      "sourceId": "spongeforge-repository"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/SpongePowered/SpongeForge",
+        "role": "primary",
+        "sourceId": "spongeforge-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "successor-of",
+      "target": {
+        "url": "https://github.com/SpongePowered/Sponge"
+      },
+      "sourceIds": [
+        "spongeforge-repository"
+      ],
+      "differenceSummary": "The archived Forge-specific repository directs modern 1.16+ development to Sponge's current repository."
+    }
+  ],
+  "sources": [
+    {
+      "id": "spongeforge-repository",
+      "url": "https://github.com/SpongePowered/SpongeForge",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "SpongeForge is a Forge implementation of the SpongeAPI.",
+        "The README calls the repository obsolete and says modern 1.16+ development continues in the Sponge repository.",
+        "The repository was archived on 2024-02-27 and uses the MIT license."
+      ]
+    },
+    {
+      "id": "spongeforge-releases",
+      "url": "https://github.com/SpongePowered/SpongeForge/releases",
+      "type": "release",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The release history includes the final SpongeForge release line for Minecraft 1.12.2."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "spongeforge-repository",
+      "spongeforge-releases"
+    ]
+  },
+  "compatibility": {
+    "minecraftVersions": [
+      "1.12.2"
+    ]
+  }
+}

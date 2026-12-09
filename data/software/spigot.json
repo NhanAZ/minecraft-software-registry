@@ -35,9 +35,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "The official Spigot site and BuildTools documentation remain available and current. The project has no public GitHub repository for comparable repository metrics.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
@@ -63,7 +63,18 @@
       "sourceId": "spigot-primary"
     }
   },
-  "relationships": [],
+  "relationships": [
+    {
+      "type": "derived-from",
+      "target": {
+        "softwareId": "craftbukkit"
+      },
+      "sourceIds": [
+        "spigot-buildtools"
+      ],
+      "differenceSummary": "Spigot's official installation documentation describes it as a CraftBukkit fork with additional optimizations and features."
+    }
+  ],
   "sources": [
     {
       "id": "spigot-primary",

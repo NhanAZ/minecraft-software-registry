@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "podrum",
+  "name": "Podrum",
+  "aliases": [
+    "PodrumLegacy"
+  ],
+  "summary": "A Bedrock server project that moved from a Python prototype to a C implementation.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "C"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "alpha",
+  "listing": {
+    "level": "watchlist",
+    "reason": "Podrum is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "podrum-repository",
+      "podrum-wiki-review",
+      "podrum-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/Podrum/Podrum",
+        "role": "primary",
+        "sourceId": "podrum-repository"
+      },
+      {
+        "url": "https://github.com/Podrum/PodrumLegacy",
+        "role": "archive",
+        "sourceId": "podrum-move-podrumlegacy"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "podrum-repository",
+      "url": "https://github.com/Podrum/Podrum",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A Bedrock server project that moved from a Python prototype to a C implementation."
+      ]
+    },
+    {
+      "id": "podrum-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Podrum under its discontinued software section."
+      ]
+    },
+    {
+      "id": "podrum-readme",
+      "url": "https://github.com/Podrum/Podrum/blob/main/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "podrum-move-podrumlegacy",
+      "url": "https://github.com/Podrum/PodrumLegacy",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    },
+    {
+      "id": "podrum-move-podrum",
+      "url": "https://github.com/Podrum/Podrum",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-2.0",
+    "sourceIds": [
+      "podrum-repository"
+    ]
+  }
+}

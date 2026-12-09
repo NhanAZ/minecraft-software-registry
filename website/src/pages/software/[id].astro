@@ -17,9 +17,15 @@ const metricValues = snapshot.records[record.id] ?? {};
 const repository = (record.links.repositories ?? []).find((item: any) => item.role === "primary");
 const displayMetric = (key: string, format: (value: any) => string = (value) => String(value)) => {
   const metric = metricValues[key];
-  return metric?.status === "ok" && metric.value !== null ? format(metric.value) : "Not observed";
+  if (metric?.status === "ok" && metric.value !== null) return format(metric.value);
+  if (metric?.status === "not-applicable") return "Not applicable";
+  if (metric?.status === "stale") return "Stale observation";
+  if (metric?.status === "error") return "Collection error";
+  return "Not observed";
 };
 const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value);
+const metricObserved = (key: string) => displayDate(metricValues[key]?.observedAt);
+const metricMethod = (key: string) => [metricValues[key]?.method, metricValues[key]?.reason].filter(Boolean).join(" ") || "No observation collected.";
 ---
 
 <SiteLayout title={record.name} description={record.summary}>
@@ -69,10 +75,23 @@ const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value
             <caption class="visually-hidden">Observed metrics with source, status, and observation date.</caption>
             <thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Observed</th><th scope="col">Method</th></tr></thead>
             <tbody>
-              <tr><th scope="row">GitHub stars</th><td>{displayMetric("githubStars", numberFormat)}</td><td>{displayDate(metricValues.githubStars?.observedAt)}</td><td>{metricValues.githubStars?.method ?? "No observation"}</td></tr>
-              <tr><th scope="row">GitHub forks</th><td>{displayMetric("githubForks", numberFormat)}</td><td>{displayDate(metricValues.githubForks?.observedAt)}</td><td>{metricValues.githubForks?.method ?? "No observation"}</td></tr>
-              <tr><th scope="row">Latest release</th><td>{displayMetric("latestReleaseTag")}</td><td>{displayDate(metricValues.latestReleaseTag?.observedAt)}</td><td>{metricValues.latestReleaseTag?.method ?? "No observation"}</td></tr>
-              <tr><th scope="row">Repository push time</th><td>{displayMetric("repoPushedAt", displayDate)}</td><td>{displayDate(metricValues.repoPushedAt?.observedAt)}</td><td>Limited proxy only. Not treated as meaningful activity.</td></tr>
+              <tr><th scope="row">GitHub stars</th><td>{displayMetric("githubStars", numberFormat)}</td><td>{metricObserved("githubStars")}</td><td>{metricMethod("githubStars")}</td></tr>
+              <tr><th scope="row">GitHub forks</th><td>{displayMetric("githubForks", numberFormat)}</td><td>{metricObserved("githubForks")}</td><td>{metricMethod("githubForks")}</td></tr>
+              <tr><th scope="row">Subscribers</th><td>{displayMetric("githubSubscribers", numberFormat)}</td><td>{metricObserved("githubSubscribers")}</td><td>{metricMethod("githubSubscribers")}</td></tr>
+              <tr><th scope="row">Open issues</th><td>{displayMetric("githubOpenIssues", numberFormat)}</td><td>{metricObserved("githubOpenIssues")}</td><td>{metricMethod("githubOpenIssues")}</td></tr>
+              <tr><th scope="row">Open pull requests</th><td>{displayMetric("githubOpenPullRequests", numberFormat)}</td><td>{metricObserved("githubOpenPullRequests")}</td><td>{metricMethod("githubOpenPullRequests")}</td></tr>
+              <tr><th scope="row">Published releases</th><td>{displayMetric("releaseCount", numberFormat)}</td><td>{metricObserved("releaseCount")}</td><td>{metricMethod("releaseCount")}</td></tr>
+              <tr><th scope="row">Latest release</th><td>{displayMetric("latestReleaseTag")}</td><td>{metricObserved("latestReleaseTag")}</td><td>{metricMethod("latestReleaseTag")}</td></tr>
+              <tr><th scope="row">Latest release date</th><td>{displayMetric("latestReleasePublishedAt", displayDate)}</td><td>{metricObserved("latestReleasePublishedAt")}</td><td>{metricMethod("latestReleasePublishedAt")}</td></tr>
+              <tr><th scope="row">Latest release downloads</th><td>{displayMetric("latestReleaseDownloads", numberFormat)}</td><td>{metricObserved("latestReleaseDownloads")}</td><td>{metricMethod("latestReleaseDownloads")}</td></tr>
+              <tr><th scope="row">Primary repository age</th><td>{displayMetric("repoCreatedAt", displayDate)}</td><td>{metricObserved("repoCreatedAt")}</td><td>{metricMethod("repoCreatedAt")}</td></tr>
+              <tr><th scope="row">Latest named human commit age</th><td>{displayMetric("activityAgeDays", (days) => `${days} days`)}</td><td>{metricObserved("activityAgeDays")}</td><td>{metricMethod("activityAgeDays")}</td></tr>
+              <tr><th scope="row">Default branch commits in last 90 days</th><td>{displayMetric("commitsLast90Days", numberFormat)}</td><td>{metricObserved("commitsLast90Days")}</td><td>{metricMethod("commitsLast90Days")}</td></tr>
+              <tr><th scope="row">Named contributors in last 90 days</th><td>{displayMetric("contributorsLast90Days", numberFormat)}</td><td>{metricObserved("contributorsLast90Days")}</td><td>{metricMethod("contributorsLast90Days")}</td></tr>
+              <tr><th scope="row">Lifetime contributors</th><td>{displayMetric("contributorCount", numberFormat)}</td><td>{metricObserved("contributorCount")}</td><td>{metricMethod("contributorCount")}</td></tr>
+              <tr><th scope="row">Repository archived</th><td>{displayMetric("repoArchived", (value) => value ? "Yes" : "No")}</td><td>{metricObserved("repoArchived")}</td><td>{metricMethod("repoArchived")}</td></tr>
+              <tr><th scope="row">Repository is a fork</th><td>{displayMetric("repoIsFork", (value) => value ? "Yes" : "No")}</td><td>{metricObserved("repoIsFork")}</td><td>{metricMethod("repoIsFork")}</td></tr>
+              <tr><th scope="row">Repository push time</th><td>{displayMetric("repoPushedAt", displayDate)}</td><td>{metricObserved("repoPushedAt")}</td><td>{metricMethod("repoPushedAt")}</td></tr>
             </tbody>
           </table></ore-table>
         </section>
@@ -80,7 +99,7 @@ const numberFormat = (value: number) => new Intl.NumberFormat("en").format(value
         <section class="detail-section" aria-labelledby="score-title">
           <h2 id="score-title">Basic activity score</h2>
           <p class="quiet-meta">Profile {score.profile}, methodology {score.methodologyVersion}, as of {displayDate(score.asOf)}.</p>
-          {score.status === "ranked" ? <div class="score-range"><strong>{score.score.toFixed(1)} / 100</strong><p>Complete score. {score.rankEligible ? "Eligible for a category and edition cohort." : score.rankReason}</p></div> : <div class="score-range"><strong>Score withheld</strong><p>{Math.round(score.coverage * 100)} percent input coverage. {score.rankReason}</p></div>}
+          {score.rankEligible ? <div class="score-range"><strong>{score.score.toFixed(1)} / 100</strong><p>{readable(score.status)} score with {Math.round(score.coverage * 100)} percent metric coverage. {score.rankReason}</p></div> : <div class="score-range"><strong>Score withheld</strong><p>{Math.round(score.coverage * 100)} percent input coverage. {score.rankReason}</p></div>}
           <div class="score-bars">
             {score.components.map((component: any) => <div class="score-row">
               <span>{readable(component.id)} <small>({component.weight} points)</small></span>

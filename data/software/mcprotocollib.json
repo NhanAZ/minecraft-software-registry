@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mcprotocollib",
+  "name": "MCProtocolLib",
+  "aliases": [],
+  "summary": "A library for communication with a Minecraft client/server.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "protocol-library"
+  ],
+  "primaryCategory": "protocol-library",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "MCProtocolLib is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "mcprotocollib-repository",
+      "mcprotocollib-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/GeyserMC/MCProtocolLib",
+        "role": "primary",
+        "sourceId": "mcprotocollib-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "mcprotocollib-repository",
+      "url": "https://github.com/GeyserMC/MCProtocolLib",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies MCProtocolLib and provides source and project history."
+      ]
+    },
+    {
+      "id": "mcprotocollib-readme",
+      "url": "https://github.com/GeyserMC/MCProtocolLib/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "mcprotocollib-repository"
+    ]
+  }
+}

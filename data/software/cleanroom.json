@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cleanroom",
+  "name": "Cleanroom",
+  "aliases": [
+    "Cleanroom Loader"
+  ],
+  "summary": "A modernized Minecraft 1.12.2 mod loader ecosystem continued from Forge, with a current installer and server distribution.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "mod-loader",
+    "general-library"
+  ],
+  "primaryCategory": "mod-loader",
+  "implementationBase": "hybrid",
+  "deliveryTypes": [
+    "loader",
+    "server",
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "forge-compatible",
+    "historical-game-version"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Cleanroom has a current release path, a distinct Forge continuation, and documented client, server, and mod development workflows.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The official repository publishes ongoing releases and current development documentation. Its current game compatibility is intentionally limited to Minecraft 1.12.2; that version range does not mean development is stopped.",
+    "lastMeaningfulActivity": "2026-12-07",
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "cleanroom-repository",
+      "cleanroom-site"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://cleanroommc.com/",
+      "sourceId": "cleanroom-site"
+    },
+    "docs": {
+      "url": "https://cleanroommc.com/wiki/",
+      "sourceId": "cleanroom-site"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/CleanroomMC/Cleanroom",
+        "role": "primary",
+        "sourceId": "cleanroom-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "derived-from",
+      "target": {
+        "softwareId": "minecraft-forge"
+      },
+      "sourceIds": [
+        "cleanroom-repository"
+      ],
+      "differenceSummary": "The project describes itself as a continuation of Forge that now includes its own loader, APIs, toolchain, and modernization work for Minecraft 1.12.2."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cleanroom-repository",
+      "url": "https://github.com/CleanroomMC/Cleanroom",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README describes Cleanroom as an ecosystem for Minecraft 1.12.2 built on a continuation of MinecraftForge.",
+        "The README documents current releases, a server runtime, client installation, and mod development.",
+        "The README states that Cleanroom has evolved beyond a simple Forge fork and adds modern Java and rendering support."
+      ]
+    },
+    {
+      "id": "cleanroom-site",
+      "url": "https://cleanroommc.com/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official site publishes Cleanroom downloads and documentation for its Minecraft 1.12.2 loader ecosystem."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "compatibility": {
+    "minecraftVersions": [
+      "1.12.2"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pufferpanel",
+  "name": "PufferPanel",
+  "aliases": [],
+  "summary": "PufferPanel is an open source game server management panel, designed for both small networks and personal use",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "management-panel"
+  ],
+  "primaryCategory": "management-panel",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "PufferPanel is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "pufferpanel-repository",
+      "pufferpanel-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/pufferpanel/pufferpanel",
+        "role": "primary",
+        "sourceId": "pufferpanel-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "pufferpanel-repository",
+      "url": "https://github.com/pufferpanel/pufferpanel",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies PufferPanel and provides source and project history."
+      ]
+    },
+    {
+      "id": "pufferpanel-readme",
+      "url": "https://github.com/pufferpanel/pufferpanel/blob/v3/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "pufferpanel-repository"
+    ]
+  }
+}

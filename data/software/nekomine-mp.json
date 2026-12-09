@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nekomine-mp",
+  "name": "NekoMine-MP",
+  "aliases": [],
+  "summary": "A PocketMine-derived server with additional command and block work.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "NekoMine-MP is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "nekomine-mp-repository",
+      "nekomine-mp-wiki-review",
+      "nekomine-mp-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/Nekiechan/NekoMine-MP",
+        "role": "primary",
+        "sourceId": "nekomine-mp-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "nekomine-mp-repository",
+      "url": "https://github.com/Nekiechan/NekoMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "NekoMine-MP is a server software for Minecraft Pocket Edition in PHP. NekoMine-MP is a fork of PocketMine (PMMP) and Tesseract as well as ClearSky! NekoMine-MP is a project im working on with creative new commands and new BLOCKS! https://pmmp.io"
+      ]
+    },
+    {
+      "id": "nekomine-mp-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists NekoMine-MP under its discontinued software section."
+      ]
+    },
+    {
+      "id": "nekomine-mp-readme",
+      "url": "https://github.com/Nekiechan/NekoMine-MP/blob/32-Support/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "nekomine-mp-repository"
+    ]
+  }
+}

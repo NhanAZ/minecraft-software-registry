@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gate-proxy",
+  "name": "Gate",
+  "aliases": [],
+  "summary": "Build efficient Bedrock & Java Minecraft networks with multi-version support. Powers global Connect network at production scale. Runs with 10MB.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "proxy"
+  ],
+  "primaryCategory": "proxy",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "proxy"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Gate is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "gate-proxy-repository",
+      "gate-proxy-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/minekube/gate",
+        "role": "primary",
+        "sourceId": "gate-proxy-repository"
+      }
+    ],
+    "website": {
+      "url": "https://gate.minekube.com/",
+      "sourceId": "gate-proxy-readme"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "gate-proxy-repository",
+      "url": "https://github.com/minekube/gate",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies Gate and provides source and project history."
+      ]
+    },
+    {
+      "id": "gate-proxy-readme",
+      "url": "https://github.com/minekube/gate/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "gate-proxy-repository"
+    ]
+  }
+}

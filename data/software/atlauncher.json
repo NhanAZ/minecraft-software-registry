@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "atlauncher",
+  "name": "ATLauncher",
+  "aliases": [],
+  "summary": "ATLauncher is a Launcher for Minecraft which integrates multiple different ModPacks to allow you to download and install ModPacks easily and quickly.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "launcher"
+  ],
+  "primaryCategory": "launcher",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "ATLauncher is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "atlauncher-repository",
+      "atlauncher-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/ATLauncher/ATLauncher",
+        "role": "primary",
+        "sourceId": "atlauncher-repository"
+      }
+    ],
+    "website": {
+      "url": "https://atlauncher.com/",
+      "sourceId": "atlauncher-readme"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "atlauncher-repository",
+      "url": "https://github.com/ATLauncher/ATLauncher",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies ATLauncher and provides source and project history."
+      ]
+    },
+    {
+      "id": "atlauncher-readme",
+      "url": "https://github.com/ATLauncher/ATLauncher/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "atlauncher-repository"
+    ]
+  }
+}

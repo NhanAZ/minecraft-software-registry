@@ -20,7 +20,7 @@
     "Java"
   ],
   "tags": [],
-  "sourceAvailability": "source-available",
+  "sourceAvailability": "open-source",
   "maturity": "unknown",
   "listing": {
     "level": "variant",
@@ -37,9 +37,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "maintained",
+    "confidence": "medium",
+    "reason": "Bedrock Wiki lists the project as active and recent repository development is visible, though no meaningful release within the last 30 days was confirmed.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
@@ -47,10 +47,20 @@
     "sourceIds": [
       "lumi-primary",
       "lumi-docs",
-      "lumi-downloads"
+      "lumi-downloads",
+      "lumi-wiki-status"
     ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-09",
+        "event": "status-changed",
+        "reason": "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row.",
+        "sourceIds": [
+          "lumi-wiki-status"
+        ]
+      }
+    ]
   },
   "links": {
     "docs": {
@@ -109,8 +119,23 @@
         "The project download site publishes runnable Lumi server JAR builds."
       ],
       "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "lumi-wiki-status",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Lumi in its Active software section."
+      ]
     }
   ],
   "addedAt": "2026-12-09",
-  "lastReviewedAt": "2026-12-09"
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "lumi-primary"
+    ]
+  }
 }

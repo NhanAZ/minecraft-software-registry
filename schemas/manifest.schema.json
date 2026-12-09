@@ -61,7 +61,7 @@
         "endpoints": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["manifest", "index", "searchIndex", "software", "metrics", "rankings", "statistics", "reviewCandidates", "schemas", "repositoryUrl"],
+          "required": ["manifest", "index", "searchIndex", "software", "metrics", "rankings", "leaderboards", "statistics", "reviewCandidates", "schemas", "repositoryUrl"],
           "properties": {
             "manifest": {"type": "string"},
             "index": {"type": "string"},
@@ -69,6 +69,7 @@
             "software": {"type": "string"},
             "metrics": {"type": "string"},
             "rankings": {"type": "string"},
+            "leaderboards": {"type": "string"},
             "statistics": {"type": "string"},
             "reviewCandidates": {"type": "string"},
             "schemas": {"type": "object", "additionalProperties": {"type": "string"}},

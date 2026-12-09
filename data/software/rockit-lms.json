@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rockit-lms",
+  "name": "Rockit LMS",
+  "aliases": [],
+  "summary": "A planned Go server implementation for Minecraft Pocket Edition.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Go"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "alpha",
+  "listing": {
+    "level": "watchlist",
+    "reason": "Rockit LMS is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "rockit-lms-repository",
+      "rockit-lms-wiki-review",
+      "rockit-lms-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/cr0sh/Rockit-LMS",
+        "role": "primary",
+        "sourceId": "rockit-lms-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "rockit-lms-repository",
+      "url": "https://github.com/cr0sh/Rockit-LMS",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Lightweight MC:PE server - This project is no more maintained."
+      ]
+    },
+    {
+      "id": "rockit-lms-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Rockit-LMS under its discontinued software section."
+      ]
+    },
+    {
+      "id": "rockit-lms-readme",
+      "url": "https://github.com/cr0sh/Rockit-LMS/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

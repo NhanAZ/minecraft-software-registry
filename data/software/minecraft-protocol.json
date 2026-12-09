@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "minecraft-protocol",
+  "name": "minecraft-protocol",
+  "aliases": [],
+  "summary": "Parse and serialize minecraft packets, plus authentication and encryption.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "protocol-library"
+  ],
+  "primaryCategory": "protocol-library",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "library"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "minecraft-protocol is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "minecraft-protocol-repository",
+      "minecraft-protocol-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/PrismarineJS/node-minecraft-protocol",
+        "role": "primary",
+        "sourceId": "minecraft-protocol-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "minecraft-protocol-repository",
+      "url": "https://github.com/PrismarineJS/node-minecraft-protocol",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies minecraft-protocol and provides source and project history."
+      ]
+    },
+    {
+      "id": "minecraft-protocol-readme",
+      "url": "https://github.com/PrismarineJS/node-minecraft-protocol/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "BSD-3-Clause",
+    "sourceIds": [
+      "minecraft-protocol-repository"
+    ]
+  }
+}

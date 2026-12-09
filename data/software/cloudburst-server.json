@@ -22,7 +22,7 @@
     "Java"
   ],
   "tags": [],
-  "sourceAvailability": "source-available",
+  "sourceAvailability": "open-source",
   "maturity": "unknown",
   "listing": {
     "level": "variant",
@@ -39,18 +39,28 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "medium",
+    "reason": "Bedrock Wiki lists the project as active and its public repository shows recent development or releases. Lifecycle applies to this project, not its upstream or forks.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
     "sourceIds": [
-      "cloudburst-server-primary"
+      "cloudburst-server-primary",
+      "cloudburst-server-wiki-status"
     ],
     "reviewedAt": "2026-12-09",
-    "history": []
+    "history": [
+      {
+        "date": "2026-12-09",
+        "event": "status-changed",
+        "reason": "Lifecycle reviewed against current repository evidence and the Bedrock Wiki source row.",
+        "sourceIds": [
+          "cloudburst-server-wiki-status"
+        ]
+      }
+    ]
   },
   "links": {
     "website": {
@@ -88,8 +98,23 @@
         "The repository identifies Cloudburst Server as originally forked from Cloudburst Nukkit.",
         "The README documents building and running the server JAR."
       ]
+    },
+    {
+      "id": "cloudburst-server-wiki-status",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists Cloudburst in its Active software section."
+      ]
     }
   ],
   "addedAt": "2026-12-09",
-  "lastReviewedAt": "2026-12-09"
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "cloudburst-server-primary"
+    ]
+  }
 }

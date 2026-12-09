@@ -4,53 +4,119 @@
   "name": "Paper",
   "aliases": [],
   "summary": "A Java Edition server implementation focused on correcting gameplay inconsistencies and improving server performance.",
-  "editions": ["java"],
+  "editions": [
+    "java"
+  ],
   "primaryEdition": "java",
-  "categories": ["server-software"],
+  "categories": [
+    "server-software"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "unknown",
-  "deliveryTypes": ["server"],
-  "languages": ["Java"],
-  "tags": ["server", "plugins"],
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "server",
+    "plugins"
+  ],
   "sourceAvailability": "open-source",
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "Paper has a public primary repository, official downloads, and documented server setup. Its distinct implementation is useful alongside its documented Spigot upstream relationship.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "FRK-001", "FRK-004"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "FRK-001",
+      "FRK-004"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "Paper has current project commits and official downloads for current Minecraft Java versions.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["paper-repository", "paper-docs"],
+    "sourceIds": [
+      "paper-repository",
+      "paper-docs"
+    ],
     "reviewedAt": "2026-12-09",
     "history": []
   },
   "links": {
-    "website": {"url": "https://papermc.io/software/paper", "sourceId": "paper-repository"},
-    "repositories": [{"url": "https://github.com/PaperMC/Paper", "role": "primary", "sourceId": "paper-repository"}],
-    "docs": {"url": "https://docs.papermc.io/paper/", "sourceId": "paper-docs"},
-    "downloads": {"url": "https://papermc.io/software/paper", "sourceId": "paper-repository"}
+    "website": {
+      "url": "https://papermc.io/software/paper",
+      "sourceId": "paper-repository"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/PaperMC/Paper",
+        "role": "primary",
+        "sourceId": "paper-repository"
+      }
+    ],
+    "docs": {
+      "url": "https://docs.papermc.io/paper/",
+      "sourceId": "paper-docs"
+    },
+    "downloads": {
+      "url": "https://papermc.io/software/paper",
+      "sourceId": "paper-repository"
+    }
   },
   "relationships": [
     {
       "type": "fork-of",
-      "target": {"url": "https://www.spigotmc.org/"},
-      "sourceIds": ["paper-history"],
+      "target": {
+        "url": "https://www.spigotmc.org/"
+      },
+      "sourceIds": [
+        "paper-history"
+      ],
       "differenceSummary": "A PaperMC issue describes Paper as a Spigot fork. Paper's official project description and documentation identify its own gameplay fixes and server distribution."
     }
   ],
   "sources": [
-    {"id": "paper-repository", "url": "https://github.com/PaperMC/Paper", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes Paper as Minecraft server software.", "The repository links to the PaperMC project and downloads site.", "The repository is publicly accessible."]},
-    {"id": "paper-docs", "url": "https://docs.papermc.io/paper/getting-started/", "type": "official-docs", "checkedAt": "2026-12-09", "claims": ["Paper provides runnable server JARs through its official downloads page.", "The getting-started guide describes migration from Vanilla, CraftBukkit, and Spigot."]},
-    {"id": "paper-history", "url": "https://github.com/PaperMC/Paper/issues/5785", "type": "historical", "checkedAt": "2026-12-09", "claims": ["A PaperMC issue describes Paper as a fork of Spigot."]}
+    {
+      "id": "paper-repository",
+      "url": "https://github.com/PaperMC/Paper",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes Paper as Minecraft server software.",
+        "The repository links to the PaperMC project and downloads site.",
+        "The repository is publicly accessible."
+      ]
+    },
+    {
+      "id": "paper-docs",
+      "url": "https://docs.papermc.io/paper/getting-started/",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Paper provides runnable server JARs through its official downloads page.",
+        "The getting-started guide describes migration from Vanilla, CraftBukkit, and Spigot."
+      ]
+    },
+    {
+      "id": "paper-history",
+      "url": "https://github.com/PaperMC/Paper/issues/5785",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A PaperMC issue describes Paper as a fork of Spigot."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

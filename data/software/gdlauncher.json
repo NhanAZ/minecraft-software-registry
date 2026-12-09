@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gdlauncher",
+  "name": "GDLauncher Legacy",
+  "aliases": [],
+  "summary": "[ARCHIVED - CHECK OUT THE NEW GDLAUNCHER CARBON] GDLauncher is a simple, yet powerful Minecraft custom launcher with a strong focus on the user experience",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "launcher"
+  ],
+  "primaryCategory": "launcher",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "JavaScript"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "GDLauncher Legacy is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "medium",
+    "reason": "The README states that this project is no longer active and identifies a replacement or successor.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "gdlauncher-repository",
+      "gdlauncher-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/gorilla-devs/GDLauncher",
+        "role": "primary",
+        "sourceId": "gdlauncher-repository"
+      }
+    ],
+    "website": {
+      "url": "https://gdlauncher.com/",
+      "sourceId": "gdlauncher-readme"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "gdlauncher-repository",
+      "url": "https://github.com/gorilla-devs/GDLauncher",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies GDLauncher Legacy and provides source and project history."
+      ]
+    },
+    {
+      "id": "gdlauncher-readme",
+      "url": "https://github.com/gorilla-devs/GDLauncher/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "gdlauncher-repository"
+    ]
+  }
+}

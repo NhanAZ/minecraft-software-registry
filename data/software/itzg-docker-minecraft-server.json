@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "itzg-docker-minecraft-server",
+  "name": "Docker Minecraft Server",
+  "aliases": [],
+  "summary": "Docker image that provides a Minecraft Server for Java Edition that automatically installs/upgrades versions, modloaders, modpacks and more at startup",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "developer-tool"
+  ],
+  "primaryCategory": "developer-tool",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "tool"
+  ],
+  "languages": [
+    "Shell"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Docker Minecraft Server is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The repository has recent project activity and current releases or documentation for its Minecraft-specific role.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "itzg-docker-minecraft-server-repository",
+      "itzg-docker-minecraft-server-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/itzg/docker-minecraft-server",
+        "role": "primary",
+        "sourceId": "itzg-docker-minecraft-server-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "itzg-docker-minecraft-server-repository",
+      "url": "https://github.com/itzg/docker-minecraft-server",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The public repository identifies Docker Minecraft Server and provides source and project history."
+      ]
+    },
+    {
+      "id": "itzg-docker-minecraft-server-readme",
+      "url": "https://github.com/itzg/docker-minecraft-server/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README describes the software purpose and its Minecraft-specific role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "Apache-2.0",
+    "sourceIds": [
+      "itzg-docker-minecraft-server-repository"
+    ]
+  }
+}

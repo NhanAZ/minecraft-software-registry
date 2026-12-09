@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dragonproxy",
+  "name": "DragonProxy",
+  "aliases": [
+    "Dragonet-Legacy",
+    "Dragonet"
+  ],
+  "summary": "A historical protocol proxy that let Bedrock clients join Java Edition servers.",
+  "editions": [
+    "bedrock",
+    "java",
+    "multi-edition"
+  ],
+  "primaryEdition": "multi-edition",
+  "categories": [
+    "proxy",
+    "protocol-bridge"
+  ],
+  "primaryCategory": "protocol-bridge",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "proxy",
+    "bridge"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "bedrock",
+    "java",
+    "historical",
+    "protocol-bridge"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "DragonProxy is a distinct historical cross-edition proxy with a public release history and an explicit maintainer hand-off from Dragonet.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "discontinued",
+    "confidence": "high",
+    "reason": "The Dragonet maintainer explicitly marked the project discontinued and recommended DragonProxy. The DragonProxy repository is archived and its releases document support for Bedrock 1.5-era clients.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "dragonproxy-readme",
+      "dragonproxy-releases"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/DragonetMC/DragonProxy",
+        "role": "primary",
+        "sourceId": "dragonproxy-repository"
+      },
+      {
+        "url": "https://github.com/DragonetMC/Dragonet-Legacy",
+        "role": "archive",
+        "sourceId": "dragonproxy-readme"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "dragonproxy-repository",
+      "url": "https://github.com/DragonetMC/DragonProxy",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project repository documents a proxy between Bedrock clients and Java servers.",
+        "The repository is archived."
+      ]
+    },
+    {
+      "id": "dragonproxy-readme",
+      "url": "https://github.com/DragonetMC/Dragonet-Legacy",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The maintainer says Dragonet was discontinued and recommends DragonProxy."
+      ]
+    },
+    {
+      "id": "dragonproxy-releases",
+      "url": "https://github.com/DragonetMC/DragonProxy/releases",
+      "type": "release",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The release history documents compatibility with Bedrock 1.5-era clients."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

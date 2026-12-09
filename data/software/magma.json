@@ -36,9 +36,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The repository has no recent human development within 180 days and no current supported-release evidence. No maintainer announcement of discontinuation was found.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "unknown",

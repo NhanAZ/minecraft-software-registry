@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "liteloader",
+  "name": "LiteLoader",
+  "aliases": [],
+  "summary": "A lightweight client-side Minecraft mod loader for mods that do not modify game mechanics, compatible with Forge and FML.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "mod-loader"
+  ],
+  "primaryCategory": "mod-loader",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "loader"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "client-side"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "The official LiteLoader site publishes installers and version-specific downloads, and the original developer documents its compatibility and source-use terms.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The official download page lists releases only through Minecraft 1.12.2 and retains the historical 1.5.2-1.12.2 download catalog. No official end-of-life announcement was found, so the project is listed as dormant rather than discontinued.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "unknown",
+    "sourceIds": [
+      "liteloader-site",
+      "liteloader-forum"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://www.liteloader.com/",
+      "sourceId": "liteloader-site"
+    },
+    "docs": {
+      "url": "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1290155-liteloader",
+      "sourceId": "liteloader-forum"
+    }
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "liteloader-site",
+      "url": "https://www.liteloader.com/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official site describes LiteLoader as a lightweight loader for client-side mods that do not modify game mechanics.",
+        "The official download catalog lists Minecraft versions through 1.12.2 and links historical installer builds."
+      ]
+    },
+    {
+      "id": "liteloader-forum",
+      "url": "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1290155-liteloader",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The original developer says source code may be used to research LiteLoader internals but modified versions may not be redistributed.",
+        "The maintainer identifies the developer repository as a self-hosted GitLab site."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "compatibility": {
+    "minecraftVersions": [
+      "1.5.2",
+      "1.6.2",
+      "1.6.4",
+      "1.7.2",
+      "1.7.10",
+      "1.8.0",
+      "1.8.9",
+      "1.9.0",
+      "1.9.4",
+      "1.10",
+      "1.10.2",
+      "1.11",
+      "1.11.2",
+      "1.12",
+      "1.12.1",
+      "1.12.2"
+    ]
+  }
+}

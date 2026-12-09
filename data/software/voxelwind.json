@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "voxelwind",
+  "name": "Voxelwind",
+  "aliases": [],
+  "summary": "An unfinished Java Bedrock server project that aimed for a Java-first API.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "alpha",
+  "listing": {
+    "level": "watchlist",
+    "reason": "Voxelwind is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "voxelwind-repository",
+      "voxelwind-wiki-review",
+      "voxelwind-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/voxelwind/voxelwind",
+        "role": "primary",
+        "sourceId": "voxelwind-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "voxelwind-repository",
+      "url": "https://github.com/voxelwind/voxelwind",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The high-performance Minecraft: Pocket Edition server (in development)"
+      ]
+    },
+    {
+      "id": "voxelwind-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists voxelwind under its discontinued software section."
+      ]
+    },
+    {
+      "id": "voxelwind-readme",
+      "url": "https://github.com/voxelwind/voxelwind/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "voxelwind-repository"
+    ]
+  }
+}

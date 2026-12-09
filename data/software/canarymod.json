@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "canarymod",
+  "name": "CanaryMod",
+  "aliases": [
+    "Canary"
+  ],
+  "summary": "A historical Java server wrapper and plugin library with built-in data and permission management.",
+  "editions": [
+    "java"
+  ],
+  "primaryEdition": "java",
+  "categories": [
+    "server-software",
+    "general-library"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": [
+    "server",
+    "library"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "plugin-platform"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "CanaryMod is a documented historical server wrapper with a distinct plugin framework; this record is the CanaryModTeam fork of CanaryRecode, not the unrelated modern gameplay mod also called Canary.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004",
+      "FRK-001",
+      "FRK-003",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The latest project code change is a substantive Attributes API overhaul dated 2020-05-07. The repository remains public, and no maintainer end-of-life statement was found, so the record is dormant rather than discontinued.",
+    "lastMeaningfulActivity": "2020-05-07",
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "canarymod-repository"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/CanaryModTeam/CanaryMod",
+        "role": "primary",
+        "sourceId": "canarymod-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "url": "https://github.com/FallenMoonNetwork/CanaryRecode"
+      },
+      "sourceIds": [
+        "canarymod-repository"
+      ],
+      "differenceSummary": "The repository is a fork under CanaryModTeam and contains its own server wrapper and library implementation."
+    }
+  ],
+  "sources": [
+    {
+      "id": "canarymod-repository",
+      "url": "https://github.com/CanaryModTeam/CanaryMod",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes CanaryMod as a Minecraft server wrapper and library with player permissions and groups management.",
+        "GitHub identifies this repository as a fork of FallenMoonNetwork/CanaryRecode.",
+        "The latest project commit is dated 2020-05-07 and implements an overhauled Attributes API.",
+        "The repository provides source and a custom BSD-style license."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

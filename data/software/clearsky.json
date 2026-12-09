@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "clearsky",
+  "name": "ClearSky",
+  "aliases": [
+    "ClearSkyTeam/PocketMine-MP"
+  ],
+  "summary": "A historical PocketMine-MP fork with additional Minecraft Pocket Edition server features.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "ClearSky is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001",
+      "FRK-001",
+      "FRK-004"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "presumed-abandoned",
+    "confidence": "medium",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "archived",
+    "sourceIds": [
+      "clearsky-repository",
+      "clearsky-wiki-review",
+      "clearsky-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/ClearSkyTeam/PocketMine-MP",
+        "role": "primary",
+        "sourceId": "clearsky-repository"
+      },
+      {
+        "url": "https://github.com/ClearSkyTeam/ClearSky",
+        "role": "archive",
+        "sourceId": "clearsky-move-clearsky"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "clearsky-repository"
+      ],
+      "differenceSummary": "The README describes ClearSky as a distinct PocketMine-MP fork with its own server changes."
+    }
+  ],
+  "sources": [
+    {
+      "id": "clearsky-repository",
+      "url": "https://github.com/ClearSkyTeam/PocketMine-MP",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A server software for Minecraft Pocket Edition in PHP"
+      ]
+    },
+    {
+      "id": "clearsky-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists ClearSkyTeam/PocketMine-MP under its discontinued software section."
+      ]
+    },
+    {
+      "id": "clearsky-readme",
+      "url": "https://github.com/ClearSkyTeam/PocketMine-MP/blob/cs-1.2/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "clearsky-move-clearsky",
+      "url": "https://github.com/ClearSkyTeam/ClearSky",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    },
+    {
+      "id": "clearsky-move-clearskyteam-pocketmine-mp",
+      "url": "https://github.com/ClearSkyTeam/PocketMine-MP",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "clearsky-move-clearsky"
+    ]
+  }
+}

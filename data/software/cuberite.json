@@ -42,9 +42,9 @@
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "dormant",
+    "confidence": "medium",
+    "reason": "The repository remains public and documents the 1.7 EOL release. The latest observed human commit is over 180 days old and no current supported Minecraft release was found. The project is dormant rather than formally discontinued.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",

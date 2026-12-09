@@ -71,7 +71,7 @@ code { overflow-wrap: anywhere; }
 .skip-link { position: absolute; left: 1rem; top: -8rem; z-index: 20; padding: .7rem 1rem; color: white; background: var(--moss); }
 .skip-link:focus { top: 1rem; }
 .site-header { color: var(--ink); }
-.header-inner, .footer-inner { width: min(1280px, calc(100% - 2.5rem)); margin-inline: auto; }
+.header-inner, .footer-inner { width: min(1360px, calc(100% - 2.5rem)); margin-inline: auto; }
 .header-inner { --ore-navbar-unit: 2px; --ore-navbar-background: #242425; --ore-navbar-bottom-shadow: #111213; --ore-navbar-shadow: #000; --ore-navbar-foreground: #f4f6f9; --ore-navbar-action-background: #242425; --ore-navbar-action-highlight: #48494a; --ore-navbar-action-shadow: #111213; min-height: 3.5rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .8rem; color: #f4f6f9; line-height: 1.05; font-size: .9rem; text-decoration: none; }
 .wordmark strong { font-size: 1.04rem; }
@@ -86,7 +86,7 @@ main { min-height: 62vh; }
 .footer-inner p { max-width: 54ch; margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
 .footer-links a { color: #a0e081; }
-.page-wrap { width: min(1180px, calc(100% - 2.5rem)); margin: 0 auto; padding-block: clamp(2.5rem, 7vw, 5rem); }
+.page-wrap { width: min(1360px, calc(100% - 2.5rem)); margin: 0 auto; padding-block: clamp(2.5rem, 7vw, 5rem); }
 .page-intro { max-width: 760px; margin-bottom: 2.2rem; }
 .page-intro h1 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 16ch; }
 .eyebrow { margin-bottom: .8rem; color: var(--leaf); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -189,4 +189,123 @@ ore-card[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.directory-page { padding-block: 2.2rem 4rem; }
+.directory-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem; }
+.directory-heading .eyebrow { margin-bottom: .4rem; }
+.directory-heading h1 { margin-bottom: 0; font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.directory-heading .quiet-meta { padding-bottom: .25rem; }
+.directory-layout { grid-template-columns: 255px minmax(0, 1fr); gap: 1.25rem; }
+.filter-panel { display: grid; gap: .45rem; top: .75rem; }
+.filter-panel h2 { margin-bottom: .25rem; }
+.filter-panel .filter-field { margin-bottom: .3rem; }
+.filter-label { font-size: .88rem; font-weight: 700; }
+.filter-field ore-dropdown { display: block; width: 100%; }
+.filter-field .ore-dropdown-trigger { width: 100%; justify-content: space-between; }
+.filter-field .ore-dropdown-menu { z-index: 5; }
+.directory-search { margin-bottom: .4rem; }
+.directory-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
+.directory-toolbar .results-summary { min-height: 1.2rem; margin-bottom: .5rem; font-weight: 650; }
+.directory-table { --ore-table-unit: 1px; }
+.directory-table table { min-width: 42rem; }
+.directory-table th, .directory-table td { padding: .58rem .68rem; font-size: .9rem; }
+.directory-table thead th { position: sticky; top: 0; z-index: 1; }
+.directory-table thead .ore-table-sort { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem 0; color: inherit; background: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.directory-table thead .ore-table-sort:hover { color: var(--leaf); }
+.directory-table tbody th[scope="row"] { min-width: 14rem; }
+.directory-table tbody th[scope="row"] a { font-weight: 750; }
+.row-summary { display: -webkit-box; max-width: 38ch; margin-top: .15rem; overflow: hidden; color: #d0d1d4; font-size: .81rem; font-weight: 400; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.numeric-cell { text-align: right !important; font-variant-numeric: tabular-nums; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: .8rem; }
+.pagination span { min-width: 6rem; text-align: center; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.pagination ore-button { --ore-button-unit: 1px; }
+
+@media (max-width: 760px) {
+  .directory-page { padding-block: 1.5rem 3rem; }
+  .directory-heading { align-items: start; flex-direction: column; }
+  .directory-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .filter-panel { position: static; }
+  .directory-table table { min-width: 39rem; }
+  .directory-toolbar .quiet-meta { margin-bottom: .5rem; }
+}
+
+@media (max-width: 420px) {
+  .directory-table table { min-width: 37rem; }
+  .directory-table th, .directory-table td { padding: .5rem; font-size: .84rem; }
+  .row-summary { max-width: 26ch; }
+}
+
+.rankings-page { padding-block: 2rem 4rem; }
+.rankings-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.2rem; }
+.rankings-heading h1 { margin-bottom: .6rem; font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.rankings-heading .lede { max-width: 68ch; margin-bottom: 0; font-size: 1.02rem; }
+.ranking-nav { display: flex; flex-wrap: wrap; gap: .35rem; padding-block: .65rem; border-block: 1px solid var(--line); }
+.ranking-nav a { padding: .32rem .62rem; font-size: .88rem; font-weight: 700; text-decoration: none; border: 1px solid var(--line); }
+.ranking-nav a:hover, .ranking-nav a:focus-visible { color: #151515; background: var(--leaf); }
+.ranking-filters { display: grid; grid-template-columns: minmax(180px, 240px) minmax(180px, 240px) 1fr; align-items: end; gap: .75rem 1rem; margin-block: 1.1rem 1.7rem; }
+.ranking-filters .filter-field { margin: 0; }
+.ranking-filters ore-dropdown { display: block; width: 100%; }
+.ranking-filters .ore-dropdown-trigger { width: 100%; justify-content: space-between; }
+.ranking-filters p { margin: 0; color: #d0d1d4; font-size: .86rem; }
+.ranking-section { scroll-margin-top: 1.5rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.ranking-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .5rem 1rem; margin-bottom: .5rem; }
+.ranking-section-heading h2 { margin: 0 0 .35rem; font-size: 1.35rem; }
+.ranking-section-heading p { max-width: 80ch; margin: 0; color: #d0d1d4; font-size: .89rem; }
+.board-count { flex: none; color: var(--leaf); font-size: .86rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.method-version { display: inline-block; margin-left: .5rem; padding: .1rem .38rem; vertical-align: .12em; color: #d0d1d4; background: #242425; border: 1px solid var(--line); font-size: .66rem; font-weight: 500; }
+.rankings-page > .quiet-meta { margin-top: .65rem; }
+.rankings-page .data-table-wrap table { min-width: 42rem; }
+.rankings-page .data-table-wrap th, .rankings-page .data-table-wrap td { padding: .5rem .65rem; font-size: .86rem; }
+.rankings-page .data-table-wrap tbody th[scope="row"] { min-width: 11rem; }
+.rankings-page .board-pagination { margin-top: .55rem; }
+.methodology-link { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.registry-home { padding-block: 2rem 4rem; }
+.registry-home-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.registry-home-heading .eyebrow { margin-bottom: .35rem; }
+.registry-home-heading h1 { margin: 0; font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.registry-home-heading .quiet-meta { padding-bottom: .2rem; }
+.registry-summary { max-width: 78ch; margin-block: .75rem 1rem; color: #d0d1d4; }
+.registry-stats { margin-block: 1.1rem; }
+.registry-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); }
+.registry-shortcuts a { display: grid; align-content: start; gap: .28rem; padding: .72rem .8rem; color: var(--ink); text-decoration: none; border-right: 1px solid var(--line); }
+.registry-shortcuts a:last-child { border-right: 0; }
+.registry-shortcuts a:hover { background: #313233; }
+.registry-shortcuts strong { font-size: .92rem; }
+.registry-shortcuts span { color: #d0d1d4; font-size: .79rem; line-height: 1.35; }
+.home-directory { margin-top: 1.6rem; }
+.home-directory .section-heading { margin-bottom: .6rem; }
+.home-directory .data-table-wrap table { min-width: 36rem; }
+.home-directory .data-table-wrap th, .home-directory .data-table-wrap td { padding: .52rem .65rem; font-size: .87rem; }
+.home-directory .data-table-wrap tbody th[scope="row"] { min-width: 13rem; }
+.home-policy-note { margin-top: 1.2rem; color: #b1b2b5; font-size: .83rem; }
+.archive-page { padding-block: 2rem 4rem; }
+.archive-page .directory-heading h1 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.archive-intro { max-width: 82ch; color: #d0d1d4; }
+.archive-controls { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(230px, .65fr); align-items: end; gap: 1rem; margin-block: 1.3rem .8rem; }
+.archive-controls ore-textfield, .archive-controls ore-dropdown { display: block; width: 100%; }
+.archive-controls .filter-field { margin-bottom: 0; }
+.archive-controls .ore-dropdown-trigger { width: 100%; justify-content: space-between; }
+.archive-page .results-summary { margin-bottom: .6rem; }
+.archive-table table { min-width: 44rem; }
+.archive-table th, .archive-table td { padding: .56rem .68rem; font-size: .87rem; }
+.archive-table tbody th[scope="row"] { min-width: 13rem; }
+.archive-page .notice-line { margin-top: 1.2rem; }
+
+@media (max-width: 760px) {
+  .registry-home { padding-block: 1.4rem 3rem; }
+  .registry-home-heading { align-items: start; flex-direction: column; gap: .55rem; }
+  .registry-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registry-shortcuts a:nth-child(2) { border-right: 0; }
+  .registry-shortcuts a:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .archive-page { padding-block: 1.4rem 3rem; }
+  .archive-controls { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+}
+
+@media (max-width: 760px) {
+  .rankings-page { padding-block: 1.5rem 3rem; }
+  .rankings-heading { align-items: start; flex-direction: column; }
+  .ranking-filters { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .ranking-nav { gap: .3rem; }
+  .ranking-nav a { padding-inline: .5rem; font-size: .81rem; }
 }

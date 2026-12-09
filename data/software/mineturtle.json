@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mineturtle",
+  "name": "MineTurtle",
+  "aliases": [
+    "MCPEBukkit"
+  ],
+  "summary": "A Java Pocket Edition server that aimed for vanilla gameplay.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "MineTurtle is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "mineturtle-repository",
+      "mineturtle-wiki-review",
+      "mineturtle-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/MCPEBukkit/MineTurtle",
+        "role": "primary",
+        "sourceId": "mineturtle-repository"
+      },
+      {
+        "url": "https://github.com/MCPEBukkit/MCPEBukkit",
+        "role": "archive",
+        "sourceId": "mineturtle-move-mcpebukkit"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "mineturtle-repository",
+      "url": "https://github.com/MCPEBukkit/MineTurtle",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Minecraft PE Server Software in Java"
+      ]
+    },
+    {
+      "id": "mineturtle-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists MineTurtle under its discontinued software section."
+      ]
+    },
+    {
+      "id": "mineturtle-readme",
+      "url": "https://github.com/MCPEBukkit/MineTurtle/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    },
+    {
+      "id": "mineturtle-move-mcpebukkit",
+      "url": "https://github.com/MCPEBukkit/MCPEBukkit",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    },
+    {
+      "id": "mineturtle-move-mineturtle",
+      "url": "https://github.com/MCPEBukkit/MineTurtle",
+      "type": "maintainer-statement",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The project README documents its software purpose or points users to the canonical project repository."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-2.0",
+    "sourceIds": [
+      "mineturtle-move-mcpebukkit"
+    ]
+  }
+}

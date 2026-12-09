@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vanillamine",
+  "name": "VanillaMine",
+  "aliases": [
+    "VanillaPocketMine"
+  ],
+  "summary": "A Bedrock server fork that adds vanilla gameplay while retaining PocketMine-MP 5 plugin compatibility.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "bedrock",
+    "fork",
+    "successor"
+  ],
+  "sourceAvailability": "open-source",
+  "license": {
+    "expression": "LGPL-3.0",
+    "sourceIds": [
+      "vanillamine-repository"
+    ]
+  },
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "VanillaMine is a separately named PocketMine-MP fork with a documented release channel, vanilla gameplay implementation, Bedrock compatibility and plugin continuity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "active",
+    "confidence": "high",
+    "reason": "The official site publishes VanillaMine 5.49.0 for Bedrock 1.26.70 on December 9, 2026. Official docs describe its vanilla gameplay, install path, and PocketMine-MP 5 plugin compatibility.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "vanillamine-site",
+      "vanillamine-docs",
+      "vanillamine-repository"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {
+      "url": "https://vanillamine.com/",
+      "sourceId": "vanillamine-site"
+    },
+    "docs": {
+      "url": "https://docs.vanillamine.com/",
+      "sourceId": "vanillamine-docs"
+    },
+    "repositories": [
+      {
+        "url": "https://gitlab.com/VanillaMine/VanillaMine",
+        "role": "primary",
+        "sourceId": "vanillamine-repository"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "fork-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "vanillamine-docs"
+      ],
+      "differenceSummary": "VanillaMine is a distinct PocketMine-MP fork that implements vanilla world generation, mobs, redstone and Bedrock gameplay while retaining PMMP 5 plugin compatibility."
+    },
+    {
+      "type": "successor-of",
+      "target": {
+        "softwareId": "pocketmine-mp"
+      },
+      "sourceIds": [
+        "vanillamine-docs"
+      ],
+      "differenceSummary": "The official site describes VanillaMine as a continuation of PocketMine-MP 5 after the original team ended updates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "vanillamine-site",
+      "url": "https://vanillamine.com/",
+      "type": "official-site",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "VanillaMine lists release 5.49.0 for Bedrock 1.26.70, published December 9, 2026.",
+        "The project describes vanilla gameplay and continued compatibility with PocketMine-MP 5 plugins."
+      ]
+    },
+    {
+      "id": "vanillamine-docs",
+      "url": "https://docs.vanillamine.com/server/migrating",
+      "type": "official-docs",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The migration guide says the PMMP team ended PocketMine-MP in July 2026 and documents migration to VanillaMine."
+      ]
+    },
+    {
+      "id": "vanillamine-repository",
+      "url": "https://gitlab.com/VanillaMine/VanillaMine",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The official project identifies this GitLab repository as the source for its Bedrock server.",
+        "The repository is licensed under LGPL-3.0."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "compatibility": {
+    "minecraftVersions": [
+      "1.26.70"
+    ]
+  }
+}

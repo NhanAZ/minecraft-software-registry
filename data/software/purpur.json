@@ -4,48 +4,88 @@
   "name": "Purpur",
   "aliases": [],
   "summary": "A Paper-based Java server distribution that adds configurable gameplay features.",
-  "editions": ["java"],
+  "editions": [
+    "java"
+  ],
   "primaryEdition": "java",
-  "categories": ["server-software"],
+  "categories": [
+    "server-software"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "unknown",
-  "deliveryTypes": ["server"],
-  "languages": ["Java"],
-  "tags": ["paper-fork", "configurable", "plugins"],
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "paper-fork",
+    "configurable",
+    "plugins"
+  ],
   "sourceAvailability": "open-source",
   "maturity": "unknown",
   "listing": {
     "level": "variant",
     "reason": "Purpur has a public repository, documented downloads, and a sourced feature and configurability difference from Paper.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "FRK-001", "FRK-004"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "FRK-001",
+      "FRK-004"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "Purpur has current project commits synchronized with current Paper changes and publishes independent server releases.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["purpur-repository"],
+    "sourceIds": [
+      "purpur-repository"
+    ],
     "reviewedAt": "2026-12-09",
     "history": []
   },
   "links": {
-    "repositories": [{"url": "https://github.com/PurpurMC/Purpur", "role": "primary", "sourceId": "purpur-repository"}]
+    "repositories": [
+      {
+        "url": "https://github.com/PurpurMC/Purpur",
+        "role": "primary",
+        "sourceId": "purpur-repository"
+      }
+    ]
   },
   "relationships": [
     {
       "type": "fork-of",
-      "target": {"softwareId": "paper"},
-      "sourceIds": ["purpur-repository"],
+      "target": {
+        "softwareId": "paper"
+      },
+      "sourceIds": [
+        "purpur-repository"
+      ],
       "differenceSummary": "Purpur describes itself as built on Paper and documents additional configurability and gameplay features."
     }
   ],
   "sources": [
-    {"id": "purpur-repository", "url": "https://github.com/PurpurMC/Purpur", "type": "repository", "checkedAt": "2026-12-09", "claims": ["Purpur describes itself as a Java server distribution built on Paper.", "The repository describes configurability and additional gameplay features.", "The repository links to official downloads and documents how to run the server."]}
+    {
+      "id": "purpur-repository",
+      "url": "https://github.com/PurpurMC/Purpur",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Purpur describes itself as a Java server distribution built on Paper.",
+        "The repository describes configurability and additional gameplay features.",
+        "The repository links to official downloads and documents how to run the server."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

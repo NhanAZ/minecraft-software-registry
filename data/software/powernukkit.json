@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "powernukkit",
+  "name": "PowerNukkit",
+  "aliases": [],
+  "summary": "A Nukkit fork with additional Bedrock protocol features.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "variant",
+    "reason": "PowerNukkit is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "powernukkit-repository",
+      "powernukkit-wiki-review",
+      "powernukkit-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/PowerNukkit/PowerNukkit",
+        "role": "primary",
+        "sourceId": "powernukkit-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "powernukkit-repository",
+      "url": "https://github.com/PowerNukkit/PowerNukkit",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "A Nukkit fork which supports new Minecraft Bedrock features"
+      ]
+    },
+    {
+      "id": "powernukkit-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists PowerNukkit under its discontinued software section."
+      ]
+    },
+    {
+      "id": "powernukkit-readme",
+      "url": "https://github.com/PowerNukkit/PowerNukkit/blob/master/README.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09",
+  "license": {
+    "expression": "GPL-3.0",
+    "sourceIds": [
+      "powernukkit-repository"
+    ]
+  }
+}

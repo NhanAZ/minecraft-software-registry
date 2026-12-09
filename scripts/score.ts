@@ -10,7 +10,7 @@ const asOf = asOfIndex >= 0 ? args[asOfIndex + 1] : undefined;
 if (!asOf || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) throw new Error("Provide an explicit UTC date with --as-of YYYY-MM-DD.");
 const { records, failures } = await loadRegistry();
 assertNoFailures(failures);
-const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v1.json"));
+const profile = await readJson<any>(join(registryRoot, "scoring", "profiles", "basic-v2.json"));
 const snapshot = await loadSnapshotOrEmpty(snapshotPath(), asOf, records.map((record) => record.id));
 const scores = records.map((record) => calculateBasicScore(record, snapshot, profile, asOf));
 const rankings = buildRankings(scores, records, profile.minCohortSize);

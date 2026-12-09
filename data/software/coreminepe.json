@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "coreminepe",
+  "name": "CoreminePE",
+  "aliases": [],
+  "summary": "A PocketMine fork documented for Minecraft Bedrock 1.0.5-era clients.",
+  "editions": [
+    "bedrock"
+  ],
+  "primaryEdition": "bedrock",
+  "categories": [
+    "server-software"
+  ],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "PHP"
+  ],
+  "tags": [
+    "historical",
+    "bedrock"
+  ],
+  "sourceAvailability": "source-available",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "CoreminePE is listed because its repository and project documentation establish a distinct Minecraft software role. The listing is independent of popularity.",
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "ARC-001"
+    ],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "dormant",
+    "confidence": "low",
+    "reason": "The project is listed as discontinued by Bedrock Wiki. Its README and repository remain available as historical evidence. Recent repository timestamps are treated as review signals, not proof of lifecycle.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "partially-available",
+    "repositoryState": "public",
+    "sourceIds": [
+      "coreminepe-repository",
+      "coreminepe-wiki-review",
+      "coreminepe-readme"
+    ],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [
+      {
+        "url": "https://github.com/starfury1927/CoreminePE",
+        "role": "primary",
+        "sourceId": "coreminepe-repository"
+      }
+    ]
+  },
+  "relationships": [],
+  "sources": [
+    {
+      "id": "coreminepe-repository",
+      "url": "https://github.com/starfury1927/CoreminePE",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Fast - Stable Coremine MCPE server."
+      ]
+    },
+    {
+      "id": "coreminepe-wiki-review",
+      "url": "https://wiki.bedrock.dev/servers/server-software.html",
+      "type": "historical",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Bedrock Wiki lists CoreminePE under its discontinued software section."
+      ]
+    },
+    {
+      "id": "coreminepe-readme",
+      "url": "https://github.com/starfury1927/CoreminePE/blob/master/ReadME.md",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The README documents the project purpose and identifies its Minecraft server or tool role."
+      ]
+    }
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

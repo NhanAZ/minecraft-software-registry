@@ -1,0 +1,39 @@
+---
+import { readable, sitePath } from "../lib/urls";
+
+const { board, entries, recordsById } = Astro.props as { board: string; entries: any[]; recordsById: Map<string, any> };
+---
+
+<ore-table class="data-table-wrap leaderboard-table" variant="striped" data-board={board}>
+  <table>
+    <caption class="visually-hidden">{board} leaderboard. Filter by edition or category.</caption>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Software</th><th scope="col">Edition</th><th scope="col">Category</th>
+      {board === "basic" && <><th scope="col">Score</th><th scope="col">Coverage</th></>}
+      {board === "popularity" && <><th scope="col">Stars</th><th scope="col">Forks</th></>}
+      {board === "developmentActivity" && <><th scope="col">Commits / 90d</th><th scope="col">Contributors / 90d</th><th scope="col">Latest commit age</th></>}
+      {board === "downloads" && <><th scope="col">Downloads</th><th scope="col">Release</th><th scope="col">Release age</th></>}
+      {board === "trending" && <><th scope="col">Stars gained</th><th scope="col">Forks gained</th><th scope="col">Observed period</th></>}
+    </tr></thead>
+    <tbody>
+      {entries.map((entry, index) => {
+        const record = recordsById.get(entry.softwareId);
+        if (!record) return null;
+        return <tr data-board-row data-edition={record.primaryEdition} data-category={record.primaryCategory}>
+          <td data-label="Rank" class="numeric-cell">{entry.rank === null ? "—" : entry.rank ?? index + 1}</td>
+          <th scope="row" data-label="Software"><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a></th>
+          <td data-label="Edition">{readable(record.primaryEdition)}</td>
+          <td data-label="Category">{readable(record.primaryCategory)}</td>
+          {board === "basic" && <><td data-label="Score" class="numeric-cell">{entry.score.toFixed(1)}</td><td data-label="Coverage" class="numeric-cell">{Math.round(entry.coverage * 100)}%</td></>}
+          {board === "popularity" && <><td data-label="Stars" class="numeric-cell">{entry.stars.toLocaleString("en")}</td><td data-label="Forks" class="numeric-cell">{entry.forks.toLocaleString("en")}</td></>}
+          {board === "developmentActivity" && <><td data-label="Commits / 90d" class="numeric-cell">{entry.commitsLast90Days >= 500 ? "500+" : entry.commitsLast90Days.toLocaleString("en")}</td><td data-label="Contributors / 90d" class="numeric-cell">{entry.contributorsLast90Days.toLocaleString("en")}</td><td data-label="Latest commit age" class="numeric-cell">{entry.latestCommitAgeDays === null ? "Unknown" : `${entry.latestCommitAgeDays}d`}</td></>}
+          {board === "downloads" && <><td data-label="Downloads" class="numeric-cell">{entry.latestReleaseAssetDownloads.toLocaleString("en")}</td><td data-label="Release">{entry.releaseTag ?? "Unknown tag"}</td><td data-label="Release age" class="numeric-cell">{entry.latestReleaseAgeDays}d</td></>}
+          {board === "trending" && <><td data-label="Stars gained" class="numeric-cell">+{entry.starsChange.toLocaleString("en")}</td><td data-label="Forks gained" class="numeric-cell">{entry.forksChange === null ? "Unknown" : `${entry.forksChange >= 0 ? "+" : ""}${entry.forksChange.toLocaleString("en")}`}</td><td data-label="Observed period">{entry.periodStart} to {entry.periodEnd}</td></>}
+        </tr>;
+      })}
+    </tbody>
+  </table>
+</ore-table>
+<div class="empty-state board-empty" hidden><p>No observed entries match these filters.</p></div>
+<nav class="pagination board-pagination" aria-label={`${board} leaderboard pages`}>
+  <ore-button type="button" data-page-previous color="secondary" disabled>Previous</ore-button><span data-page-status aria-live="polite"></span><ore-button type="button" data-page-next color="secondary">Next</ore-button>
+</nav>

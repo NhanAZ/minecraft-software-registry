@@ -2,9 +2,8 @@ import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { dirname } from "node:path";
 import { assertNoFailures, getProjectRepository, loadRegistry, repositoryUrl, registryRoot } from "./lib/registry.ts";
 import { emptyRecordMetrics, makeEmptySnapshot, sealSnapshot, snapshotPath, verifySnapshot, type MetricSnapshot } from "./lib/metrics.ts";
-import { collectGitHubMetrics, fetchGitHubJson } from "./lib/github.ts";
+import { collectGitHubMetrics, fetchGitHubJson, fetchGitHubPage } from "./lib/github.ts";
 import { resolveSiteConfig, sitePath } from "./lib/site.ts";
-import { rotateRepositoryBatch } from "./lib/rotation.ts";
 
 const args = new Set(process.argv.slice(2));
 const modeIndex = process.argv.indexOf("--mode");
@@ -30,9 +29,10 @@ const token = process.env.GITHUB_TOKEN;
 const now = new Date();
 const asOf = now.toISOString().slice(0, 10);
 const attemptedAt = now.toISOString();
-const maxRequests = 60;
+const maxRequests = 600;
 let requests = 0;
 let successes = 0;
+let dueProjectCount = 0;
 const newErrors: MetricSnapshot["errors"] = [];
 const snapshot = await restoreSnapshot(registry.records.map((record) => record.id));
 snapshot.asOf = asOf;
@@ -42,10 +42,16 @@ snapshot.sourceCommit = process.env.GITHUB_SHA ?? null;
 snapshot.errors = [];
 
 if (mode !== "publish") {
-  const due = mode === "full-refresh" || snapshot.lastSuccessfulSync?.slice(0, 10) !== asOf;
-  if (due) {
-    const batch = rotateRepositoryBatch(repos, asOf, Math.floor(maxRequests / 2));
-    for (const { record, repository, source } of batch) {
+  const dueRepositories = (mode === "full-refresh" ? repos : repos.filter(({ record }) => hasDueMetrics(snapshot.records[record.id], now)))
+    .sort((a, b) => oldestObservation(snapshot.records[a.record.id]) - oldestObservation(snapshot.records[b.record.id]) || a.record.id.localeCompare(b.record.id));
+  dueProjectCount = dueRepositories.length;
+  // A repository can need up to 11 logical requests (including five pages of recent commits).
+  // Bound the batch before starting a project so the request ceiling cannot create partial records.
+  const maxRepositoriesPerRun = Math.max(1, Math.floor(maxRequests / 11));
+  const batchLimit = Math.min(mode === "full-refresh" ? dueRepositories.length : 40, maxRepositoriesPerRun, dueRepositories.length);
+  const batch = dueRepositories.slice(0, batchLimit);
+  for (const { record, repository, source } of batch) {
+      if (requests + 11 > maxRequests) break;
       const result = await collectGitHubMetrics({
         owner: repository.owner,
         repo: repository.repo,
@@ -53,14 +59,13 @@ if (mode !== "publish") {
         attemptedAt,
         metrics: snapshot.records[record.id] ?? emptyRecordMetrics(),
         request: (path) => fetchGitHubJson(path, { token }),
+        requestPage: (path) => fetchGitHubPage(path, { token }),
       });
       requests += result.requestCount;
       snapshot.records[record.id] = result.metrics;
       if (result.repositoryFetched) successes += 1;
       for (const reason of result.errors) newErrors.push({ softwareId: record.id, source, attemptedAt, reason });
       if (result.rateLimited) break;
-      if (requests >= maxRequests) break;
-    }
   }
 }
 
@@ -72,8 +77,8 @@ sealSnapshot(snapshot);
 if (!(await verifySnapshot(snapshot, registryRoot))) throw new Error("Collected state failed schema or integrity validation. No state was written.");
 await atomicWrite(snapshotPath(), `${JSON.stringify(snapshot, null, 2)}\n`);
 const statusCounts = Object.fromEntries(["ok", "missing", "stale", "error", "not-applicable"].map((status) => [status, Object.values(snapshot.records).flatMap((metrics) => Object.values(metrics)).filter((metric) => metric.status === status).length]));
-const skipped = Math.max(0, repos.length - successes);
-const summary = `Observation sync completed. Mode=${mode}, requests=${requests}/${maxRequests}, updated-projects=${successes}, skipped-projects=${skipped}, errors=${newErrors.length}, history-points=${snapshot.history.length}.`;
+const skipped = Math.max(0, dueProjectCount - successes);
+const summary = `Observation sync ${newErrors.length ? "finished with source errors" : "finished"}. Mode=${mode}, due-projects=${dueProjectCount}, requests=${requests}/${maxRequests}, updated-projects=${successes}, pending-projects=${skipped}, errors=${newErrors.length}, history-points=${snapshot.history.length}.`;
 console.log(summary);
 console.log(JSON.stringify(statusCounts));
 if (process.env.GITHUB_STEP_SUMMARY) {
@@ -121,8 +126,8 @@ async function restoreFromPublishedSite(): Promise<MetricSnapshot | null> {
 function updateHistory(history: MetricSnapshot["history"], records: MetricSnapshot["records"], date: string): MetricSnapshot["history"] {
   const points = structuredClone(history);
   const sampleRecords = Object.fromEntries(Object.entries(records).map(([id, metrics]) => [id, {
-    githubStars: metrics.githubStars?.status === "ok" && typeof metrics.githubStars.value === "number" ? metrics.githubStars.value : null,
-    githubForks: metrics.githubForks?.status === "ok" && typeof metrics.githubForks.value === "number" ? metrics.githubForks.value : null,
+    githubStars: isFreshToday(metrics.githubStars, date) && typeof metrics.githubStars?.value === "number" ? metrics.githubStars.value : null,
+    githubForks: isFreshToday(metrics.githubForks, date) && typeof metrics.githubForks?.value === "number" ? metrics.githubForks.value : null,
   }]));
   const week = isoWeekKey(date);
   const month = date.slice(0, 7);
@@ -139,6 +144,33 @@ function updateHistory(history: MetricSnapshot["history"], records: MetricSnapsh
   insert("weekly", 26);
   insert("monthly", 24);
   return points.sort((a, b) => a.asOf.localeCompare(b.asOf) || a.period.localeCompare(b.period));
+}
+
+function isFreshToday(metric: MetricSnapshot["records"][string][string] | undefined, date: string): boolean {
+  return metric?.status === "ok" && typeof metric.observedAt === "string" && metric.observedAt.slice(0, 10) === date;
+}
+
+function hasDueMetrics(metrics: MetricSnapshot["records"][string] | undefined, now: Date): boolean {
+  if (!metrics) return true;
+  const ttlDays: Record<string, number> = {
+    githubStars: 3, githubForks: 3, githubSubscribers: 7, githubOpenIssues: 3, githubOpenPullRequests: 3,
+    repoCreatedAt: 30, repoPushedAt: 3, repoArchived: 7, repoIsFork: 30,
+    latestReleaseTag: 14, latestReleasePublishedAt: 14, latestReleaseDownloads: 14, releaseCount: 30,
+    contributorCount: 30, activityAgeDays: 1, commitsLast90Days: 1, contributorsLast90Days: 1,
+  };
+  return Object.entries(ttlDays).some(([key, ttl]) => {
+    const metric = metrics[key];
+    if (!metric || metric.status === "stale" || metric.status === "error" || metric.observedAt === null) return true;
+    if (metric.status === "not-applicable") return false;
+    const observedAt = Date.parse(metric.observedAt);
+    return !Number.isFinite(observedAt) || now.getTime() - observedAt >= ttl * 86_400_000;
+  });
+}
+
+function oldestObservation(metrics: MetricSnapshot["records"][string] | undefined): number {
+  if (!metrics) return 0;
+  const observedAt = Object.values(metrics).flatMap((metric) => metric.observedAt ? [Date.parse(metric.observedAt)] : []);
+  return observedAt.length ? Math.min(...observedAt.filter(Number.isFinite)) : 0;
 }
 
 function isoWeekKey(date: string): string {

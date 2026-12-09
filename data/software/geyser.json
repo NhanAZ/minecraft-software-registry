@@ -2,50 +2,114 @@
   "schemaVersion": "1.0.0",
   "id": "geyser",
   "name": "Geyser",
-  "aliases": ["GeyserMC"],
+  "aliases": [
+    "GeyserMC"
+  ],
   "summary": "A protocol bridge that lets Bedrock Edition clients connect to Java Edition servers.",
-  "editions": ["bedrock", "java", "multi-edition"],
+  "editions": [
+    "bedrock",
+    "java",
+    "multi-edition"
+  ],
   "primaryEdition": "multi-edition",
-  "categories": ["protocol-bridge", "proxy"],
+  "categories": [
+    "protocol-bridge",
+    "proxy"
+  ],
   "primaryCategory": "protocol-bridge",
   "implementationBase": "unknown",
-  "deliveryTypes": ["bridge", "proxy"],
-  "languages": ["Java"],
-  "tags": ["cross-play", "protocol-translation"],
+  "deliveryTypes": [
+    "bridge",
+    "proxy"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "cross-play",
+    "protocol-translation"
+  ],
   "sourceAvailability": "open-source",
-  "license": {"expression": "MIT", "sourceIds": ["geyser-repository"]},
+  "license": {
+    "expression": "MIT",
+    "sourceIds": [
+      "geyser-repository"
+    ]
+  },
   "maturity": "unknown",
   "listing": {
     "level": "independent",
     "reason": "Geyser has a public primary repository, official setup and download links, and a distinct Bedrock-to-Java protocol translation purpose.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "CLS-001"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "Geyser has current project commits and documents current Java and Bedrock protocol support.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["geyser-repository"],
+    "sourceIds": [
+      "geyser-repository"
+    ],
     "reviewedAt": "2026-12-09",
     "history": []
   },
   "links": {
-    "website": {"url": "https://geysermc.org/", "sourceId": "geyser-repository"},
-    "repositories": [{"url": "https://github.com/GeyserMC/Geyser", "role": "primary", "sourceId": "geyser-repository"}],
-    "docs": {"url": "https://geysermc.org/wiki/geyser/", "sourceId": "geyser-repository"},
-    "downloads": {"url": "https://geysermc.org/download", "sourceId": "geyser-repository"}
+    "website": {
+      "url": "https://geysermc.org/",
+      "sourceId": "geyser-repository"
+    },
+    "repositories": [
+      {
+        "url": "https://github.com/GeyserMC/Geyser",
+        "role": "primary",
+        "sourceId": "geyser-repository"
+      }
+    ],
+    "docs": {
+      "url": "https://geysermc.org/wiki/geyser/",
+      "sourceId": "geyser-repository"
+    },
+    "downloads": {
+      "url": "https://geysermc.org/download",
+      "sourceId": "geyser-repository"
+    }
   },
   "compatibility": {
-    "directions": [{"clientEdition": "bedrock", "serverEdition": "java", "status": "partial", "sourceIds": ["geyser-repository"]}]
+    "directions": [
+      {
+        "clientEdition": "bedrock",
+        "serverEdition": "java",
+        "status": "partial",
+        "sourceIds": [
+          "geyser-repository"
+        ]
+      }
+    ]
   },
   "relationships": [],
   "sources": [
-    {"id": "geyser-repository", "url": "https://github.com/GeyserMC/Geyser", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes Geyser as a bridge between Minecraft Bedrock Edition and Java Edition.", "The repository links to official setup documentation and downloads.", "The repository says protocol differences mean that not every feature works perfectly.", "The repository identifies the project license as MIT."]}
+    {
+      "id": "geyser-repository",
+      "url": "https://github.com/GeyserMC/Geyser",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "The repository describes Geyser as a bridge between Minecraft Bedrock Edition and Java Edition.",
+        "The repository links to official setup documentation and downloads.",
+        "The repository says protocol differences mean that not every feature works perfectly.",
+        "The repository identifies the project license as MIT."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"

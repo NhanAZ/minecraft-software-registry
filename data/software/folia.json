@@ -4,48 +4,88 @@
   "name": "Folia",
   "aliases": [],
   "summary": "A Paper fork that runs independent regions on separate threads in a Java server.",
-  "editions": ["java"],
+  "editions": [
+    "java"
+  ],
   "primaryEdition": "java",
-  "categories": ["server-software"],
+  "categories": [
+    "server-software"
+  ],
   "primaryCategory": "server-software",
   "implementationBase": "unknown",
-  "deliveryTypes": ["server"],
-  "languages": ["Java"],
-  "tags": ["paper-fork", "regionized-multithreading", "plugins"],
+  "deliveryTypes": [
+    "server"
+  ],
+  "languages": [
+    "Java"
+  ],
+  "tags": [
+    "paper-fork",
+    "regionized-multithreading",
+    "plugins"
+  ],
   "sourceAvailability": "open-source",
   "maturity": "unknown",
   "listing": {
     "level": "variant",
     "reason": "Folia has a public repository, documented server build, and a sourced region-based multithreading difference from Paper.",
-    "ruleIds": ["INC-001", "INC-002", "INC-003", "FRK-001", "FRK-004"],
+    "ruleIds": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "FRK-001",
+      "FRK-004"
+    ],
     "policyVersion": "0.1.0",
     "reviewedAt": "2026-12-09"
   },
   "lifecycle": {
-    "status": "unknown",
-    "confidence": "unknown",
-    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "status": "active",
+    "confidence": "high",
+    "reason": "The PaperMC repository and release channel show current project commits.",
     "lastMeaningfulActivity": null,
     "discontinuedAt": null,
     "availability": "available",
     "repositoryState": "public",
-    "sourceIds": ["folia-repository"],
+    "sourceIds": [
+      "folia-repository"
+    ],
     "reviewedAt": "2026-12-09",
     "history": []
   },
   "links": {
-    "repositories": [{"url": "https://github.com/PaperMC/Folia", "role": "primary", "sourceId": "folia-repository"}]
+    "repositories": [
+      {
+        "url": "https://github.com/PaperMC/Folia",
+        "role": "primary",
+        "sourceId": "folia-repository"
+      }
+    ]
   },
   "relationships": [
     {
       "type": "fork-of",
-      "target": {"softwareId": "paper"},
-      "sourceIds": ["folia-repository"],
+      "target": {
+        "softwareId": "paper"
+      },
+      "sourceIds": [
+        "folia-repository"
+      ],
       "differenceSummary": "Folia groups nearby chunks into independent regions and ticks those regions on separate threads."
     }
   ],
   "sources": [
-    {"id": "folia-repository", "url": "https://github.com/PaperMC/Folia", "type": "repository", "checkedAt": "2026-12-09", "claims": ["Folia describes itself as a Paper fork that adds region-based multithreading.", "The README explains that independent regions have their own tick loops.", "The public repository documents its server build and includes patch-specific licensing notes."]}
+    {
+      "id": "folia-repository",
+      "url": "https://github.com/PaperMC/Folia",
+      "type": "repository",
+      "checkedAt": "2026-12-09",
+      "claims": [
+        "Folia describes itself as a Paper fork that adds region-based multithreading.",
+        "The README explains that independent regions have their own tick loops.",
+        "The public repository documents its server build and includes patch-specific licensing notes."
+      ]
+    }
   ],
   "addedAt": "2026-12-09",
   "lastReviewedAt": "2026-12-09"
