@@ -23,6 +23,11 @@ const repositoryUrl = `${server}/${owner}/${repo}`;
 const marker = `<!-- registry-quarter: ${quarter.marker} -->`;
 let labelsReady = false;
 
+class HttpError extends Error {
+  status: number;
+  constructor(message: string, status: number) { super(message); this.status = status; }
+}
+
 try {
   const issues = await listIssues();
   const candidates = issues.filter((issue) => !issue.pull_request && typeof issue.body === "string");
@@ -127,9 +132,4 @@ async function apiUrl(url: string): Promise<{ data: any[]; next: string | null }
 
 async function summarize(message: string) {
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `## Quarterly issue\n\n${message}\n`, "utf8");
-}
-
-class HttpError extends Error {
-  status: number;
-  constructor(message: string, status: number) { super(message); this.status = status; }
 }
