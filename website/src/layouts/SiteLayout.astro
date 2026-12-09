@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ThemeMenu } from "../components/ThemeMenu";
 import { sitePath } from "../lib/urls";
 import { repositoryUrl } from "../lib/data";
 
@@ -42,13 +43,7 @@ const active = (path: string) => Astro.url.pathname === sitePath(path);
         <nav class="main-nav" aria-label="Primary">
           {primary.map(([label, url]) => <a href={sitePath(url)} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
         </nav>
-        <label class="theme-control" data-theme-control data-enhancement>Theme
-          <select id="theme" name="theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        <div class="theme-control" data-enhancement><ThemeMenu client:load /></div>
       </div>
     </header>
     <main class="shell" id="main-content" tabindex="-1"><slot /></main>
@@ -61,31 +56,5 @@ const active = (path: string) => Astro.url.pathname === sitePath(path);
         </nav>
       </div>
     </footer>
-    <script>
-      const select = document.querySelector<HTMLSelectElement>("#theme");
-      if (select) {
-        const root = document.documentElement;
-        select.value = root.dataset.theme ?? "system";
-        const setTheme = (value: string | null) => {
-          if (value === "light" || value === "dark") root.dataset.theme = value;
-          else delete root.dataset.theme;
-        };
-        const sync = () => {
-          setTheme(select.value);
-          try {
-            localStorage.setItem("registry-theme", select.value);
-          } catch {
-            // The selected theme still applies while this page is open.
-          }
-        };
-        select.addEventListener("change", sync);
-        window.addEventListener("storage", (event) => {
-          if (event.key !== null && event.key !== "registry-theme") return;
-          setTheme(event.newValue);
-          select.value = root.dataset.theme ?? "system";
-        });
-        select.closest<HTMLElement>("[data-theme-control]")?.setAttribute("data-ready", "");
-      }
-    </script>
   </body>
 </html>

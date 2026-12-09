@@ -1,4 +1,6 @@
 ---
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import FilterField from "../../components/FilterField.astro";
 import DirectoryTable from "../../components/DirectoryTable.astro";
@@ -37,12 +39,12 @@ const sorts = [
     <form class="filters" id="directory-filters" aria-label="Search and filter software" data-enhancement>
       <label class="field search-field" for="software-search">
         <span>Search software</span>
-        <input name="q" id="software-search" type="search" placeholder="Name, alias, or keyword" />
+        <Input name="q" id="software-search" type="search" placeholder="Name, alias, or keyword" />
       </label>
       <FilterField name="edition" id="edition-filter" label="Edition" options={editions} />
       <FilterField name="category" id="category-filter" label="Category" options={categories} />
       <FilterField name="lifecycle" id="status-filter" label="Lifecycle" options={options("All lifecycle states", lifecycles)} />
-      <button id="clear-filters" type="button" data-clear>Clear filters</button>
+      <Button variant="outline" id="clear-filters" type="button" data-clear>Clear filters</Button>
       <details>
         <summary>More filters <span data-extra-count></span></summary>
         <div class="filters">
@@ -64,7 +66,7 @@ const sorts = [
     <div class="empty-state" id="empty-results" data-empty hidden>
       <h2>No matching software</h2>
       <p>Try another search term or clear the filters.</p>
-      <div class="actions"><button type="button" data-clear>Clear filters</button></div>
+      <div class="actions"><Button variant="outline" type="button" data-clear>Clear filters</Button></div>
     </div>
     <Pagination label="Directory pages" total={records.length} />
     <p class="note freshness">{metrics.lastSuccessfulSync ? `Metrics last synced ${displayDate(metrics.lastSuccessfulSync)}.` : "No metrics have been collected yet."} <a href={sitePath("open-data/")}>Open data</a></p>
@@ -76,7 +78,7 @@ const sorts = [
 <style>
   .freshness { margin-block-start: 18px; }
   [data-sort-control] :global(.field) { display: flex; align-items: center; }
-  [data-sort-control] :global(select) { width: auto; }
+  [data-sort-control] :global([data-slot="select-trigger"]) { width: auto; }
   form { margin-block-end: 8px; }
   @media (max-width: 639px) {
     .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

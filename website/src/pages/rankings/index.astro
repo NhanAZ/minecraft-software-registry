@@ -1,4 +1,5 @@
 ---
+import { Button } from "../../components/ui/button";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import FilterField from "../../components/FilterField.astro";
 import LeaderboardTable from "../../components/LeaderboardTable.astro";
@@ -87,7 +88,7 @@ const categories = options("All primary categories", records.map((record) => rec
   <form class="filters board-filters" id="rank-filters" data-enhancement aria-label="Filter rankings">
     <FilterField name="edition" id="rank-edition" label="Primary edition" options={editions} />
     <FilterField name="category" id="rank-category" label="Primary category" options={categories} />
-    <button type="reset">Clear filters</button>
+    <Button variant="outline" type="reset">Clear filters</Button>
   </form>
   {boardList.map((board) =>
     <section class="board" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`} data-ranking={board.id}>
@@ -148,8 +149,8 @@ const categories = options("All primary categories", records.map((record) => rec
 
       function restore() {
         const params = new URLSearchParams(location.search);
-        filters.edition.value = "";
-        filters.category.value = "";
+        selectValue(filters.edition, "");
+        selectValue(filters.category, "");
         selectValue(filters.edition, params.get("edition"));
         selectValue(filters.category, params.get("category"));
         for (const board of boards) {
@@ -167,8 +168,8 @@ const categories = options("All primary categories", records.map((record) => rec
       form.addEventListener("change", filterBoards);
       form.addEventListener("reset", (event) => {
         event.preventDefault();
-        filters.edition.value = "";
-        filters.category.value = "";
+        selectValue(filters.edition, "");
+        selectValue(filters.category, "");
         filterBoards();
       });
       form.addEventListener("submit", (event) => event.preventDefault());

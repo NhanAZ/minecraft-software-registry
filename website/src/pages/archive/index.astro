@@ -1,4 +1,6 @@
 ---
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import DirectoryTable from "../../components/DirectoryTable.astro";
 import FilterField from "../../components/FilterField.astro";
@@ -23,10 +25,10 @@ const scopes = [
   <div data-directory="archive">
     <form class="filters archive-filters" aria-label="Search and filter archive" data-enhancement>
       <label class="field search-field" for="archive-search"><span>Search archive</span>
-        <input id="archive-search" name="q" type="search" placeholder="Name, alias, or keyword" />
+        <Input id="archive-search" name="q" type="search" placeholder="Name, alias, or keyword" />
       </label>
       <FilterField name="lifecycle" id="archive-status" label="Lifecycle" options={scopes} />
-      <button type="button" data-clear>Clear filters</button>
+      <Button variant="outline" type="button" data-clear>Clear filters</Button>
     </form>
     <div class="results-head">
       <p id="archive-summary" data-results aria-live="polite" tabindex="-1">{total} archive records.</p>
@@ -35,7 +37,7 @@ const scopes = [
     <div class="empty-state" data-empty hidden>
       <h2>No matching software</h2>
       <p>Try another search term or lifecycle scope.</p>
-      <div class="actions"><button type="button" data-clear>Clear filters</button></div>
+      <div class="actions"><Button variant="outline" type="button" data-clear>Clear filters</Button></div>
     </div>
     <Pagination label="Archive pages" {total} />
     <p class="note archive-note">Automated activity signals can prompt a lifecycle review. <a href={sitePath("policies/")}>Read the registry policies</a>.</p>

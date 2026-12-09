@@ -1,4 +1,6 @@
 ---
+import { Button } from "../../components/ui/button";
+import FilterField from "../../components/FilterField.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import TableRegion from "../../components/TableRegion.astro";
 import { getMetricState, getRecords } from "../../lib/data";
@@ -6,6 +8,7 @@ import { label, list, number } from "../../lib/presentation";
 import { sitePath } from "../../lib/urls";
 
 const records = getRecords();
+const options = [{ value: "", label: "Choose software" }, ...records.map((record) => ({ value: record.id, label: record.name }))];
 const metrics = getMetricState();
 const fields = ["Lifecycle", "Editions", "Categories", "Implementation base", "Languages", "Source availability", "License", "Minecraft versions", "Observed GitHub stars"];
 const rows = records.map((record) => {
@@ -27,17 +30,12 @@ const rows = records.map((record) => {
   <form id="comparison" data-enhancement action={sitePath("compare/")}>
     <div class="comparison-fields">
       {[1, 2, 3, 4].map((index) =>
-        <label class="field" for={`comparison-${index}`}>
-          <span>Software {index}{index > 2 && " (optional)"}</span>
-          <select name="id" id={`comparison-${index}`} data-selection>
-            <option value="">Choose software</option>
-          </select>
-        </label>
+        <FilterField name="id" id={`comparison-${index}`} label={`Software ${index}${index > 2 ? " (optional)" : ""}`} {options} selection />
       )}
     </div>
     <div class="actions">
-      <button type="submit" class="primary">Compare software</button>
-      <button type="reset">Clear selection</button>
+      <Button type="submit">Compare software</Button>
+      <Button variant="outline" type="reset">Clear selection</Button>
     </div>
   </form>
   <noscript><p><a href={sitePath("explore/")}>Explore individual software records</a>. Enable JavaScript to use the comparison controls.</p></noscript>
@@ -60,6 +58,7 @@ const rows = records.map((record) => {
     {rows.map((row) => <div data-id={row.id} data-name={row.name} data-href={row.href} data-fields={JSON.stringify(row.values)} />)}
   </template>
   <script>
+    import { selectValue } from "../../lib/browser";
     const form = document.querySelector<HTMLFormElement>("#comparison");
     const data = document.querySelector<HTMLTemplateElement>("#comparison-data");
     const result = document.querySelector<HTMLElement>("#comparison-matrix");
@@ -81,10 +80,6 @@ const rows = records.map((record) => {
       const announcement = status;
       const feedback = error;
       const columns = header;
-
-      for (const select of selectors) {
-        for (const [id, record] of records) select.append(new Option(record.name, id));
-      }
 
       function render(ids: string[], submitted = false) {
         const unique = [...new Set(ids)];
@@ -133,7 +128,7 @@ const rows = records.map((record) => {
         const ids = new URLSearchParams(location.search).getAll("id").filter(Boolean);
         selectors.forEach((select, index) => {
           const id = ids[index];
-          select.value = records.has(id) ? id : "";
+          selectValue(select, records.has(id) ? id : "");
         });
         render(ids);
       }
@@ -153,10 +148,10 @@ const rows = records.map((record) => {
       });
       form.addEventListener("reset", (event) => {
         event.preventDefault();
-        for (const select of selectors) select.value = "";
+        for (const select of selectors) selectValue(select, "");
         update([]);
         render([]);
-        selectors[0]?.focus();
+        document.getElementById(`${selectors[0]?.id}-trigger`)?.focus();
       });
       window.addEventListener("popstate", restore);
       restore();

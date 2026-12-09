@@ -1,15 +1,19 @@
 ---
+import { RegistrySelect } from "./RegistrySelect";
+
 interface Props {
   name: string;
   label: string;
   options: { value: string; label: string }[];
   id?: string;
+  selection?: boolean;
 }
-const { name, label, options, id = name } = Astro.props;
+const { name, label, options, id = name, selection } = Astro.props;
 ---
-<label class="field" for={id}>
-  <span>{label}</span>
-  <select {id} {name}>
+<div class="field">
+  <label id={`${id}-label`} for={`${id}-trigger`}>{label}</label>
+  <select {id} {name} hidden data-select-state data-selection={selection ? "" : undefined}>
     {options.map((option) => <option value={option.value}>{option.label}</option>)}
   </select>
-</label>
+  <RegistrySelect client:load {id} {options} />
+</div>

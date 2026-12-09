@@ -100,6 +100,10 @@ test("registry content is available with JavaScript disabled", async ({ browser,
     await expect(page.getByRole("heading", { name: "Geyser", level: 1 })).toBeVisible();
     await page.goto("archive/");
     await expect(page.locator('main tr:not([hidden]) a[href*="/software/"]').first()).toBeVisible();
+    await page.goto("open-data/");
+    const disclosure = page.getByText("Records by primary category", { exact: true });
+    await disclosure.press("Enter");
+    await expect(disclosure.locator("..")).toHaveAttribute("open", "");
   } finally {
     await page.close();
   }
@@ -143,25 +147,30 @@ test("theme follows system, persists, and synchronizes across tabs", async ({ br
     const second = await context.newPage();
     await first.goto("./");
     await second.goto("explore/");
-    const control = first.getByRole("combobox", { name: "Theme" });
+    const control = first.getByRole("button", { name: /^Theme:/ });
+    await expect(first.locator("astro-island[ssr]")).toHaveCount(0);
+    const radio = (name: string) => first.getByRole("menuitemradio", { name, exact: true });
     const root = first.locator("html");
-    await expect(control).toHaveValue("system");
+    await expect(control).toHaveText("System");
     await expect(root).toHaveCSS("color-scheme", "light");
     await first.emulateMedia({ colorScheme: "dark" });
     await expect(root).toHaveCSS("color-scheme", "dark");
 
-    await control.selectOption("light");
+    await control.press("Enter");
+    await radio("Light").click();
     await expect(root).toHaveAttribute("data-theme", "light");
     await expect(second.locator("html")).toHaveAttribute("data-theme", "light");
     await first.goto("software/geyser/", { waitUntil: "domcontentloaded" });
     await expect(root).toHaveCSS("color-scheme", "light");
-    await expect(control).toHaveValue("light");
+    await expect(control).toHaveText("Light");
 
-    await control.selectOption("dark");
+    await control.press("Enter");
+    await radio("Dark").click();
     await first.reload();
     await expect(root).toHaveAttribute("data-theme", "dark");
-    await expect(control).toHaveValue("dark");
-    await control.selectOption("system");
+    await expect(control).toHaveText("Dark");
+    await control.press("Enter");
+    await radio("System").click();
     await expect(root).not.toHaveAttribute("data-theme", /.+/);
     await expect(root).toHaveCSS("color-scheme", "dark");
   } finally {
@@ -174,22 +183,24 @@ test("compare restores and validates shareable selections", async ({ page }) => 
   await page.setViewportSize({ width: 390, height: 900 });
   const first = page.getByRole("combobox", { name: "Software 1", exact: true });
   const second = page.getByRole("combobox", { name: "Software 2", exact: true });
-  await expect(first).toHaveValue("paper");
-  await expect(second).toHaveValue("geyser");
+  await expect(first).toHaveText("Paper");
+  await expect(second).toHaveText("Geyser");
   const matrix = page.getByRole("table");
   await expect(matrix.getByRole("link", { name: "Paper", exact: true })).toBeVisible();
   const region = page.getByRole("region", { name: "Software comparison" });
   expect(await region.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   await expect(matrix.getByRole("link", { name: "Geyser", exact: true })).toBeVisible();
 
-  await second.selectOption("paper");
+  await second.click();
+  await page.getByRole("option", { name: "Paper", exact: true }).click();
   await page.getByRole("button", { name: "Compare software" }).click();
   await expect(page.getByText(/distinct|duplicate|different/i).last()).toBeVisible();
 
   await page.goto("software/paper/");
   await page.getByRole("main").getByRole("link", { name: /compare/i }).click();
-  await expect(first).toHaveValue("paper");
-  await second.selectOption("geyser");
+  await expect(first).toHaveText("Paper");
+  await second.click();
+  await page.getByRole("option", { name: "Geyser", exact: true }).click();
   await page.getByRole("button", { name: "Compare software" }).click();
   await expect(page).toHaveURL(/id=paper.*id=geyser/);
   await expect(matrix.getByRole("link", { name: "Geyser", exact: true })).toBeVisible();
@@ -208,6 +219,7 @@ test("nonempty rankings preserve pagination independently when a snapshot is pre
   await page.reload();
   await expect(popularity.getByText(/page 2 of/i)).toBeVisible();
   await expect(downloads.getByText(/page 2 of/i)).toBeVisible();
-  await page.getByRole("combobox", { name: "Primary edition" }).selectOption("java");
+  await page.getByRole("combobox", { name: "Primary edition" }).click();
+  await page.getByRole("option", { name: /^Java/ }).click();
   await expect(page).toHaveURL(/edition=java#downloads-board$/);
 });

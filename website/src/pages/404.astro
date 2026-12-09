@@ -1,11 +1,12 @@
 ---
+import ActionLink from "../components/ActionLink.astro";
 import ReferencePage from "../components/ReferencePage.astro";
 import { sitePath } from "../lib/urls";
 ---
 
 <ReferencePage title="Page not found" description="Use the directory to find a software record or return to the registry home.">
   <div class="actions">
-    <a class="button primary" href={sitePath("explore/")}>Browse software</a>
-    <a class="button" href={sitePath("/")}>Registry home</a>
+    <ActionLink primary href={sitePath("explore/")}>Browse software</ActionLink>
+    <ActionLink href={sitePath("/")}>Registry home</ActionLink>
   </div>
 </ReferencePage>

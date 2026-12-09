@@ -1,4 +1,6 @@
 ---
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getGenerated } from "../lib/data";
 import { label, number } from "../lib/presentation";
@@ -24,15 +26,15 @@ const census = [
 const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) => label(a).localeCompare(label(b), "en"));
 ---
 <SiteLayout title="Minecraft Software Registry" description="Find Minecraft Java and Bedrock software and check the evidence behind each record.">
-  <div class="grid home-grid">
+  <div class="registry-grid home-grid">
     <section class="search-intro" aria-labelledby="home-title">
       <h1 id="home-title">Minecraft Software Registry</h1>
       <p class="lede">Find Minecraft Java and Bedrock software. Check compatibility, development history, and the sources behind each record.</p>
       <form action={explore} role="search" aria-label="Search the registry">
         <label class="field" for="home-search">Search software
-          <input id="home-search" name="q" type="search" placeholder="Name, alias, or keyword" />
+          <Input id="home-search" name="q" type="search" placeholder="Name, alias, or keyword" />
         </label>
-        <button class="primary" type="submit">Search</button>
+        <Button type="submit">Search</Button>
       </form>
       <a class="browse" href={explore}>Browse all software</a>
     </section>
@@ -52,7 +54,7 @@ const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) =>
       {categories.map(([category]) => <li><a href={`${explore}?category=${category}`}>{label(category)}</a></li>)}
     </ul>
   </section>
-  <section class="grid context-links" aria-label="More ways to browse">
+  <section class="registry-grid context-links" aria-label="More ways to browse">
     <div>
       <h2><a href={sitePath("archive/")}>Historical archive</a></h2>
       <p>Follow discontinued and presumed-abandoned projects, and find the separate scopes for dormant and on-hold software.</p>

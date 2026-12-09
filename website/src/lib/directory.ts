@@ -8,7 +8,7 @@ function mountDirectory(root: HTMLElement) {
   const historical = ["discontinued", "presumed-abandoned"];
   const form = root.querySelector<HTMLFormElement>("form");
   const input = form?.querySelector<HTMLInputElement>('input[name="q"]');
-  const selects = Array.from(form?.querySelectorAll<HTMLSelectElement>("select") ?? []);
+  const selects = Array.from(form?.querySelectorAll<HTMLSelectElement>("[data-select-state]") ?? []);
   const sort = root.querySelector<HTMLSelectElement>("select[name=sort]");
   const headings = root.querySelectorAll<HTMLButtonElement>("[data-sort-column]");
   const region = root.querySelector<HTMLElement>("#directory-table");
@@ -35,7 +35,7 @@ function mountDirectory(root: HTMLElement) {
   for (const select of selects) selectValue(select, params.get(select.name));
   if (sort) selectValue(sort, params.get("sort"));
 
-  const extra = Array.from(details?.querySelectorAll<HTMLSelectElement>("select") ?? []);
+  const extra = Array.from(details?.querySelectorAll<HTMLSelectElement>("[data-select-state]") ?? []);
   if (details && extra.some((select) => select.value)) details.open = true;
 
   function render(resetPage = false) {
@@ -112,7 +112,7 @@ function mountDirectory(root: HTMLElement) {
     heading.addEventListener("click", () => {
       if (!sort) return;
       const descending = sort.value === `${heading.value}:ascending`;
-      sort.value = `${heading.value}:${descending ? "descending" : "ascending"}`;
+      selectValue(sort, `${heading.value}:${descending ? "descending" : "ascending"}`);
       render(true);
     });
   }

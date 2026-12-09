@@ -5,6 +5,9 @@ versions in `pnpm-lock.yaml`. `.npmrc` disables dependency lifecycle scripts.
 Review dependency and lockfile changes together and run `pnpm audit`.
 
 Astro generates the static site. Ajv validates JSON Schema Draft 2020-12.
+React and Radix power the vendored shadcn/ui components. Tailwind generates
+their utilities at build time. The
+[shadcn MIT notice](../website/public/licenses/SHADCN-MIT.txt) travels with the site.
 The data checks use Node's built-in test runner. Playwright and axe are
 development dependencies for testing the built site in browsers.
 

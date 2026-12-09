@@ -1,4 +1,5 @@
 ---
+import ActionLink from "../../components/ActionLink.astro";
 import type { Metric } from "../../../../scripts/lib/metrics";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import TableRegion from "../../components/TableRegion.astro";
@@ -104,14 +105,14 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
         return <>{index > 0 && ", "}{url ? <a href={url}>{author.name}</a> : author.name}</>;
       })}</p>}
       <div class="actions">
-        {website && <a class="button primary" href={website}>Official website</a>}
-        {repository && <a class:list={["button", !website && "primary"]} href={repository}>Primary repository</a>}
-        <a class="button" href={`${sitePath("compare/")}?id=${record.id}`}>Compare software</a>
-        <a class="button" href={sitePath(`api/v1/software/${record.id}.json`)}>View raw JSON</a>
+        {website && <ActionLink primary href={website}>Official website</ActionLink>}
+        {repository && <ActionLink primary={!website} href={repository}>Primary repository</ActionLink>}
+        <ActionLink href={`${sitePath("compare/")}?id=${record.id}`}>Compare software</ActionLink>
+        <ActionLink href={sitePath(`api/v1/software/${record.id}.json`)}>View raw JSON</ActionLink>
       </div>
     </header>
 
-    <div class="grid record-grid">
+    <div class="registry-grid record-grid">
       <aside class="record-meta" aria-labelledby="record-meta-title">
         <h2 id="record-meta-title">Classification</h2>
         <dl class="facts stacked-facts">

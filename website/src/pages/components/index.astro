@@ -1,0 +1,8 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { ComponentShowcase } from "../../components/ComponentShowcase";
+---
+<SiteLayout title="Component showcase" description="Review registry components and interaction states.">
+  <header class="page-heading"><h1>Component showcase</h1></header>
+  <ComponentShowcase client:load />
+</SiteLayout>

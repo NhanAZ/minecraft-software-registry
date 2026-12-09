@@ -1,4 +1,5 @@
 ---
+import { Button } from "./ui/button";
 import type { SourceRecord } from "../lib/data";
 import { historical, label, list, number } from "../lib/presentation";
 import { displayDate, sitePath } from "../lib/urls";
@@ -27,7 +28,7 @@ const title = archive ? "Historical software records" : "Software directory resu
     <thead><tr>{columns.map(([column, heading]) =>
       <th scope="col" data-column={column} aria-sort={!archive && column === "name" ? "ascending" : undefined} class:list={[column === "stars" && "number"]}>
         <span data-static-heading>{heading}</span>
-        {!archive && <button type="button" value={column} data-sort-column data-enhancement>{heading} <span aria-hidden="true"></span></button>}
+        {!archive && <Button variant="outline" type="button" value={column} data-sort-column data-enhancement>{heading} <span aria-hidden="true"></span></Button>}
       </th>
     )}</tr></thead>
     <tbody id={archive ? "archive-results" : "software-results"}>
@@ -63,9 +64,9 @@ const title = archive ? "Historical software records" : "Software directory resu
 </TableRegion>
 <style>
   :global(html[data-js]) [data-static-heading]:has(+ button) { display: none; }
-  thead button { min-block-size: 44px; padding-inline: 0; margin-block: -12px; border: 0; background: transparent; color: inherit; font-weight: inherit; gap: 4px; }
-  thead button:hover:not(:disabled) { background: transparent; text-decoration: underline; }
-  thead button span::after { content: "↕"; font-size: .75rem; }
-  th[aria-sort="ascending"] button span::after { content: "↑"; }
-  th[aria-sort="descending"] button span::after { content: "↓"; }
+  thead :global(button) { min-block-size: 44px; padding-inline: 0; margin-block: -12px; border: 0; background: transparent; color: inherit; font-weight: inherit; gap: 4px; }
+  thead :global(button):hover:not(:disabled) { background: transparent; text-decoration: underline; }
+  thead :global(button) :global(span)::after { content: "↕"; font-size: .75rem; }
+  th[aria-sort="ascending"] :global(button) :global(span)::after { content: "↑"; }
+  th[aria-sort="descending"] :global(button) :global(span)::after { content: "↓"; }
 </style>

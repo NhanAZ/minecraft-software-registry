@@ -1,0 +1,8 @@
+---
+import { buttonVariants } from "./ui/button";
+
+interface Props { href: string; primary?: boolean }
+const { href, primary = false } = Astro.props;
+const variant = primary ? "default" : "outline";
+---
+<a {href} data-variant={variant} class={buttonVariants({ variant })}><slot /></a>

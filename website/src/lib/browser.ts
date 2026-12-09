@@ -6,6 +6,7 @@ export function writeUrl(params: URLSearchParams) {
 export function selectValue(select: HTMLSelectElement, requested: string | null) {
   if (requested !== null && Array.from(select.options).some((option) => option.value === requested)) {
     select.value = requested;
+    select.dispatchEvent(new Event("registry-select-sync"));
   }
 }
 
