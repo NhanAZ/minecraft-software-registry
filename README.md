@@ -11,9 +11,11 @@ server extensions, and protocol libraries first. It preserves useful historical
 records and distinguishes unknown lifecycle data from unsupported software.
 Popularity is a discovery and activity signal. It is not a measure of quality.
 
-The initial seed contains three projects with official source links. Their
-lifecycle is `unknown` until reviewed. Automated observations are not editorial
-decisions. No metrics are checked into the curated dataset.
+The current seed contains 15 projects with public primary sources across Java
+and Bedrock servers, proxies, protocol tooling, mod loaders, and server
+extensions. Lifecycle status remains `unknown` until editorially reviewed.
+Automated observations are not editorial decisions. No metrics are checked
+into the curated dataset.
 
 ## Work locally
 

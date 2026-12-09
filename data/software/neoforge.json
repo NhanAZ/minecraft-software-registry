@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neoforge",
+  "name": "NeoForge",
+  "aliases": [],
+  "summary": "A community modding API and loader for Minecraft Java Edition, based on Forge.",
+  "editions": ["java"],
+  "primaryEdition": "java",
+  "categories": ["mod-loader"],
+  "primaryCategory": "mod-loader",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["loader"],
+  "languages": ["Java"],
+  "tags": ["mods", "forge"],
+  "sourceAvailability": "open-source",
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "NeoForge has a public repository, official user and developer documentation, and a distinct Java Edition modding role.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["neoforge-repository"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [{"url": "https://github.com/neoforged/NeoForge", "role": "primary", "sourceId": "neoforge-repository"}]
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "neoforge-repository", "url": "https://github.com/neoforged/NeoForge", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes NeoForge as a modding API for Minecraft Java Edition based on Forge.", "The README provides an installation path and links to official documentation.", "The repository describes NeoForge as free, open-source, and community-oriented."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

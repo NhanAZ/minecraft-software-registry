@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "floodgate",
+  "name": "Floodgate",
+  "aliases": [],
+  "summary": "A Geyser companion that lets Bedrock accounts connect to supported Java servers without a Java account.",
+  "editions": ["bedrock", "java", "multi-edition"],
+  "primaryEdition": "multi-edition",
+  "categories": ["server-extension"],
+  "primaryCategory": "server-extension",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["extension"],
+  "languages": ["Java"],
+  "tags": ["authentication", "bedrock", "geyser"],
+  "sourceAvailability": "open-source",
+  "license": {"expression": "MIT", "sourceIds": ["floodgate-repository"]},
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "Floodgate has a public repository, official setup documentation, and a distinct account-authentication role used with Geyser.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["floodgate-repository", "floodgate-docs"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {"url": "https://geysermc.org/wiki/floodgate/", "sourceId": "floodgate-docs"},
+    "repositories": [{"url": "https://github.com/GeyserMC/Floodgate", "role": "primary", "sourceId": "floodgate-repository"}]
+  },
+  "relationships": [
+    {
+      "type": "depends-on",
+      "target": {"softwareId": "geyser"},
+      "sourceIds": ["floodgate-docs"],
+      "differenceSummary": "Floodgate supplies Bedrock account authentication for supported Geyser setups and does not replace Geyser."
+    }
+  ],
+  "sources": [
+    {"id": "floodgate-repository", "url": "https://github.com/GeyserMC/Floodgate", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes Floodgate as a hybrid-mode plugin for connections from Geyser to online-mode servers.", "The repository contains platform modules for Spigot, BungeeCord, and Velocity.", "The repository identifies the project license as MIT."]},
+    {"id": "floodgate-docs", "url": "https://geysermc.org/wiki/floodgate/", "type": "official-docs", "checkedAt": "2026-12-09", "claims": ["The official documentation describes Bedrock accounts joining Java Edition servers without a Java Edition account.", "The documentation says Floodgate is installed in addition to Geyser."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "luckperms",
+  "name": "LuckPerms",
+  "aliases": [],
+  "summary": "A permissions system for Minecraft servers that organizes player access through groups and permissions.",
+  "editions": ["java", "bedrock", "multi-edition"],
+  "primaryEdition": "multi-edition",
+  "categories": ["server-extension"],
+  "primaryCategory": "server-extension",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["extension"],
+  "languages": ["Java"],
+  "tags": ["permissions", "access-control", "plugins"],
+  "sourceAvailability": "open-source",
+  "license": {"expression": "MIT", "sourceIds": ["luckperms-repository"]},
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "LuckPerms has a public repository, documented downloads and build instructions, and a distinct server permissions role across multiple platforms.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["luckperms-repository", "luckperms-docs"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "website": {"url": "https://luckperms.net/", "sourceId": "luckperms-repository"},
+    "repositories": [{"url": "https://github.com/LuckPerms/LuckPerms", "role": "primary", "sourceId": "luckperms-repository"}],
+    "docs": {"url": "https://github.com/LuckPerms/wiki/blob/master/pages/Installation.md", "sourceId": "luckperms-docs"}
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "luckperms-repository", "url": "https://github.com/LuckPerms/LuckPerms", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The README describes LuckPerms as a permissions plugin that lets server admins create groups and assign permissions.", "The project lists platform modules including Bukkit, BungeeCord, Fabric, Forge, Nukkit, Sponge, and Velocity.", "The repository provides build instructions and identifies the license as MIT."]},
+    {"id": "luckperms-docs", "url": "https://github.com/LuckPerms/wiki/blob/master/pages/Installation.md", "type": "official-docs", "checkedAt": "2026-12-09", "claims": ["The official installation guide recommends Nukkit for servers running Minecraft Bedrock Edition."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

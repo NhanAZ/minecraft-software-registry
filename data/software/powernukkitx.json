@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "powernukkitx",
+  "name": "PowerNukkitX",
+  "aliases": ["PNX"],
+  "summary": "An open-source Bedrock Edition server implementation written in Java with plugin support.",
+  "editions": ["bedrock"],
+  "primaryEdition": "bedrock",
+  "categories": ["server-software"],
+  "primaryCategory": "server-software",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["server"],
+  "languages": ["Java"],
+  "tags": ["plugins", "nukkit"],
+  "sourceAvailability": "open-source",
+  "license": {"expression": "LGPL-3.0", "sourceIds": ["powernukkitx-repository"]},
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "PowerNukkitX has a public repository, documented setup, and a distinct Java-based Bedrock server implementation.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["powernukkitx-repository"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [{"url": "https://github.com/PowerNukkitX/PowerNukkitX", "role": "primary", "sourceId": "powernukkitx-repository"}]
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "powernukkitx-repository", "url": "https://github.com/PowerNukkitX/PowerNukkitX", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes PowerNukkitX as Minecraft Bedrock Edition server software written in Java.", "The project describes plugin support and documents a getting-started path.", "The repository identifies the project license as LGPL-3.0."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

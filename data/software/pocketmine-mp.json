@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pocketmine-mp",
+  "name": "PocketMine-MP",
+  "aliases": ["PocketMine"],
+  "summary": "A customizable Bedrock server implementation with a plugin API, written primarily in PHP.",
+  "editions": ["bedrock"],
+  "primaryEdition": "bedrock",
+  "categories": ["server-software"],
+  "primaryCategory": "server-software",
+  "implementationBase": "standalone",
+  "deliveryTypes": ["server"],
+  "languages": ["PHP", "C", "C++"],
+  "tags": ["plugins", "historical"],
+  "sourceAvailability": "open-source",
+  "license": {"expression": "LGPL-3.0", "sourceIds": ["pocketmine-repository"]},
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "PocketMine-MP has a public historical repository, documented server and plugin usage, and a distinct Bedrock server role.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "ARC-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "The public repository is archived and read-only and contains a maintainer end-of-support announcement. Editorial lifecycle classification remains pending.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "archived",
+    "sourceIds": ["pocketmine-repository"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [{"url": "https://github.com/pmmp/PocketMine-MP", "role": "primary", "sourceId": "pocketmine-repository"}]
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "pocketmine-repository", "url": "https://github.com/pmmp/PocketMine-MP", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes PocketMine-MP as customizable Minecraft Bedrock server software with a plugin API.", "The project is built primarily in PHP with C and C++ components, and its repository identifies LGPL-3.0 licensing.", "The repository was archived on July 9, 2026 and contains an end-of-support announcement from the maintainers."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}

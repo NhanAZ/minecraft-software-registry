@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "viaversion",
+  "name": "ViaVersion",
+  "aliases": [],
+  "summary": "A protocol translation project that lets newer Minecraft clients join older Java servers and proxies.",
+  "editions": ["java"],
+  "primaryEdition": "java",
+  "categories": ["protocol-library", "server-extension"],
+  "primaryCategory": "protocol-library",
+  "implementationBase": "unknown",
+  "deliveryTypes": ["library", "extension"],
+  "languages": ["Java"],
+  "tags": ["protocol-translation", "client-compatibility"],
+  "sourceAvailability": "open-source",
+  "license": {"expression": "GPL-3.0", "sourceIds": ["viaversion-repository"]},
+  "maturity": "unknown",
+  "listing": {
+    "level": "independent",
+    "reason": "ViaVersion has a public repository, official installation guidance, and a distinct protocol translation role across supported Java server platforms.",
+    "ruleIds": ["INC-001", "INC-002", "INC-003", "CLS-001"],
+    "policyVersion": "0.1.0",
+    "reviewedAt": "2026-12-09"
+  },
+  "lifecycle": {
+    "status": "unknown",
+    "confidence": "unknown",
+    "reason": "No editorial lifecycle review has been completed. Repository observations alone do not establish a lifecycle status.",
+    "lastMeaningfulActivity": null,
+    "discontinuedAt": null,
+    "availability": "available",
+    "repositoryState": "public",
+    "sourceIds": ["viaversion-repository", "viaversion-docs"],
+    "reviewedAt": "2026-12-09",
+    "history": []
+  },
+  "links": {
+    "repositories": [{"url": "https://github.com/ViaVersion/ViaVersion", "role": "primary", "sourceId": "viaversion-repository"}],
+    "docs": {"url": "https://github.com/ViaVersion/ViaVersion/wiki/Installation", "sourceId": "viaversion-docs"}
+  },
+  "relationships": [],
+  "sources": [
+    {"id": "viaversion-repository", "url": "https://github.com/ViaVersion/ViaVersion", "type": "repository", "checkedAt": "2026-12-09", "claims": ["The repository describes ViaVersion as allowing newer Minecraft clients to connect to older server versions.", "The base JAR runs on Paper and Velocity, with platform projects for additional environments.", "The repository provides a GPL-3.0 license and links to official downloads and documentation."]},
+    {"id": "viaversion-docs", "url": "https://github.com/ViaVersion/ViaVersion/wiki/Installation", "type": "official-docs", "checkedAt": "2026-12-09", "claims": ["The installation guide documents ViaVersion on Paper-compatible servers or Velocity and explains where it can be installed in a proxy setup."]}
+  ],
+  "addedAt": "2026-12-09",
+  "lastReviewedAt": "2026-12-09"
+}
