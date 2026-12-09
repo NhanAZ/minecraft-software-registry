@@ -26,6 +26,10 @@ test("public HTML, static assets, and machine-readable routes resolve", async ({
   }
   expect(errors).toEqual([]);
 
+  await page.goto("./");
+  expect(await page.locator('link[rel="manifest"]').getAttribute("href")).toMatch(/site\.webmanifest$/);
+  expect(await page.locator('link[rel="icon"]').count()).toBeGreaterThanOrEqual(3);
+
   const manifestResponse = await request.get("api/v1/manifest.json");
   const manifest = await manifestResponse.json();
   expect(manifest.build.basePath).toBe(new URL(baseURL!).pathname.replace(/\/$/, "") || "/");
@@ -36,6 +40,9 @@ test("public HTML, static assets, and machine-readable routes resolve", async ({
     "api/v1/software/geyser.json", "api/v1/rankings/basic-v1.json", "api/v1/rankings/basic-v2.json",
     "api/v1/schemas/software.schema.json", "api/v1/taxonomy/editions.json",
     "licenses/MIT.txt", "licenses/CC0-1.0.txt", "licenses/CC-BY-4.0.txt", "licenses/OREUI-MPL-2.0.txt",
+    "favicon.ico", "favicon-16x16.png", "favicon-32x32.png", "apple-touch-icon.png",
+    "android-chrome-192x192.png", "android-chrome-512x512.png", "android-chrome-512x512-maskable.png",
+    "site.webmanifest",
     "llms.txt", "robots.txt", "sitemap.xml", "404.html",
   ]) {
     const result = await request.get(path);

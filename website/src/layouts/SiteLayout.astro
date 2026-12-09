@@ -31,7 +31,13 @@ const active = (path: string) => Astro.url.pathname === sitePath(path);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
+    <link rel="icon" href={sitePath("favicon-32x32.png")} type="image/png" sizes="32x32" />
+    <link rel="icon" href={sitePath("favicon-16x16.png")} type="image/png" sizes="16x16" />
+    <link rel="icon" href={sitePath("favicon.ico")} type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href={sitePath("apple-touch-icon.png")} />
+    <link rel="manifest" href={sitePath("site.webmanifest")} />
+    <meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14191d" media="(prefers-color-scheme: dark)" />
     {canonical && <link rel="canonical" href={canonical} />}
     <title>{pageTitle}</title>
   </head>
