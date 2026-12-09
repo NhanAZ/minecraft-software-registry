@@ -74,6 +74,23 @@ The live metrics collector was not run from the local machine. The publish
 workflow performs bounded public GitHub API collection when triggered from the
 default branch and retains the resulting state snapshot as an Actions artifact.
 
+## Deployment verification
+
+- Commit `60db948` was pushed to `main` on 2026-12-09.
+- GitHub Actions run [48245039093](https://github.com/NhanAZ/minecraft-software-registry/actions/runs/48245039093)
+  completed successfully. Both the bounded build/collection job and Pages
+  deployment job passed.
+- The public homepage returned HTTP 200 and displayed 45 sourced project
+  records. The public `/api/v1/index.json` returned 45 records.
+- The deployed OreUI stylesheet returned HTTP 200 at the project Pages base
+  path, was 117,905 bytes, and contained the expected `ore-navbar` styles.
+- A live browser check showed the 45-record homepage with its styled OreUI
+  navigation, catalog cards, and statistics. This confirms the earlier
+  screenshot's three-record page was an older deployment.
+- GitHub reported a Node.js 20 deprecation annotation for the nested
+  `actions/upload-artifact` used by `actions/upload-pages-artifact`. The Pages
+  build and deployment still succeeded; see [MAINTENANCE.md](../MAINTENANCE.md).
+
 ## Related decision
 
 See [Decision 0004: Expand the software catalog](decisions/0004-catalog-expansion.md)
