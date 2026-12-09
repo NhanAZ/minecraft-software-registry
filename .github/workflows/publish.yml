@@ -77,7 +77,6 @@ jobs:
         run: pnpm validate:data
 
       - name: Refresh due observations
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish')
         run: pnpm sync -- --live --mode "$REGISTRY_SYNC_MODE"
 
       - name: Typecheck and run offline tests
