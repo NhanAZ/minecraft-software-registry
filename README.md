@@ -4,6 +4,8 @@ An openly licensed, evidence-based registry for Minecraft Java Edition,
 Bedrock Edition, and related software. The repository is the source of truth. The website is a
 read-only static directory with machine-readable exports.
 
+**Website:** [Minecraft Software Registry](https://nhanaz.github.io/minecraft-software-registry/).
+
 The registry covers server software, proxies, protocol bridges, mod loaders,
 server extensions, and protocol libraries first. It preserves useful historical
 records and distinguishes unknown lifecycle data from unsupported software.
@@ -73,6 +75,7 @@ independent and is not affiliated with Mojang or Microsoft.
 
 ## Automation status
 
-CI validation, a daily observation and Pages publication workflow, and a
-quarterly tracking Issue workflow are included. Follow
-[MAINTENANCE.md](MAINTENANCE.md) for one-time setup and recovery steps.
+The public GitHub Pages site is live. The first manual publish completed on
+2026-12-09. A daily observation and Pages publication workflow and a quarterly
+tracking Issue workflow are configured. Follow [MAINTENANCE.md](MAINTENANCE.md)
+for recovery steps and schedule limitations.

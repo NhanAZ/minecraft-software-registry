@@ -1,6 +1,6 @@
 # ADR 0001: Static, data-first registry
 
-**Status:** Accepted. GitHub Pages publication is configured separately.
+**Status:** Accepted. GitHub Pages is published from Actions.
 
 ## Context
 
