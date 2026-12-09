@@ -8,6 +8,11 @@ const cssPath = join(packageDir, "styles.css");
 const outputPath = join(root, "website", "src", "styles", "oreui.sanitized.css");
 const iconOutput = join(root, "website", "src", "styles", "icons");
 const noticeOutput = join(root, "website", "public", "licenses", "OREUI-MPL-2.0.txt");
+const projectLicenses = [
+  ["LICENSE", "MIT.txt"],
+  ["LICENSE-DATA", "CC0-1.0.txt"],
+  ["LICENSE-DOCUMENTATION", "CC-BY-4.0.txt"],
+];
 
 let css = await readFile(cssPath, "utf8");
 const fontFacePattern = /@font-face\s*\{[^}]*\}/gi;
@@ -31,4 +36,7 @@ for (const icon of await readdir(join(packageDir, "icons"))) {
   await copyFile(join(packageDir, "icons", icon), join(iconOutput, icon));
 }
 await copyFile(join(root, "node_modules", "oreui-web", "LICENSE"), noticeOutput);
-console.log(`Prepared OreUI stylesheet without bundled fonts. ${Buffer.byteLength(css)} CSS bytes, ${await readdir(iconOutput).then((icons) => icons.length)} SVG icons, MPL-2.0 notice included.`);
+for (const [source, name] of projectLicenses) {
+  await copyFile(join(root, source), join(root, "website", "public", "licenses", name));
+}
+console.log(`Prepared OreUI stylesheet without bundled fonts. ${Buffer.byteLength(css)} CSS bytes, ${await readdir(iconOutput).then((icons) => icons.length)} SVG icons, dependency and project license notices included.`);

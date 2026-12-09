@@ -9,6 +9,9 @@ website/.astro/
 website/src/styles/oreui.sanitized.css
 website/src/styles/icons/
 website/public/licenses/OREUI-MPL-2.0.txt
+website/public/licenses/MIT.txt
+website/public/licenses/CC0-1.0.txt
+website/public/licenses/CC-BY-4.0.txt
 *.log
 .env
 .env.*

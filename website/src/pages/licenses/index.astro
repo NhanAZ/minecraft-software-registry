@@ -1,0 +1,32 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGenerated, repositoryUrl } from "../../lib/data";
+import { sitePath } from "../../lib/urls";
+const manifest = getGenerated<any>("manifest.json");
+const repo = manifest.build.endpoints.repositoryUrl ?? repositoryUrl();
+const branch = manifest.build.defaultBranch;
+---
+
+<SiteLayout title="Licenses" description="Licenses for the registry's original code, curated data, documentation, and third-party components.">
+  <section class="page-wrap prose">
+    <header class="page-intro">
+      <p class="eyebrow">Reuse and attribution</p>
+      <h1>Licenses for each kind of work.</h1>
+      <p class="lede">The project grants separate licenses for its original code, curated data, and documentation. Each grant has a defined scope.</p>
+    </header>
+
+    <h2>Original source code</h2>
+    <p>Original source code is licensed under the <a href={sitePath("licenses/MIT.txt")}>MIT License</a>.</p>
+
+    <h2>Original curated data</h2>
+    <p>The project's original selection, arrangement, and factual contributions in the curated dataset are dedicated to the public domain under <a href={sitePath("licenses/CC0-1.0.txt")}>CC0 1.0 Universal</a>. This does not grant rights in third-party expressive text, software, marks, or linked content.</p>
+
+    <h2>Original documentation</h2>
+    <p>Original project prose, policies, and documentation are licensed under <a href={sitePath("licenses/CC-BY-4.0.txt")}>Creative Commons Attribution 4.0 International</a>. Credit the Minecraft Software Registry, link to the license, and indicate changes when practical.</p>
+
+    <h2>Third-party materials</h2>
+    <p>External project names, trademarks, descriptions, images, and software remain subject to their owners' rights and terms. Registry links do not grant permission to reuse those materials. OreUI is used under MPL-2.0; its notice is available as <a href={sitePath("licenses/OREUI-MPL-2.0.txt")}>OreUI's license notice</a>. Unlicensed Minecraft fonts have been excluded from the published site.</p>
+
+    {repo && branch && <p>For the repository-wide scope and exclusions, read <a href={`${repo}/blob/${branch}/DATA_LICENSE.md`} rel="noopener noreferrer">the licensing policy</a>.</p>}
+  </section>
+</SiteLayout>

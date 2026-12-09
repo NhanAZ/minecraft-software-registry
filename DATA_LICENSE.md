@@ -1,20 +1,29 @@
-# Data and documentation licensing status
+# Licensing and third-party material
 
-No license has been granted for this repository's curated dataset or original
-documentation. The proposed defaults are CC0-1.0 for data and CC-BY-4.0 for
-documentation. They remain proposals until the repository owner confirms that
-they have the rights to make those grants and chooses to apply them.
+The project applies separate licenses to original code, curated data, and
+documentation:
 
-Software records contain factual descriptions and links to their official
-sources. They do not grant rights to software, logos, names, documentation, or
-other third-party material. OreUI is distributed under MPL-2.0. Its license
-notice is copied to the generated site. OreUI's bundled Minecraft fonts have
-an unknown license and are removed before publication.
+- Original source code: MIT License, in [`LICENSE`](LICENSE).
+- Original curated dataset in `data/`: CC0 1.0 Universal, in
+  [`LICENSE-DATA`](LICENSE-DATA).
+- Original project prose, policies, and documentation: CC BY 4.0, in
+  [`LICENSE-DOCUMENTATION`](LICENSE-DOCUMENTATION).
 
-## Release gate
+The repository owner confirmed the right to make these grants for the
+project's original materials. These licenses do not cover third-party
+copyrighted text, images, icons, fonts, logos, software, or other material
+identified with a separate license or attribution. Names and trademarks remain
+with their respective owners. Software records point to external projects and
+do not transfer rights in those projects or their materials. Reusers should
+check the cited source and any applicable terms before reusing third-party
+content.
 
-Before a public release, the owner should choose a license for original code,
-curated data, and original prose separately. Confirm rights for every dataset
-field that reproduces third-party text or media. Add license files and notices
-only after that review. Until then, do not describe this repository as
-open-licensed.
+The CC0 grant applies to the project's original curated selection and
+organization and to factual values contributed by this project. It does not
+relicense expressive descriptions copied from third parties. Project names,
+trademarks, and linked destinations are not claimed as project-owned works.
+
+OreUI is distributed under MPL-2.0. Its license notice is copied to the
+generated site. OreUI's bundled Minecraft fonts have an unknown license and
+are removed before publication. See the generated
+[`OreUI license notice`](website/public/licenses/OREUI-MPL-2.0.txt).

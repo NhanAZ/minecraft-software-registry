@@ -1,7 +1,6 @@
 # ADR 0001: Static, data-first registry
 
-**Status:** Accepted as an implementation default. Owner approval is still
-needed for public hosting and legal terms.
+**Status:** Accepted. GitHub Pages publication is configured separately.
 
 ## Context
 
@@ -22,5 +21,5 @@ owner configuration for a custom domain.
 
 The browser needs no secret or server. Searches use static indexes. Workflow
 state can be lost after artifact retention and Pages publication loss. No
-unlicensed font is included. Licensing for original code, data, and prose
-remains unresolved and must be chosen by the owner before public release.
+unlicensed font is included. The separate original-work license grants are
+recorded in [ADR 0002](0002-licensing.md).

@@ -1,7 +1,7 @@
 # Minecraft Software Registry
 
-An open, evidence-based registry for Minecraft Java Edition, Bedrock Edition,
-and related software. The repository is the source of truth. The website is a
+An openly licensed, evidence-based registry for Minecraft Java Edition,
+Bedrock Edition, and related software. The repository is the source of truth. The website is a
 read-only static directory with machine-readable exports.
 
 The registry covers server software, proxies, protocol bridges, mod loaders,
@@ -59,14 +59,20 @@ relevant policies before proposing a record. Include stable source URLs and a
 checked date for each claim. Unknown values should stay unknown. Maintainers
 review software listings, lifecycle changes, policy, and scoring changes.
 
-The repository's working name and licensing status are not final. See
-[DATA_LICENSE.md](DATA_LICENSE.md) and [GOVERNANCE.md](GOVERNANCE.md). The
-project is independent and is not affiliated with Mojang or Microsoft.
+The original code is under MIT, original curated data is dedicated under CC0
+1.0, and original documentation is under CC BY 4.0. These grants exclude
+third-party material. See [DATA_LICENSE.md](DATA_LICENSE.md), [the license
+files](#licenses), and [GOVERNANCE.md](GOVERNANCE.md). The project is
+independent and is not affiliated with Mojang or Microsoft.
+
+## Licenses
+
+- [Code: MIT](LICENSE)
+- [Original curated data: CC0 1.0](LICENSE-DATA)
+- [Original documentation: CC BY 4.0](LICENSE-DOCUMENTATION)
 
 ## Automation status
 
 CI validation, a daily observation and Pages publication workflow, and a
-quarterly tracking Issue workflow are included. GitHub Pages has not been
-enabled for this repository. Scheduled workflows and a live deployment have
-not been run from this local checkout. Follow [MAINTENANCE.md](MAINTENANCE.md)
-for one-time setup and recovery steps.
+quarterly tracking Issue workflow are included. Follow
+[MAINTENANCE.md](MAINTENANCE.md) for one-time setup and recovery steps.

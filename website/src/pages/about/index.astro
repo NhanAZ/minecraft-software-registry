@@ -7,7 +7,7 @@ const repo = manifest.build.endpoints.repositoryUrl ?? repositoryUrl();
 const branch = manifest.build.defaultBranch;
 ---
 
-<SiteLayout title="About the registry" description="Learn about registry scope, evidence, privacy, governance, and licensing status.">
+<SiteLayout title="About the registry" description="Learn about registry scope, evidence, privacy, governance, and licensing.">
   <section class="page-wrap prose">
     <header class="page-intro">
       <p class="eyebrow">About this project</p>
@@ -27,9 +27,9 @@ const branch = manifest.build.defaultBranch;
     <h2>Brand and affiliation</h2>
     <p>Minecraft is a trademark of Mojang and Microsoft. This is an independent community registry and is not affiliated with, endorsed by, or sponsored by Mojang or Microsoft. The working project name is not a confirmed brand.</p>
 
-    <h2>Licensing status</h2>
-    <p>No code, dataset, or documentation license has been applied. Proposed licenses need owner confirmation and a rights review. A factual link to third-party software does not transfer the software's license or grant rights to its logos and documentation.</p>
-    <p>OreUI is used as an MPL-2.0 dependency. Its bundled Minecraft fonts have an unknown license and are excluded from the published site. The generated output includes OreUI's license notice.</p>
+    <h2>Licensing</h2>
+    <p>Original code is under the MIT License, original curated data is dedicated under CC0 1.0, and original project prose is under CC BY 4.0. These grants exclude third-party expressive material, names, trademarks, and assets. Read the <a href={sitePath("licenses/")}>license details and notices</a> before reuse.</p>
+    <p>OreUI is an MPL-2.0 dependency. Its bundled Minecraft fonts have an unknown license and are excluded from the published site. The generated output includes OreUI's license notice.</p>
 
     <h2>Current snapshot</h2>
     <p>Dataset version {manifest.datasetVersion}. Build generated {displayDate(manifest.build.generatedAt)}. Last successful metrics sync {manifest.build.lastSuccessfulSync ? displayDate(manifest.build.lastSuccessfulSync) : "not yet recorded"}.</p>
