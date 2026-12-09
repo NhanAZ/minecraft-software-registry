@@ -1,221 +1,86 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import StatusTag from "../../components/StatusTag.astro";
-import { getRecords, getMetricState } from "../../lib/data";
-import { displayDate, readable, sitePath } from "../../lib/urls";
+import FilterField from "../../components/FilterField.astro";
+import DirectoryTable from "../../components/DirectoryTable.astro";
+import Pagination from "../../components/Pagination.astro";
+import { getMetricState, getRecords } from "../../lib/data";
+import { collator, lifecycles, lineageFamilies, options } from "../../lib/presentation";
+import { displayDate, sitePath } from "../../lib/urls";
 
-const records = getRecords();
-const snapshot = getMetricState();
-const categories = [...new Set(records.flatMap((record) => record.categories))].sort();
-const editions = [...new Set(records.flatMap((record) => record.editions))].sort();
-const statuses = ["active", "maintained", "on-hold", "dormant", "presumed-abandoned", "discontinued", "unknown"];
-const numberFormat = new Intl.NumberFormat("en");
+const records = getRecords().sort((a, b) => collator.compare(a.name, b.name) || collator.compare(a.id, b.id));
+const metrics = getMetricState();
+const editions = options("All editions", records.flatMap((record) => record.editions).sort());
+const categories = options("All categories", records.flatMap((record) => record.categories).sort());
+const listing = options("All listings", ["independent", "variant", "watchlist"]);
+const languages = options("All languages", records.flatMap((record) => record.languages).sort(collator.compare), (value) => value);
+const sources = options("All availability states", ["open-source", "source-available", "closed-source", "unknown"]);
+const grouped = lineageFamilies(records);
+const families = [{ value: "", label: "All families" }, ...grouped];
+const familyById = new Map(grouped.flatMap((group) => group.members.map((record) => [record.id, group.value])));
+const sorts = [
+  { value: "name:ascending", label: "Name (A to Z)" },
+  { value: "name:descending", label: "Name (Z to A)" },
+  ...[["edition", "Edition"], ["category", "Category"], ["lifecycle", "Lifecycle"]].flatMap(([value, label]) => [
+    { value: `${value}:ascending`, label: `${label} (A to Z)` },
+    { value: `${value}:descending`, label: `${label} (Z to A)` },
+  ]),
+  { value: "stars:descending", label: "GitHub stars (most first)" },
+  { value: "stars:ascending", label: "GitHub stars (fewest first)" },
+];
 ---
-
-<SiteLayout title="Explore software" description="Search, compare, and sort Minecraft software by edition, category, lifecycle, and observed GitHub metrics.">
-  <section class="page-wrap directory-page">
-    <header class="directory-heading">
-      <div>
-        <p class="eyebrow">Software registry</p>
-        <h1>Explore software</h1>
+<SiteLayout title="Explore software" description="Search, filter, and sort the registry by edition, category, lifecycle, and project metrics.">
+  <header class="page-heading">
+    <h1>Explore software</h1>
+    <p class="lede">Search the directory of Minecraft software and open a record for its evidence.</p>
+  </header>
+  <div data-directory="explore">
+    <form class="filters" id="directory-filters" aria-label="Search and filter software" data-enhancement>
+      <label class="field search-field" for="software-search">
+        <span>Search software</span>
+        <input name="q" id="software-search" type="search" placeholder="Name, alias, or keyword" />
+      </label>
+      <FilterField name="edition" id="edition-filter" label="Edition" options={editions} />
+      <FilterField name="category" id="category-filter" label="Category" options={categories} />
+      <FilterField name="lifecycle" id="status-filter" label="Lifecycle" options={options("All lifecycle states", lifecycles)} />
+      <button id="clear-filters" type="button" data-clear>Clear filters</button>
+      <details>
+        <summary>More filters <span data-extra-count></span></summary>
+        <div class="filters">
+          <FilterField name="listing" label="Listing level" options={listing} />
+          <FilterField name="language" label="Language" options={languages} />
+          <FilterField name="source" label="Source availability" options={sources} />
+          <FilterField name="family" label="Lineage family" options={families} />
+          <FilterField name="editionScope" label="Edition match" options={[{ value: "", label: "Any listed edition" }, { value: "primary", label: "Primary edition only" }]} />
+        </div>
+      </details>
+    </form>
+    <div class="results-head">
+      <p id="results-summary" data-results aria-live="polite" tabindex="-1">{records.length} software records.</p>
+      <div data-sort-control data-enhancement>
+        <FilterField name="sort" id="sort-by" label="Sort by" options={sorts} />
       </div>
-      <p class="quiet-meta">{records.length} records · metrics observed {snapshot.lastSuccessfulSync ? displayDate(snapshot.lastSuccessfulSync) : "not yet collected"}</p>
-    </header>
-
-    <div class="directory-layout">
-      <aside aria-labelledby="filter-title">
-        <ore-container class="filter-panel" variant="dark">
-          <h2 id="filter-title">Search and filter</h2>
-          <div class="filter-field directory-search">
-            <ore-textfield class="search-input" id="software-search" type="search" label="Search software" placeholder="Name, alias, or capability" autocomplete="off"></ore-textfield>
-          </div>
-          <div class="filter-field">
-            <span class="filter-label" id="edition-label">Edition</span>
-            <ore-dropdown id="edition-filter" aria-labelledby="edition-label" variant="bordered" value="">
-              <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter by edition"><span class="ore-dropdown-trigger-label">All editions</span></ore-button>
-              <div class="ore-dropdown-menu">
-                <button class="ore-dropdown-item" type="button" data-value="">All editions</button>
-                {editions.map((edition) => <button class="ore-dropdown-item" type="button" data-value={edition}>{readable(edition)}</button>)}
-              </div>
-            </ore-dropdown>
-          </div>
-          <div class="filter-field">
-            <span class="filter-label" id="category-label">Category</span>
-            <ore-dropdown id="category-filter" aria-labelledby="category-label" variant="bordered" value="">
-              <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter by category"><span class="ore-dropdown-trigger-label">All categories</span></ore-button>
-              <div class="ore-dropdown-menu">
-                <button class="ore-dropdown-item" type="button" data-value="">All categories</button>
-                {categories.map((category) => <button class="ore-dropdown-item" type="button" data-value={category}>{readable(category)}</button>)}
-              </div>
-            </ore-dropdown>
-          </div>
-          <div class="filter-field">
-            <span class="filter-label" id="status-label">Lifecycle</span>
-            <ore-dropdown id="status-filter" aria-labelledby="status-label" variant="bordered" value="">
-              <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter by lifecycle"><span class="ore-dropdown-trigger-label">All lifecycle states</span></ore-button>
-              <div class="ore-dropdown-menu">
-                <button class="ore-dropdown-item" type="button" data-value="">All lifecycle states</button>
-                {statuses.map((status) => <button class="ore-dropdown-item" type="button" data-value={status}>{readable(status)}</button>)}
-              </div>
-            </ore-dropdown>
-          </div>
-          <ore-button id="clear-filters" type="button" color="secondary">Clear filters</ore-button>
-        </ore-container>
-      </aside>
-
-      <section aria-labelledby="directory-table-title">
-        <h2 class="visually-hidden" id="directory-table-title">Software directory results</h2>
-        <div class="directory-toolbar">
-          <p id="results-summary" class="results-summary" aria-live="polite"></p>
-          <p class="quiet-meta">Sort rows with the table headings.</p>
-        </div>
-        <ore-table id="software-table" class="data-table-wrap directory-table" variant="striped">
-          <table>
-            <caption class="visually-hidden">Minecraft software with edition, category, development lifecycle, and observed GitHub stars. Use the column headings to sort.</caption>
-            <thead><tr>
-              <th scope="col" aria-sort="ascending"><button class="ore-table-sort" type="button" value="name">Software <span class="ore-table-sort-indicator" aria-hidden="true"></span></button></th>
-              <th scope="col" aria-sort="none"><button class="ore-table-sort" type="button" value="edition">Edition <span class="ore-table-sort-indicator" aria-hidden="true"></span></button></th>
-              <th scope="col" aria-sort="none"><button class="ore-table-sort" type="button" value="category">Category <span class="ore-table-sort-indicator" aria-hidden="true"></span></button></th>
-              <th scope="col" aria-sort="none"><button class="ore-table-sort" type="button" value="lifecycle">Lifecycle <span class="ore-table-sort-indicator" aria-hidden="true"></span></button></th>
-              <th scope="col" aria-sort="none"><button class="ore-table-sort" type="button" value="stars">GitHub stars <span class="ore-table-sort-indicator" aria-hidden="true"></span></button></th>
-            </tr></thead>
-            <tbody id="software-results">
-              {records.map((record) => {
-                const metric = snapshot.records[record.id]?.githubStars;
-                const stars = metric?.status === "ok" && typeof metric.value === "number" ? metric.value : null;
-                const search = [record.name, ...record.aliases, record.summary, ...record.tags, ...record.languages].join(" ").toLocaleLowerCase("en");
-                return <tr data-row data-search={search} data-name={record.name.toLocaleLowerCase("en")} data-editions={record.editions.join(" ")} data-categories={record.categories.join(" ")} data-status={record.lifecycle.status} data-stars={stars ?? ""}>
-                  <th scope="row" data-label="Software"><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a><span class="row-summary">{record.summary}</span></th>
-                  <td data-label="Edition">{record.editions.map((edition) => readable(edition)).join(", ")}</td>
-                  <td data-label="Category">{record.categories.map((category) => readable(category)).join(", ")}</td>
-                  <td data-label="Lifecycle"><StatusTag value={record.lifecycle.status} /></td>
-                  <td data-label="GitHub stars" class="numeric-cell">{stars === null ? <span aria-label="Not collected">—</span> : numberFormat.format(stars)}</td>
-                </tr>;
-              })}
-            </tbody>
-          </table>
-        </ore-table>
-        <div class="empty-state" id="empty-results" hidden>
-          <h3>No matching software</h3>
-          <p>Clear a filter or search a name, alias, category, or language.</p>
-        </div>
-        <nav class="pagination" aria-label="Directory pages">
-          <ore-button id="previous-page" type="button" color="secondary" disabled>Previous</ore-button>
-          <span id="page-status" aria-live="polite"></span>
-          <ore-button id="next-page" type="button" color="secondary">Next</ore-button>
-        </nav>
-      </section>
     </div>
-  </section>
+    <DirectoryTable records={records} observations={metrics.records} families={familyById} />
+    <div class="empty-state" id="empty-results" data-empty hidden>
+      <h2>No matching software</h2>
+      <p>Try another search term or clear the filters.</p>
+      <div class="actions"><button type="button" data-clear>Clear filters</button></div>
+    </div>
+    <Pagination label="Directory pages" total={records.length} />
+    <p class="note freshness">{metrics.lastSuccessfulSync ? `Metrics last synced ${displayDate(metrics.lastSuccessfulSync)}.` : "No metrics have been collected yet."} <a href={sitePath("open-data/")}>Open data</a></p>
+  </div>
   <script>
-    import "oreui-web/dropdown";
-    import "oreui-web/table";
-
-    type FilterDropdown = HTMLElement & { value: string };
-    const formLikeDropdown = (id: string) => document.querySelector<FilterDropdown>(`#${id}`);
-    const queryInput = document.querySelector<HTMLElement & { value: string }>("#software-search");
-    const edition = formLikeDropdown("edition-filter");
-    const category = formLikeDropdown("category-filter");
-    const status = formLikeDropdown("status-filter");
-    const table = document.querySelector<HTMLElement>("#software-table");
-    const tbody = document.querySelector<HTMLTableSectionElement>("#software-results");
-    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>("[data-row]"));
-    const summary = document.querySelector<HTMLElement>("#results-summary");
-    const empty = document.querySelector<HTMLElement>("#empty-results");
-    const previous = document.querySelector<HTMLElement & { disabled: boolean }>("#previous-page");
-    const next = document.querySelector<HTMLElement & { disabled: boolean }>("#next-page");
-    const pageStatus = document.querySelector<HTMLElement>("#page-status");
-    const pageSize = 25;
-    const params = new URLSearchParams(location.search);
-    let page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
-    const requestedSort = (params.get("sort") ?? "name:ascending").split(":");
-    let sortColumn = ["name", "edition", "category", "lifecycle", "stars"].includes(requestedSort[0]) ? requestedSort[0] : "name";
-    let sortDirection: "ascending" | "descending" = requestedSort[1] === "descending" ? "descending" : "ascending";
-
-    function setDropdown(dropdown: FilterDropdown | null, value: string) {
-      if (!dropdown) return;
-      dropdown.value = value;
-      const selected = Array.from(dropdown.querySelectorAll<HTMLElement>(".ore-dropdown-item")).find((item) => item.dataset.value === value);
-      const label = dropdown.querySelector<HTMLElement>(".ore-dropdown-trigger-label");
-      if (selected && label) label.textContent = selected.textContent ?? "";
-    }
-
-    queryInput && (queryInput.value = params.get("q") ?? "");
-    setDropdown(edition, params.get("edition") ?? "");
-    setDropdown(category, params.get("category") ?? "");
-    setDropdown(status, params.get("lifecycle") ?? "");
-
-    for (const header of table?.querySelectorAll<HTMLElement>("thead th") ?? []) {
-      const button = header.querySelector<HTMLButtonElement>(".ore-table-sort");
-      header.setAttribute("aria-sort", button?.value === sortColumn ? sortDirection : "none");
-    }
-
-    function updateResults(resetPage = false) {
-      if (resetPage) page = 1;
-      const term = (queryInput?.value ?? "").trim().toLocaleLowerCase("en");
-      const visible = rows.filter((row) => (!term || (row.dataset.search ?? "").includes(term))
-        && (!edition?.value || (row.dataset.editions ?? "").split(" ").includes(edition.value))
-        && (!category?.value || (row.dataset.categories ?? "").split(" ").includes(category.value))
-        && (!status?.value || row.dataset.status === status.value));
-      const compare = (a: HTMLTableRowElement, b: HTMLTableRowElement) => {
-        let result = 0;
-        if (sortColumn === "stars") result = Number(a.dataset.stars || -1) - Number(b.dataset.stars || -1);
-        else if (sortColumn === "edition") result = (a.dataset.editions ?? "").localeCompare(b.dataset.editions ?? "");
-        else if (sortColumn === "category") result = (a.dataset.categories ?? "").localeCompare(b.dataset.categories ?? "");
-        else if (sortColumn === "lifecycle") result = (a.dataset.status ?? "").localeCompare(b.dataset.status ?? "");
-        else result = (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "");
-        if (sortDirection === "descending") result *= -1;
-        return result || (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "");
-      };
-      visible.sort(compare);
-      const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
-      page = Math.min(page, pageCount);
-      const pageRows = visible.slice((page - 1) * pageSize, page * pageSize);
-      const pageRowSet = new Set(pageRows);
-      for (const row of rows) {
-        row.hidden = !pageRowSet.has(row);
-      }
-      for (const row of pageRows) tbody?.append(row);
-      if (summary) summary.textContent = `${visible.length} software records${visible.length === rows.length ? "" : ` matching your filters`}.`;
-      if (empty) empty.hidden = visible.length > 0;
-      if (pageStatus) pageStatus.textContent = `Page ${page} of ${pageCount}`;
-      if (previous) previous.disabled = page <= 1;
-      if (next) next.disabled = page >= pageCount;
-      const query = new URLSearchParams();
-      if (term) query.set("q", term);
-      if (edition?.value) query.set("edition", edition.value);
-      if (category?.value) query.set("category", category.value);
-      if (status?.value) query.set("lifecycle", status.value);
-      if (sortColumn !== "name" || sortDirection !== "ascending") query.set("sort", `${sortColumn}:${sortDirection}`);
-      if (page > 1) query.set("page", String(page));
-      history.replaceState(null, "", `${location.pathname}${query.size ? `?${query}` : ""}`);
-    }
-
-    const applyDropdown = (dropdown: FilterDropdown | null) => dropdown?.addEventListener("change", () => updateResults(true));
-    applyDropdown(edition);
-    applyDropdown(category);
-    applyDropdown(status);
-    queryInput?.addEventListener("input", () => updateResults(true));
-    previous?.addEventListener("click", () => { page -= 1; updateResults(); });
-    next?.addEventListener("click", () => { page += 1; updateResults(); });
-    document.querySelector("#clear-filters")?.addEventListener("click", () => {
-      if (queryInput) queryInput.value = "";
-      setDropdown(edition, "");
-      setDropdown(category, "");
-      setDropdown(status, "");
-      updateResults(true);
-      queryInput?.focus();
-    });
-    table?.addEventListener("sort", (event) => {
-      const detail = (event as CustomEvent<{ column: string; direction: "ascending" | "descending" | "none" }>).detail;
-      sortColumn = detail.column;
-      sortDirection = detail.direction === "none" ? "ascending" : detail.direction;
-      for (const header of table.querySelectorAll<HTMLElement>("thead th")) {
-        const button = header.querySelector<HTMLButtonElement>(".ore-table-sort");
-        header.setAttribute("aria-sort", button?.value === sortColumn ? sortDirection : "none");
-      }
-      updateResults(true);
-    });
-    updateResults();
+    import "../../lib/directory";
   </script>
 </SiteLayout>
+<style>
+  .freshness { margin-block-start: 18px; }
+  [data-sort-control] :global(.field) { display: flex; align-items: center; }
+  [data-sort-control] :global(select) { width: auto; }
+  form { margin-block-end: 8px; }
+  @media (max-width: 639px) {
+    .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-field, details { grid-column: 1 / -1; }
+    #clear-filters { align-self: end; }
+  }
+</style>

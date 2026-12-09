@@ -1,0 +1,7 @@
+---
+interface Props { label: string; class?: string; id?: string }
+const { label, class: className, id } = Astro.props;
+---
+<div class:list={["table-region", className]} {id} role="region" aria-label={label} tabindex="0">
+  <slot />
+</div>

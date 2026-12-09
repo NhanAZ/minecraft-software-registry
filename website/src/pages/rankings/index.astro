@@ -1,131 +1,188 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import FilterField from "../../components/FilterField.astro";
 import LeaderboardTable from "../../components/LeaderboardTable.astro";
-import { getRecords, getScores, getGenerated } from "../../lib/data";
-import { displayDate, readable, sitePath } from "../../lib/urls";
+import { getRecords, getScores, getGenerated, getMetricState } from "../../lib/data";
+import { number, options } from "../../lib/presentation";
+import { displayDate, sitePath } from "../../lib/urls";
 
-const records = getRecords();
-const output = getScores();
-const boards = getGenerated<any>("leaderboards.json");
-const recordsById = new Map(records.map((record) => [record.id, record]));
-const basic = output.scores.filter((score: any) => score.rankEligible).sort((a: any, b: any) => (b.score ?? -1) - (a.score ?? -1) || a.softwareId.localeCompare(b.softwareId));
-const basicRanks = new Map<string, number | null>();
-for (const cohort of Object.values(output.rankings.cohorts) as any[]) {
-  for (const entry of cohort.entries) basicRanks.set(entry.softwareId, entry.rank);
+interface Entry {
+  softwareId: string;
+  rank: number;
+  observedAt?: string | null;
+  stars?: number;
+  forks?: number;
+  commitsLast90Days?: number;
+  contributorsLast90Days?: number;
+  latestCommitAgeDays?: number | null;
+  latestReleaseAssetDownloads?: number;
+  releaseTag?: string | null;
+  latestReleaseAgeDays?: number;
+  starsChange?: number;
+  forksChange?: number | null;
+  periodStart?: string;
+  periodEnd?: string;
 }
-const basicRows = basic.map((score: any) => ({ ...score, rank: basicRanks.get(score.softwareId) ?? null }));
-const editions = [...new Set(records.flatMap((record) => record.editions))].sort();
-const categories = [...new Set(records.flatMap((record) => record.categories))].sort();
+interface Board { limitation: string; entries: Entry[] }
+type BoardKey = "popularity" | "developmentActivity" | "downloads" | "trending";
+const records = getRecords();
+const byId = new Map(records.map((record) => [record.id, record]));
+const scores = getScores();
+const metrics = getMetricState();
+const boards = getGenerated<{ asOf: string } & Record<BoardKey, Board>>("leaderboards.json");
+const rankById = new Map<string, number | null>();
+for (const cohort of Object.values(scores.rankings.cohorts)) {
+  for (const entry of cohort.entries) rankById.set(entry.softwareId, entry.rank);
+}
+const integer = (value: number | null | undefined) => value == null ? "Unknown" : number.format(value);
+const days = (value: number | null | undefined) => value == null ? "Unknown" : `${number.format(value)} days`;
+const signed = (value: number | null | undefined) => value == null ? "Unknown" : `${value >= 0 ? "+" : ""}${number.format(value)}`;
+const numeric = (label: string) => ({ label, numeric: true });
 const boardList = [
-  { id: "basic", title: "Basic Score", description: "Human commit recency, release recency, GitHub stars and forks, and human commits over 90 days. Missing components are omitted and the remaining weights are rescaled.", entries: basicRows },
-  { id: "popularity", title: "GitHub popularity", description: boards.popularity.limitation, entries: boards.popularity.entries },
-  { id: "developmentActivity", title: "Development activity", description: boards.developmentActivity.limitation, entries: boards.developmentActivity.entries },
-  { id: "downloads", title: "Latest release downloads", description: boards.downloads.limitation, entries: boards.downloads.entries },
-  { id: "trending", title: "Growing stars", description: boards.trending.limitation, entries: boards.trending.entries },
+  {
+    id: "basic", title: "Basic Score",
+    description: "Uses human commit and release recency, GitHub stars and forks, and human commits over 90 days.",
+    columns: [numeric("Score"), numeric("Coverage")],
+    rows: scores.scores
+      .filter((score) => score.rankEligible)
+      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.softwareId.localeCompare(b.softwareId))
+      .flatMap((score) => {
+        const record = byId.get(score.softwareId);
+        return record ? [{
+          record,
+          rank: rankById.get(score.softwareId) ?? null,
+          values: [score.score?.toFixed(1) ?? "Unknown", `${Math.round(score.coverage * 100)}%`],
+          date: score.asOf,
+        }] : [];
+      }),
+  },
+  observed("popularity", "GitHub popularity", [numeric("Stars"), numeric("Forks")], (entry) => [integer(entry.stars), integer(entry.forks)]),
+  observed("developmentActivity", "Development activity", [numeric("Commits in 90 days"), numeric("Contributors in 90 days"), numeric("Latest commit age")],
+    (entry) => [entry.commitsLast90Days !== undefined && entry.commitsLast90Days >= 500 ? "500+" : integer(entry.commitsLast90Days), integer(entry.contributorsLast90Days), days(entry.latestCommitAgeDays)]),
+  observed("downloads", "Latest release downloads", [numeric("Downloads"), { label: "Release" }, numeric("Release age")],
+    (entry) => [integer(entry.latestReleaseAssetDownloads), entry.releaseTag ?? "Unknown", days(entry.latestReleaseAgeDays)]),
+  observed("trending", "Growing stars", [numeric("Stars gained"), numeric("Forks gained"), { label: "Start of period" }],
+    (entry) => [signed(entry.starsChange), signed(entry.forksChange), entry.periodStart ? displayDate(entry.periodStart) : "Unknown"]),
 ];
-const basicSummary = `${basic.length} of ${records.length} records meet the Basic Score minimum of 50% fresh metric coverage.`;
+
+function observed(id: BoardKey, title: string, columns: { label: string; numeric?: boolean }[], values: (entry: Entry) => string[]) {
+  return { id, title, description: boards[id].limitation, columns, rows: boards[id].entries.flatMap((entry) => {
+    const record = byId.get(entry.softwareId);
+    return record ? [{ record, rank: entry.rank, values: values(entry), date: entry.observedAt ?? entry.periodEnd ?? null }] : [];
+  }) };
+}
+
+const editions = options("All primary editions", records.map((record) => record.primaryEdition).sort());
+const categories = options("All primary categories", records.map((record) => record.primaryCategory).sort());
 ---
+<SiteLayout title="Rankings and metrics" description="Compare published Minecraft software observations across five rankings.">
+  <header class="page-heading">
+    <h1>Rankings and metrics</h1>
+    <p class="lede">Compare development activity, popularity, and release downloads. Each board explains what it measures.</p>
+    <p class="note">Snapshot dated {displayDate(boards.asOf)}. {metrics.lastSuccessfulSync ? `Metrics last synced ${displayDate(metrics.lastSuccessfulSync)}.` : "No metrics have been collected yet."}</p>
+  </header>
+  <nav class="board-links" aria-label="Rankings on this page">
+    {boardList.map((board) => <a href={`#${board.id}-board`}>{board.title}</a>)}
+  </nav>
+  <form class="filters board-filters" id="rank-filters" data-enhancement aria-label="Filter rankings">
+    <FilterField name="edition" id="rank-edition" label="Primary edition" options={editions} />
+    <FilterField name="category" id="rank-category" label="Primary category" options={categories} />
+    <button type="reset">Clear filters</button>
+  </form>
+  {boardList.map((board) =>
+    <section class="board" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`} data-ranking={board.id}>
+      <h2 id={`${board.id}-title`} tabindex="-1">{board.title}</h2>
+      <p>{board.description}</p>
+      {board.id === "basic" && <p class="note">{board.rows.length} of {records.length} records meet the score eligibility rules for {scores.profile}. Official ranks require at least three eligible records in the same primary edition and category. Provisional scores use available fresh metrics and rescale their weights.</p>}
+      <LeaderboardTable name={board.title} columns={board.columns} rows={board.rows} />
+    </section>
+  )}
+  <p class="actions notes"><a href={sitePath("scoring/")}>Scoring methodology</a><a href={sitePath("api/v1/leaderboards.json")}>Leaderboard JSON</a></p>
+  <script>
+    import { mountPagination, pageSlice, selectValue, writeUrl } from "../../lib/browser";
 
-<SiteLayout title="Rankings" description="Compare Minecraft software using transparent scores and observed GitHub metrics for popularity, development activity, downloads, and growth.">
-  <section class="page-wrap rankings-page">
-    <header class="rankings-heading">
-      <div>
-        <p class="eyebrow">Observed measures, separate from lifecycle</p>
-        <h1>Rankings and metrics</h1>
-        <p class="lede">These tables compare published observations. None is a rating of software quality, security, compatibility, or suitability.</p>
-      </div>
-      <p class="quiet-meta">Metrics observed {displayDate(boards.asOf)} · <a href={sitePath("scoring/")}>Scoring method</a></p>
-    </header>
+    const form = document.querySelector<HTMLFormElement>("#rank-filters");
+    const edition = form?.querySelector<HTMLSelectElement>("#rank-edition");
+    const category = form?.querySelector<HTMLSelectElement>("#rank-category");
+    if (form && edition && category) {
+      const filters = { edition, category };
+      const boards = Array.from(document.querySelectorAll<HTMLElement>("[data-ranking]"), (section) => {
+        const key = `${section.dataset.ranking}Page`;
+        const rows = Array.from(section.querySelectorAll<HTMLTableRowElement>("[data-board-row]"));
+        const empty = section.querySelector<HTMLElement>("[data-board-empty]");
+        const count = section.querySelector<HTMLElement>("[data-board-count]");
+        const region = section.querySelector<HTMLElement>(".table-region");
+        let page = 1;
+        const paginate = mountPagination(section, (change) => {
+          page += change;
+          render();
+          syncUrl();
+          section.querySelector("h2")?.focus();
+        });
 
-    <nav class="ranking-nav" aria-label="Rankings on this page">
-      {boardList.map((board) => <a href={`#${board.id}-board`}>{board.title}</a>)}
-    </nav>
+        function render(requested = page) {
+          const active = rows.filter((row) => (!filters.edition.value || row.dataset.edition === filters.edition.value)
+            && (!filters.category.value || row.dataset.category === filters.category.value));
+          const slice = pageSlice(active, requested, 15);
+          page = slice.page;
+          const visible = new Set(slice.current);
+          for (const row of rows) row.hidden = !visible.has(row);
+          if (region) region.hidden = active.length === 0;
+          if (empty) empty.hidden = active.length > 0;
+          if (count) count.textContent = `${active.length} ${active.length === 1 ? "entry" : "entries"}.`;
+          paginate(page, slice.pages);
+          section.dataset.ready = "";
+        }
+        return { key, render, currentPage: () => page };
+      });
 
-    <div class="ranking-filters" aria-label="Filter rankings">
-      <div class="filter-field"><span class="filter-label" id="rank-edition-label">Edition</span>
-        <ore-dropdown id="rank-edition" aria-labelledby="rank-edition-label" variant="bordered" value="">
-          <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter rankings by edition"><span class="ore-dropdown-trigger-label">All editions</span></ore-button>
-          <div class="ore-dropdown-menu"><button class="ore-dropdown-item" type="button" data-value="">All editions</button>{editions.map((edition) => <button class="ore-dropdown-item" type="button" data-value={edition}>{readable(edition)}</button>)}</div>
-        </ore-dropdown>
-      </div>
-      <div class="filter-field"><span class="filter-label" id="rank-category-label">Category</span>
-        <ore-dropdown id="rank-category" aria-labelledby="rank-category-label" variant="bordered" value="">
-          <ore-button class="ore-dropdown-trigger" type="button" color="secondary" aria-label="Filter rankings by category"><span class="ore-dropdown-trigger-label">All categories</span></ore-button>
-          <div class="ore-dropdown-menu"><button class="ore-dropdown-item" type="button" data-value="">All categories</button>{categories.map((category) => <button class="ore-dropdown-item" type="button" data-value={category}>{readable(category)}</button>)}</div>
-        </ore-dropdown>
-      </div>
-      <p id="rank-filter-summary" aria-live="polite"></p>
-    </div>
+      function syncUrl() {
+        const query = new URLSearchParams();
+        if (filters.edition.value) query.set("edition", filters.edition.value);
+        if (filters.category.value) query.set("category", filters.category.value);
+        for (const board of boards) {
+          if (board.currentPage() > 1) query.set(board.key, String(board.currentPage()));
+        }
+        writeUrl(query);
+      }
 
-    {boardList.map((board) => <section class="ranking-section" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`}>
-      <div class="ranking-section-heading">
-        <div><h2 id={`${board.id}-title`}>{board.title}{board.id === "basic" && <span class="method-version">{output.methodologyVersion}</span>}</h2><p>{board.description}</p></div>
-        <span class="board-count">{board.entries.length} observed</span>
-      </div>
-      {board.id === "basic" && <p class="quiet-meta">{basicSummary} Rank numbers are assigned within each primary category and edition only when that cohort has at least three records; otherwise the score and coverage remain visible without a rank. Unknown metrics stay out of the formula. Projects on other Git hosts do not have comparable GitHub inputs.</p>}
-      <LeaderboardTable board={board.id} entries={board.entries} recordsById={recordsById} />
-    </section>)}
+      function restore() {
+        const params = new URLSearchParams(location.search);
+        filters.edition.value = "";
+        filters.category.value = "";
+        selectValue(filters.edition, params.get("edition"));
+        selectValue(filters.category, params.get("category"));
+        for (const board of boards) {
+          const requested = Number(params.get(board.key));
+          board.render(Number.isSafeInteger(requested) ? requested : 1);
+        }
+        syncUrl();
+      }
 
-    <p class="quiet-meta methodology-link"><a href={sitePath("scoring/")}>Read formulas, freshness windows, and limitations</a> · <a href={sitePath("api/v1/leaderboards.json")}>Metrics API</a>.</p>
-  </section>
-</SiteLayout>
+      function filterBoards() {
+        for (const board of boards) board.render(1);
+        syncUrl();
+      }
 
-<script>
-  import "oreui-web/dropdown";
-
-  type FilterDropdown = HTMLElement & { value: string };
-  const edition = document.querySelector<FilterDropdown>("#rank-edition");
-  const category = document.querySelector<FilterDropdown>("#rank-category");
-  const summary = document.querySelector<HTMLElement>("#rank-filter-summary");
-  const boardTables = Array.from(document.querySelectorAll<HTMLElement>("ore-table[data-board]"));
-  const params = new URLSearchParams(location.search);
-  const pageSize = 15;
-
-  function setDropdown(dropdown: FilterDropdown | null, value: string) {
-    if (!dropdown) return;
-    const validValue = Array.from(dropdown.querySelectorAll<HTMLElement>(".ore-dropdown-item")).some((item) => item.dataset.value === value);
-    dropdown.value = validValue ? value : "";
-    const selected = Array.from(dropdown.querySelectorAll<HTMLElement>(".ore-dropdown-item")).find((item) => item.dataset.value === dropdown.value);
-    const label = dropdown.querySelector<HTMLElement>(".ore-dropdown-trigger-label");
-    if (selected && label) label.textContent = selected.textContent ?? "";
-  }
-  setDropdown(edition, params.get("edition") ?? "");
-  setDropdown(category, params.get("category") ?? "");
-
-  function updateBoards() {
-    for (const table of boardTables) {
-      const rows = Array.from(table.querySelectorAll<HTMLTableRowElement>("[data-board-row]"));
-      const section = table.closest<HTMLElement>(".ranking-section");
-      const empty = section?.querySelector<HTMLElement>(".board-empty");
-      const pagination = section?.querySelector<HTMLElement>(".board-pagination");
-      const previous = pagination?.querySelector<HTMLElement & { disabled: boolean }>("[data-page-previous]");
-      const next = pagination?.querySelector<HTMLElement & { disabled: boolean }>("[data-page-next]");
-      const status = pagination?.querySelector<HTMLElement>("[data-page-status]");
-      const visible = rows.filter((row) => (!edition?.value || row.dataset.edition === edition.value) && (!category?.value || row.dataset.category === category.value));
-      const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
-      const page = Math.min(Math.max(1, Number(table.dataset.page ?? "1")), pageCount);
-      table.dataset.page = String(page);
-      const pageRows = new Set(visible.slice((page - 1) * pageSize, page * pageSize));
-      for (const row of rows) row.hidden = !pageRows.has(row);
-      if (empty) empty.hidden = visible.length !== 0;
-      if (status) status.textContent = `Page ${page} of ${pageCount} · ${visible.length} rows`;
-      if (previous) previous.disabled = page <= 1;
-      if (next) next.disabled = page >= pageCount;
+      form.addEventListener("change", filterBoards);
+      form.addEventListener("reset", (event) => {
+        event.preventDefault();
+        filters.edition.value = "";
+        filters.category.value = "";
+        filterBoards();
+      });
+      form.addEventListener("submit", (event) => event.preventDefault());
+      window.addEventListener("popstate", restore);
+      restore();
     }
-    const readableLabel = (value: string) => value.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
-    if (summary) summary.textContent = `${edition?.value ? readableLabel(edition.value) : "All editions"}${category?.value ? ` · ${readableLabel(category.value)}` : ""}.`;
-    const query = new URLSearchParams();
-    if (edition?.value) query.set("edition", edition.value);
-    if (category?.value) query.set("category", category.value);
-    history.replaceState(null, "", `${location.pathname}${query.size ? `?${query}` : ""}`);
-  }
-
-  for (const table of boardTables) {
-    const section = table.closest<HTMLElement>(".ranking-section");
-    section?.querySelector("[data-page-previous]")?.addEventListener("click", () => { table.dataset.page = String(Math.max(1, Number(table.dataset.page ?? "1") - 1)); updateBoards(); });
-    section?.querySelector("[data-page-next]")?.addEventListener("click", () => { table.dataset.page = String(Number(table.dataset.page ?? "1") + 1); updateBoards(); });
-  }
-  edition?.addEventListener("change", () => { for (const table of boardTables) table.dataset.page = "1"; updateBoards(); });
-  category?.addEventListener("change", () => { for (const table of boardTables) table.dataset.page = "1"; updateBoards(); });
-  updateBoards();
-</script>
+  </script>
+</SiteLayout>
+<style>
+  .board { margin-block-start: var(--section-space); }
+  .board p { margin-block-start: 8px; }
+  :global(html[data-js]) .board:not([data-ready]) :global([data-board-row]:nth-child(n+16)) { display: none; }
+  .board-links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: .875rem; border-block: 1px solid var(--rule); }
+  .board-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .board-filters { max-inline-size: 740px; margin-block-start: 18px; }
+  .notes { margin-block-start: var(--section-space); }
+</style>

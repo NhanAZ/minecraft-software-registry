@@ -1,51 +1,91 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import StatusTag from "../components/StatusTag.astro";
-import { getRecords, getGenerated, getMetricState } from "../lib/data";
-import { displayDate, readable, sitePath } from "../lib/urls";
+import { getGenerated } from "../lib/data";
+import { label, number } from "../lib/presentation";
+import { displayDate, sitePath } from "../lib/urls";
 
-const records = getRecords();
-const statistics = getGenerated<any>("statistics.json");
-const snapshot = getMetricState();
-const firstRecords = records.slice(0, 18);
+interface Statistics {
+  uniqueSoftware: number;
+  primaryEdition: Record<string, number>;
+  primaryCategory: Record<string, number>;
+  lifecycle: Record<string, number>;
+  lastSuccessfulSync: string | null;
+}
+const statistics = getGenerated<Statistics>("statistics.json");
+const explore = sitePath("explore/");
+const editionNames: Record<string, string> = { bedrock: "Bedrock Edition", java: "Java Edition", "multi-edition": "Multi-edition" };
+const census = [
+  { name: "All software", count: statistics.uniqueSoftware, href: explore },
+  ...Object.entries(statistics.primaryEdition).map(([edition, count]) => ({
+    name: editionNames[edition] ?? label(edition), count, href: `${explore}?edition=${edition}&editionScope=primary`,
+  })),
+  { name: "Historical archive", count: (statistics.lifecycle.discontinued ?? 0) + (statistics.lifecycle["presumed-abandoned"] ?? 0), href: sitePath("archive/") },
+];
+const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) => label(a).localeCompare(label(b), "en"));
 ---
-
-<SiteLayout title="Minecraft Software Registry" description="Search an evidence-backed directory of Minecraft Java and Bedrock server software, proxies, bridges, mod loaders, libraries, launchers, panels, and developer tools.">
-  <section class="page-wrap registry-home">
-    <header class="registry-home-heading">
-      <div><p class="eyebrow">Open software directory</p><h1>Minecraft Software Registry</h1></div>
-      <p class="quiet-meta">Read-only catalogue · {snapshot.lastSuccessfulSync ? `Metrics observed ${displayDate(snapshot.lastSuccessfulSync)}` : "metrics not yet synced"}</p>
-    </header>
-    <p class="registry-summary">Find software by edition, purpose, and development lifecycle. Each record links to project evidence and open data. A missing metric stays unknown.</p>
-
-    <div class="stats-strip registry-stats" aria-label="Registry coverage">
-      <div class="stat-cell"><strong>{statistics.uniqueSoftware}</strong><span>software records</span></div>
-      <div class="stat-cell"><strong>{statistics.primaryEdition.bedrock ?? 0}</strong><span>Bedrock-primary</span></div>
-      <div class="stat-cell"><strong>{statistics.primaryEdition.java ?? 0}</strong><span>Java-primary</span></div>
-      <div class="stat-cell"><strong>{statistics.lifecycle.discontinued ?? 0}</strong><span>discontinued archive records</span></div>
-    </div>
-
-    <div class="registry-shortcuts" aria-label="Registry tools">
-      <a href={sitePath("explore/")}><strong>Browse all software</strong><span>Search, filter, sort, and page through the directory</span></a>
-      <a href={sitePath("rankings/")}><strong>Compare observations</strong><span>{statistics.leaderboardCounts.popularity} popularity · {statistics.leaderboardCounts.developmentActivity} activity entries</span></a>
-      <a href={sitePath("archive/")}><strong>Historical archive</strong><span>{statistics.lifecycle.discontinued ?? 0} discontinued records</span></a>
-      <a href={sitePath("open-data/")}><strong>Download open data</strong><span>JSON records, metrics, schemas, and methodology</span></a>
-    </div>
-
-    <section class="home-directory" aria-labelledby="home-directory-title">
-      <div class="section-heading"><h2 id="home-directory-title">Software directory</h2><a href={sitePath("explore/")}>View all {records.length}</a></div>
-      <ore-table class="data-table-wrap home-table" variant="striped"><table>
-        <caption class="visually-hidden">First 18 software records in alphabetical order. Use the full directory to filter and sort.</caption>
-        <thead><tr><th scope="col">Software</th><th scope="col">Edition</th><th scope="col">Category</th><th scope="col">Lifecycle</th></tr></thead>
-        <tbody>{firstRecords.map((record) => <tr>
-          <th scope="row"><a href={sitePath(`/software/${record.id}/`)}>{record.name}</a><span class="row-summary">{record.summary}</span></th>
-          <td>{record.editions.map((edition) => readable(edition)).join(", ")}</td>
-          <td>{record.categories.map((category) => readable(category)).join(", ")}</td>
-          <td><StatusTag value={record.lifecycle.status} /></td>
-        </tr>)}</tbody>
-      </table></ore-table>
+<SiteLayout title="Minecraft Software Registry" description="Find Minecraft Java and Bedrock software and check the evidence behind each record.">
+  <div class="grid home-grid">
+    <section class="search-intro" aria-labelledby="home-title">
+      <h1 id="home-title">Minecraft Software Registry</h1>
+      <p class="lede">Find Minecraft Java and Bedrock software. Check compatibility, development history, and the sources behind each record.</p>
+      <form action={explore} role="search" aria-label="Search the registry">
+        <label class="field" for="home-search">Search software
+          <input id="home-search" name="q" type="search" placeholder="Name, alias, or keyword" />
+        </label>
+        <button class="primary" type="submit">Search</button>
+      </form>
+      <a class="browse" href={explore}>Browse all software</a>
     </section>
-
-    <p class="home-policy-note">An independent community registry. Not affiliated with Mojang or Microsoft. The repository is the source of truth; the website is a static read-only view.</p>
+    <section class="census" aria-labelledby="census-title">
+      <h2 id="census-title">Registry census</h2>
+      <ul class="ruled-list">
+        {census.map((row) => <li><a href={row.href}>{row.name}</a><strong class="measurement">{number.format(row.count)}</strong></li>)}
+      </ul>
+      <p class="note">Counts group records by primary edition.</p>
+      <p class="note">{statistics.lastSuccessfulSync ? `Metrics last synced ${displayDate(statistics.lastSuccessfulSync)}.` : "No metrics have been collected yet."}</p>
+      <a class="browse" href={sitePath("open-data/")}>Open data</a>
+    </section>
+  </div>
+  <section class="home-index" aria-labelledby="category-title">
+    <h2 id="category-title">Browse by category</h2>
+    <ul class="category-links">
+      {categories.map(([category]) => <li><a href={`${explore}?category=${category}`}>{label(category)}</a></li>)}
+    </ul>
+  </section>
+  <section class="grid context-links" aria-label="More ways to browse">
+    <div>
+      <h2><a href={sitePath("archive/")}>Historical archive</a></h2>
+      <p>Follow discontinued and presumed-abandoned projects, and find the separate scopes for dormant and on-hold software.</p>
+    </div>
+    <div>
+      <h2><a href={sitePath("rankings/")}>Rankings and metrics</a></h2>
+      <p>Compare observed activity, popularity, release downloads, and star growth.</p>
+    </div>
   </section>
 </SiteLayout>
+<style>
+  .home-grid > *, .context-links > * { grid-column: 1 / -1; }
+  .search-intro h1 { max-inline-size: 17ch; font-size: clamp(2.125rem, 4.2vw, 3rem); line-height: 1.0833; }
+  .search-intro .lede { max-inline-size: 50ch; margin-block: 16px 28px; }
+  form { display: flex; align-items: end; gap: 8px; max-inline-size: 540px; }
+  form .field { flex: 1; }
+  .browse { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .875rem; }
+  .census { margin-block-start: 12px; }
+  .census h2 { margin-block-end: 12px; }
+  .census li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; }
+  .census li a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .census .note { margin-block-start: 12px; }
+  .home-index, .context-links { border-block-start: 1px solid var(--rule); margin-block-start: var(--section-space); padding-block-start: 24px; }
+  .category-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); margin: 8px 0 0; padding: 0; list-style: none; }
+  .category-links a { min-block-size: 44px; display: inline-flex; align-items: center; }
+  .context-links p { margin-block-start: 6px; color: var(--secondary); }
+  @media (min-width: 640px) {
+    .context-links > * { grid-column: span 4; }
+    .category-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .home-grid > .search-intro { grid-column: span 7; padding-block-start: 8px; }
+    .home-grid > .census { grid-column: 9 / span 4; margin: 0; }
+    .context-links > * { grid-column: span 6; }
+  }
+</style>

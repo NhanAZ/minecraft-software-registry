@@ -1,0 +1,10 @@
+---
+interface Props { ids: string[]; known: Set<string> }
+const { ids, known } = Astro.props;
+const cited = ids.filter((id) => known.has(id));
+---
+{cited.length > 0 && <span class="citations">{cited.map((id) => <a href={`#source-${id}`} aria-label={`Source ${id}`}>{id}</a>)}</span>}
+<style>
+  .citations { display: inline-flex; gap: 0 8px; flex-wrap: wrap; margin-inline-start: .35em; font-size: .8125rem; }
+  .citations > a { min-block-size: 44px; display: inline-flex; align-items: center; margin-block: -10px; }
+</style>

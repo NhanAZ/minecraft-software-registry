@@ -1,69 +1,91 @@
 ---
-import "../styles/oreui.sanitized.css";
 import "../styles/global.css";
 import { sitePath } from "../lib/urls";
 import { repositoryUrl } from "../lib/data";
-const { title, description } = Astro.props as { title: string; description: string };
-const pageTitle = `${title} | Minecraft Software Registry`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const repoUrl = repositoryUrl();
----
 
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const registry = "Minecraft Software Registry";
+const pageTitle = title === registry ? registry : `${title} | ${registry}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const repository = repositoryUrl();
+const primary = [["Explore", "explore/"], ["Archive", "archive/"], ["Rankings", "rankings/"], ["Compare", "compare/"]];
+const reference = [["Open data", "open-data/"], ["Scoring", "scoring/"], ["Policies", "policies/"], ["Licenses", "licenses/"], ["About", "about/"]];
+const active = (path: string) => Astro.url.pathname === sitePath(path);
+---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      document.documentElement.dataset.js = "";
+      try {
+        const theme = localStorage.getItem("registry-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={sitePath("favicon.svg")} />
-    <title>{pageTitle}</title>
     {canonical && <link rel="canonical" href={canonical} />}
+    <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <ore-navbar class="header-inner" aria-label="Primary navigation">
-        <a class="ore-navbar-start wordmark" href={sitePath("/")} aria-label="Minecraft Software Registry home">
-          <span class="wordmark-mark" aria-hidden="true">M</span>
-          <span>Minecraft<br /><strong>Software Registry</strong></span>
-        </a>
-        <span class="ore-navbar-title">Community registry</span>
-        <div class="ore-navbar-actions">
-          <a class="ore-navbar-action" href={sitePath("explore/")}><span class="ore-navbar-action-label">Explore</span></a>
-          <a class="ore-navbar-action" href={sitePath("rankings/")}><span class="ore-navbar-action-label">Rankings</span></a>
-          <a class="ore-navbar-action" href={sitePath("archive/")}><span class="ore-navbar-action-label">Archive</span></a>
-          <a class="ore-navbar-action" href={sitePath("open-data/")}><span class="ore-navbar-action-label">Open data</span></a>
-          <a class="ore-navbar-action" href={sitePath("licenses/")}><span class="ore-navbar-action-label">Licenses</span></a>
-        </div>
-      </ore-navbar>
+    <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="brand" href={sitePath("/")} aria-current={active("/") ? "page" : undefined}>{registry}</a>
+        <nav class="main-nav" aria-label="Primary">
+          {primary.map(([label, url]) => <a href={sitePath(url)} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
+        </nav>
+        <label class="theme-control" data-theme-control data-enhancement>Theme
+          <select id="theme" name="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
     </header>
-    <div class="independent-notice" role="note">
-      An independent community registry. Not affiliated with Mojang or Microsoft.
-    </div>
-    <main id="main-content"><slot /></main>
+    <main class="shell" id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer">
-      <div class="footer-inner">
-        <p>Factual project links and collected observations. No quality rating or official endorsement.</p>
-        <div class="footer-links">
-          <a href={sitePath("about/")}>About and privacy</a>
-          <a href={sitePath("open-data/")}>Schemas and data</a>
-          <a href={sitePath("licenses/")}>Licenses</a>
-          {repoUrl && <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Contribute</a>}
-        </div>
+      <div class="shell footer-inner">
+        <p>Independent community registry.</p>
+        <nav aria-label="Reference">
+          {reference.map(([label, url]) => <a href={sitePath(url)} aria-current={active(url) ? "page" : undefined}>{label}</a>)}
+          {repository && <a href={`${repository}/issues`}>Contribute</a>}
+        </nav>
       </div>
     </footer>
     <script>
-      import "oreui-web/button";
-      import "oreui-web/card";
-      import "oreui-web/container";
-      import "oreui-web/navbar";
-      import "oreui-web/table";
-      import "oreui-web/tag";
-      import "oreui-web/textfield";
+      const select = document.querySelector<HTMLSelectElement>("#theme");
+      if (select) {
+        const root = document.documentElement;
+        select.value = root.dataset.theme ?? "system";
+        const setTheme = (value: string | null) => {
+          if (value === "light" || value === "dark") root.dataset.theme = value;
+          else delete root.dataset.theme;
+        };
+        const sync = () => {
+          setTheme(select.value);
+          try {
+            localStorage.setItem("registry-theme", select.value);
+          } catch {
+            // The selected theme still applies while this page is open.
+          }
+        };
+        select.addEventListener("change", sync);
+        window.addEventListener("storage", (event) => {
+          if (event.key !== null && event.key !== "registry-theme") return;
+          setTheme(event.newValue);
+          select.value = root.dataset.theme ?? "system";
+        });
+        select.closest<HTMLElement>("[data-theme-control]")?.setAttribute("data-ready", "");
+      }
     </script>
   </body>
 </html>

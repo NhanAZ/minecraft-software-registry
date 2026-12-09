@@ -1,22 +1,17 @@
 # Dependencies and licensing
 
-The application pins direct package versions in `package.json` and transitive
+The application pins direct versions in `package.json` and transitive
 versions in `pnpm-lock.yaml`. `.npmrc` disables dependency lifecycle scripts.
-Review dependency and lockfile changes together. Run `pnpm audit` and inspect
-the OreUI package contents before a release.
+Review dependency and lockfile changes together and run `pnpm audit`.
 
-Astro is the static site framework. `oreui-web` is the OreUI Web Components
-package. Ajv validates JSON Schema Draft 2020-12. Node's built-in test runner
-keeps test dependencies small. The exact direct versions are visible in
-`package.json` and `pnpm list --depth 0`.
+Astro generates the static site. Ajv validates JSON Schema Draft 2020-12.
+The data checks use Node's built-in test runner. Playwright and axe are
+development dependencies for testing the built site in browsers.
 
-The OreUI 0.0.1 tarball contains two Minecraft font files. Their license is
-listed as unknown by OreUI's legal documentation. `scripts/prepare-oreui.mjs`
-removes both `@font-face` declarations and verifies no font URL remains. SVG
-icons are copied for CSS processing. The MPL-2.0 license notice is published.
-The built `dist/` output is scanned for WOFF/TTF assets and forbidden font
-references.
+The site uses system fonts. The build copies the original work licenses
+from the repository and the previous frontend's MPL notice remains available
+at its published URL for reference. The output scan checks for font files
+and prohibited binaries.
 
-Direct and transitive security advisories require reachability review. Audit
-results and any deferrals are recorded before a release. Automated force fixes
-and unreviewed install scripts are not allowed.
+Review the reachability of direct and transitive security advisories.
+Record audit results and any deferrals before release.

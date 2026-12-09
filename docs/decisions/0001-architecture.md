@@ -1,6 +1,6 @@
 # ADR 0001: Static, data-first registry
 
-**Status:** Accepted. GitHub Pages is published from Actions.
+**Status:** Accepted. GitHub Pages is published from Actions. [ADR 0003](0003-frontend.md) updates the frontend decision.
 
 ## Context
 
