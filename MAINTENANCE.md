@@ -11,6 +11,16 @@ Pages source, and the `PAGES_ENABLED=true` repository variable enables the
 deploy job. The first manual publish completed on 2026-12-09. Scheduled runs
 and the quarterly Issue workflow still need routine monitoring.
 
+The quarterly workflow has not been manually dispatched in GitHub. Its local
+dry run passed without creating an Issue. The daily schedule is configured to
+catch up if a scheduled check is delayed or missed.
+
+GitHub currently reports a Node.js 20 deprecation warning from the pinned
+`actions/upload-pages-artifact` action. That action internally uses
+`actions/upload-artifact` v4.6.2. The separate registry-state upload is pinned
+to v6.0.0 and uses Node.js 24. The Pages upload succeeds, but review this
+warning when the official Pages artifact action updates its nested uploader.
+
 ## One-time setup
 
 1. The current repository is public. Confirm the working title before adopting it as a brand.
