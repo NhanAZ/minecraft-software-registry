@@ -96,14 +96,16 @@ const categories = options(t("common.allCategories"), records.map((record) => re
     <FilterField name="category" id="rank-category" label={t("pages.rankings.category")} options={categories} />
     <Button variant="outline" type="reset">{t("common.clearFilters")}</Button>
   </form>
-  {boardList.map((board) =>
-    <section class="board" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`} data-ranking={board.id}>
-      <h2 id={`${board.id}-title`} tabindex="-1">{board.title}</h2>
-      <p>{board.description}</p>
-      {board.id === "basic" && <p class="note">{t("pages.rankings.basicEligibility", { eligible: number.format(board.rows.length), total: number.format(records.length), profile: scores.profile })}</p>}
-      <LeaderboardTable name={board.title} columns={board.columns} rows={board.rows} {locale} />
-    </section>
-  )}
+  <div class="board-grid">
+    {boardList.map((board) =>
+      <section class="board" id={`${board.id}-board`} aria-labelledby={`${board.id}-title`} data-ranking={board.id}>
+        <h2 id={`${board.id}-title`} tabindex="-1">{board.title}</h2>
+        <p class="board-description">{board.description}</p>
+        {board.id === "basic" && <p class="note">{t("pages.rankings.basicEligibility", { eligible: number.format(board.rows.length), total: number.format(records.length), profile: scores.profile })}</p>}
+        <LeaderboardTable name={board.title} columns={board.columns} rows={board.rows} {locale} />
+      </section>
+    )}
+  </div>
   <p class="actions notes"><a href={pagePath(locale, "scoring/")}>{t("pages.rankings.methodology")}</a><a href={sitePath("api/v1/leaderboards.json")}>{t("pages.rankings.json")}</a></p>
   <script>
     import { mountPagination, pageSlice, selectValue, writeUrl } from "../../lib/browser";
@@ -188,8 +190,14 @@ const categories = options(t("common.allCategories"), records.map((record) => re
   </script>
 </SiteLayout>
 <style>
-  .board { margin-block-start: var(--section-space); }
-  .board p { margin-block-start: 8px; }
+  .board-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; margin-block-start: var(--section-space); }
+  .board { min-inline-size: 0; padding: 16px; border: 1px solid var(--rule); background: var(--card); }
+  .board > h2 { max-inline-size: 34ch; }
+  .board > p { margin-block-start: 8px; }
+  .board > .board-description { color: var(--text-secondary); font-size: .875rem; line-height: 1.55; }
+  @media (min-width: 1440px) {
+    .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   :global(html[data-js]) .board:not([data-ready]) :global([data-board-row]:nth-child(n+16)) { display: none; }
   .board-links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: .875rem; border-block: 1px solid var(--rule); }
   .board-links a { display: inline-flex; align-items: center; min-block-size: 44px; }

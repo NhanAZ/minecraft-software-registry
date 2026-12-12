@@ -2,8 +2,8 @@
   "language": { "name": "English", "nameEnglish": "English", "english": "English", "vietnamese": "Tiếng Việt", "switch": "Change language", "switchCurrent": "Language: {current}", "menu": "Language" },
   "theme": { "system": "System", "light": "Light", "dark": "Dark", "label": "Theme: {theme}" },
   "nav": {
-    "skip": "Skip to content", "primary": "Primary", "explore": "Explore", "archive": "Archive", "rankings": "Rankings", "compare": "Compare",
-    "openData": "Open data", "scoring": "Scoring", "policies": "Policies", "licenses": "Licenses", "about": "About", "reference": "Reference",
+    "skip": "Skip to content", "menu": "Menu", "primary": "Browse", "explore": "Explore", "archive": "Archive", "rankings": "Rankings", "compare": "Compare",
+    "openData": "Open data", "scoring": "Scoring", "policies": "Policies", "licenses": "Licenses", "about": "About", "reference": "Resources",
     "contribute": "Contribute", "home": "Minecraft Software Registry", "independent": "Independent community registry."
   },
   "common": {

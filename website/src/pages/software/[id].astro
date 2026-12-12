@@ -269,16 +269,21 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
   </article>
 </SiteLayout>
 <style>
-  .identity { padding-block-end: 18px; border-block-end: 1px solid var(--rule); }
-  .identity nav { font-size: .875rem; color: var(--muted); }
+  .identity { padding-block: 4px 24px; border-block-end: 1px solid var(--rule); }
+  .identity h1 { max-inline-size: 20ch; font-size: clamp(2.25rem, 4vw, 3rem); }
+  .identity .lede { max-inline-size: 68ch; font-size: 1.0625rem; }
+  .identity nav { font-size: .875rem; color: var(--text-muted); }
   .identity nav a { display: inline-flex; align-items: center; min-block-size: 44px; margin-block: -8px; }
   .record-meta, .record-body { grid-column: 1 / -1; min-inline-size: 0; }
+  .record-meta { align-self: start; padding: 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+  .record-meta h2 { font-size: 1.125rem; }
   .record-meta .facts { margin-block-start: 10px; }
   .record-body { display: grid; gap: var(--section-space); }
   .record-body section { min-inline-size: 0; }
-  .record-body section + section { border-block-start: 1px solid var(--rule); padding-block-start: 24px; }
+  .record-body section + section { border-block-start: 1px solid var(--rule); padding-block-start: 22px; }
   .record-body :is(p, h3, .facts, .ruled-list, :global(.table-region)) { margin-block-start: 10px; }
   .record-body .record-status { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; }
+  .record-body .record-status strong { padding-inline-start: 9px; border-inline-start: 2px solid var(--rule); }
   .record-body .ruled-list li p { margin-block-start: 4px; }
   .record-body .detail-table { min-inline-size: 490px; }
   .metric-note { display: block; }
@@ -287,17 +292,14 @@ function showMetric(metric: Metric | undefined, format?: "date" | "days") {
   .meta-section li { padding-block: 4px; }
   .meta-section li > a { display: inline-flex; align-items: center; min-block-size: 44px; }
   @media (max-width: 639px) {
-    .record-meta .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .record-meta .facts dt { padding-block: 8px; }
-    .record-meta .facts dd { padding-block: 8px; border-block-start: 1px solid var(--rule); }
     .record-body { margin-block-start: 18px; }
   }
-  @media (min-width: 640px) {
-    .record-meta { grid-column: 7 / span 2; grid-row: 1; }
-    .record-body { grid-column: 1 / span 6; grid-row: 1; }
+  @media (min-width: 640px) and (max-width: 959px) {
+    .record-meta { grid-column: 6 / span 3; grid-row: 1; }
+    .record-body { grid-column: 1 / span 5; grid-row: 1; }
   }
   @media (min-width: 960px) {
-    .record-meta { grid-column: 10 / span 3; }
-    .record-body { grid-column: 1 / span 8; }
+    .record-meta { grid-column: 10 / span 3; grid-row: 1; }
+    .record-body { grid-column: 1 / span 8; grid-row: 1; }
   }
 </style>

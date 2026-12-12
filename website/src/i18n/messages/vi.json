@@ -2,8 +2,8 @@
   "language": { "name": "Tiếng Việt", "nameEnglish": "Tiếng Anh", "english": "English", "vietnamese": "Tiếng Việt", "switch": "Đổi ngôn ngữ", "switchCurrent": "Ngôn ngữ: {current}", "menu": "Ngôn ngữ" },
   "theme": { "system": "Theo hệ thống", "light": "Sáng", "dark": "Tối", "label": "Giao diện: {theme}" },
   "nav": {
-    "skip": "Chuyển đến nội dung", "primary": "Điều hướng chính", "explore": "Khám phá", "archive": "Lưu trữ", "rankings": "Xếp hạng", "compare": "So sánh",
-    "openData": "Dữ liệu mở", "scoring": "Chấm điểm", "policies": "Chính sách", "licenses": "Giấy phép", "about": "Giới thiệu", "reference": "Tài liệu tham khảo",
+    "skip": "Chuyển đến nội dung", "menu": "Điều hướng", "primary": "Danh mục", "explore": "Khám phá", "archive": "Lưu trữ", "rankings": "Xếp hạng", "compare": "So sánh",
+    "openData": "Dữ liệu mở", "scoring": "Chấm điểm", "policies": "Chính sách", "licenses": "Giấy phép", "about": "Giới thiệu", "reference": "Tài liệu",
     "contribute": "Đóng góp", "home": "Danh mục phần mềm Minecraft", "independent": "Danh mục cộng đồng độc lập."
   },
   "common": {

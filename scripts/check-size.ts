@@ -1,6 +1,8 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
-import { extname, join, relative, resolve } from "node:path";
+import { basename, extname, join, relative, resolve } from "node:path";
+
+const isApprovedFont = (path: string) => /^jetbrains-mono-(?:latin|latin-ext|vietnamese)-wght-normal(?:\.[\w-]+)?\.woff2$/i.test(basename(path));
 
 const dist = resolve(process.env.DIST_DIR ?? "dist");
 const files: string[] = [];
@@ -29,9 +31,19 @@ for (const file of files) {
   if (ext === ".css") {
     cssGzip += gzipSync(body).byteLength;
     const text = body.toString("utf8");
-    if (/@font-face\s*\{[^}]*font-family\s*:\s*["']Minecraft/i.test(text) || /url\([^)]*\.(?:woff2?|ttf|otf)/i.test(text)) violations.push(`prohibited font reference in ${relativePath}`);
+    const faces = [...text.matchAll(/@font-face\s*\{([^}]*)\}/gi)].map((match) => match[1] ?? "");
+    const fontUrls = [...text.matchAll(/url\(\s*["']?([^)'"\s]+\.(?:woff2?|ttf|otf)(?:[?#][^)'"\s]*)?)["']?\s*\)/gi)];
+    for (const match of fontUrls) {
+      const url = match[1] ?? "";
+      const face = faces.find((candidate) => candidate.includes(url));
+      if (!isApprovedFont(url) || !face || !/font-family\s*:\s*["']?JetBrains Mono Variable["']?/i.test(face)) {
+        violations.push(`prohibited font reference in ${relativePath}`);
+        break;
+      }
+    }
   }
-  if ([".woff", ".woff2", ".ttf", ".otf", ".jar", ".exe", ".zip"].includes(ext)) violations.push(`prohibited binary asset in ${relativePath}`);
+  if ([".woff", ".woff2", ".ttf", ".otf"].includes(ext) && !isApprovedFont(file)) violations.push(`prohibited binary asset in ${relativePath}`);
+  if ([".jar", ".exe", ".zip"].includes(ext)) violations.push(`prohibited binary asset in ${relativePath}`);
 }
 const report = { distPath: dist, distBytes: total, fileCount: files.length, jsGzipBytes: jsGzip, cssGzipBytes: cssGzip, topLevelBytes: Object.fromEntries([...topLevel.entries()].sort((a, b) => b[1] - a[1])) };
 console.log(JSON.stringify(report, null, 2));

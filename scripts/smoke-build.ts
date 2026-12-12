@@ -3,6 +3,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { resolve, join, relative } from "node:path";
 import { spawnSync } from "node:child_process";
 
+const isApprovedFont = (path: string) => /^jetbrains-mono-(?:latin|latin-ext|vietnamese)-wght-normal(?:\.[\w-]+)?\.woff2$/i.test(path.replaceAll("\\", "/").split("/").at(-1) ?? path);
+
 const root = resolve(".");
 const astroCli = join(root, "node_modules", "astro", "bin", "astro.mjs");
 if (!existsSync(astroCli) || !existsSync(join(root, ".generated", "api", "v1", "manifest.json"))) throw new Error("Run pnpm build before pnpm smoke so generated data and Astro are available.");
@@ -60,7 +62,14 @@ for (const variant of variants) {
   if (manifest.build.basePath !== variant.basePath) throw new Error(`${variant.name} generated manifest has the wrong basePath.`);
   const state = JSON.parse(await readFile(statePath, "utf8"));
   if (!Array.isArray(state.errors) || !state.integrity?.value) throw new Error(`${variant.name} metrics output is missing schema or integrity metadata.`);
-  if (files.some((file) => /\.(?:woff2?|ttf|otf|jar|exe|zip)$/i.test(file))) throw new Error(`${variant.name} output includes a prohibited font or binary asset.`);
+  const fonts = files.filter((file) => /\.(?:woff2?|ttf|otf)$/i.test(file));
+  if (fonts.length !== 3 || fonts.some((file) => !isApprovedFont(file))) throw new Error(`${variant.name} output must contain only the three licensed JetBrains Mono Latin/Vietnamese subsets.`);
+  const cssPath = join(variant.output, stylesheet.slice(variant.basePath === "/" ? 1 : variant.basePath.length + 1));
+  const css = await readFile(cssPath, "utf8");
+  const fontUrls = Array.from(css.matchAll(/url\(\s*["']?([^)'"\s]+\.woff2)["']?\s*\)/gi), (match) => match[1] ?? "");
+  if (fontUrls.length !== 3 || fontUrls.some((url) => !url.startsWith(assetPrefix) || !isApprovedFont(url))) throw new Error(`${variant.name} stylesheet has missing, unapproved, or non-base-aware font URLs.`);
+  if (!files.some((file) => file.replaceAll("\\", "/").endsWith("/fonts/OFL-JetBrains-Mono.txt"))) throw new Error(`${variant.name} output is missing the JetBrains Mono SIL Open Font License.`);
+  if (files.some((file) => /\.(?:jar|exe|zip)$/i.test(file))) throw new Error(`${variant.name} output includes a prohibited binary asset.`);
   console.log(`${variant.name} base-path smoke passed. API manifest=${relative(root, apiPath)}.`);
 }
 

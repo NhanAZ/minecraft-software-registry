@@ -18,8 +18,9 @@ for (const theme of ["light", "dark"] as const) {
     expect((await alertDescription.boundingBox())?.height).toBeLessThan(50);
     await shot("default");
     const primary = page.getByRole("button", { name: "Primary action" });
+    const restingBackground = await primary.evaluate((button) => getComputedStyle(button).backgroundColor);
     await primary.hover();
-    await expect(primary).toHaveCSS("text-decoration-line", "underline");
+    await expect.poll(() => primary.evaluate((button) => getComputedStyle(button).backgroundColor)).not.toBe(restingBackground);
     await shot("hover");
     await page.mouse.down();
     await shot("active");

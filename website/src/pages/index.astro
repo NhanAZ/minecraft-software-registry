@@ -32,66 +32,105 @@ const categories = Object.entries(statistics.primaryCategory).sort(([a], [b]) =>
 <SiteLayout title={t("pages.home.title")} description={t("pages.home.description")} {locale}>
   <div class="registry-grid home-grid">
     <section class="search-intro" aria-labelledby="home-title">
+      <p class="home-eyebrow">{t("nav.independent")}</p>
       <h1 id="home-title">{t("pages.home.title")}</h1>
       <p class="lede">{t("pages.home.lede")}</p>
-      <form action={explore} role="search" aria-label={t("pages.home.searchLabel")}>
-        <label class="field" for="home-search">{t("common.searchSoftware")}
+      <form class="home-search" action={explore} role="search" aria-label={t("pages.home.searchLabel")}>
+        <label class="field" for="home-search">
+          <span>{t("common.searchSoftware")}</span>
           <Input id="home-search" name="q" type="search" placeholder={t("common.nameAliasKeyword")} />
         </label>
         <Button type="submit">{t("common.search")}</Button>
       </form>
-      <a class="browse" href={explore}>{t("pages.home.browse")}</a>
+      <a class="browse-link" href={explore}>{t("pages.home.browse")} <span aria-hidden="true">↗</span></a>
     </section>
+
     <section class="census" aria-labelledby="census-title">
-      <h2 id="census-title">{t("pages.home.census")}</h2>
-      <ul class="ruled-list">
-        {census.map((row) => <li><a href={row.href}>{row.name}</a><strong class="measurement">{number.format(row.count)}</strong></li>)}
+      <div class="census-heading">
+        <h2 id="census-title">{t("pages.home.census")}</h2>
+        <a href={pagePath(locale, "open-data/")}>{t("pages.home.openData")}</a>
+      </div>
+      <ul class="census-list">
+        {census.map((row) => (
+          <li><a href={row.href}>{row.name}<span aria-hidden="true">↗</span></a><strong class="measurement">{number.format(row.count)}</strong></li>
+        ))}
       </ul>
       <p class="note">{t("pages.home.countsNote")}</p>
       <p class="note">{statistics.lastSuccessfulSync ? t("common.metricsLastSynced", { date: displayDate(statistics.lastSuccessfulSync, locale) }) : t("common.noMetrics")}</p>
-      <a class="browse" href={pagePath(locale, "open-data/")}>{t("pages.home.openData")}</a>
     </section>
   </div>
+
   <section class="home-index" aria-labelledby="category-title">
-    <h2 id="category-title">{t("pages.home.categories")}</h2>
+    <div class="home-section-heading">
+      <h2 id="category-title">{t("pages.home.categories")}</h2>
+      <a href={explore}>{t("pages.home.browse")}</a>
+    </div>
     <ul class="category-links">
-      {categories.map(([category]) => <li><a href={`${explore}?category=${category}`}>{label(category, locale)}</a></li>)}
+      {categories.map(([category]) => (
+        <li><a href={`${explore}?category=${category}`}><span>{label(category, locale)}</span><span class="index-arrow" aria-hidden="true">↗</span></a></li>
+      ))}
     </ul>
   </section>
+
   <section class="registry-grid context-links" aria-label={t("pages.home.more")}>
     <div>
-        <h2><a href={pagePath(locale, "archive/")}>{t("pages.home.archiveTitle")}</a></h2>
-        <p>{t("pages.home.archiveText")}</p>
+      <h2><a href={pagePath(locale, "archive/")}>{t("pages.home.archiveTitle")}</a></h2>
+      <p>{t("pages.home.archiveText")}</p>
     </div>
     <div>
-        <h2><a href={pagePath(locale, "rankings/")}>{t("pages.home.rankTitle")}</a></h2>
-        <p>{t("pages.home.rankText")}</p>
+      <h2><a href={pagePath(locale, "rankings/")}>{t("pages.home.rankTitle")}</a></h2>
+      <p>{t("pages.home.rankText")}</p>
     </div>
   </section>
 </SiteLayout>
 <style>
   .home-grid > *, .context-links > * { grid-column: 1 / -1; }
-  .search-intro h1 { max-inline-size: 17ch; font-size: clamp(2.125rem, 4.2vw, 3rem); line-height: 1.0833; }
-  .search-intro .lede { max-inline-size: 50ch; margin-block: 16px 28px; }
-  form { display: flex; align-items: end; gap: 8px; max-inline-size: 540px; }
-  form .field { flex: 1; }
-  .browse { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .875rem; }
-  .census { margin-block-start: 12px; }
-  .census h2 { margin-block-end: 12px; }
-  .census li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0; }
-  .census li a { display: inline-flex; align-items: center; min-block-size: 44px; }
-  .census .note { margin-block-start: 12px; }
-  .home-index, .context-links { border-block-start: 1px solid var(--rule); margin-block-start: var(--section-space); padding-block-start: 24px; }
-  .category-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); margin: 8px 0 0; padding: 0; list-style: none; }
-  .category-links a { min-block-size: 44px; display: inline-flex; align-items: center; }
-  .context-links p { margin-block-start: 6px; color: var(--secondary); }
+  .search-intro { position: relative; padding-block: 8px 4px; }
+  .home-eyebrow { margin-block-end: 14px; color: var(--text-secondary); font-size: .75rem; font-weight: 640; }
+  .search-intro h1 { max-inline-size: 22ch; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
+  .search-intro .lede { max-inline-size: 56ch; margin-block: 16px 22px; font-size: 1rem; }
+  .home-search { display: flex; align-items: end; gap: 10px; max-inline-size: 630px; }
+  .home-search .field { flex: 1; }
+  .home-search [data-slot="input"] { min-block-size: 52px; }
+  .home-search [data-slot="button"] { min-block-size: 52px; padding-inline: 20px; }
+  .browse-link { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 8px; font-size: .875rem; font-weight: 620; text-decoration: none; }
+  .browse-link span { font-size: 1rem; }
+  .census { align-self: start; margin-block-start: 4px; padding: 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+  .census-heading, .home-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .census-heading { margin-block-end: 10px; }
+  .census-heading h2 { font-size: 1.125rem; }
+  .census-heading a, .home-section-heading > a { font-size: .8125rem; }
+  .census-list { list-style: none; margin: 0; padding: 0; }
+  .census-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-block-size: 48px; border-block-start: 1px solid var(--rule); }
+  .census-list li a { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; color: var(--text-secondary); text-decoration: none; }
+  .census-list li a:hover { color: var(--ink); text-decoration: underline; }
+  .census-list li a span { color: var(--text-muted); font-size: .75rem; }
+  .census-list strong { font-size: 1.125rem; font-weight: 650; }
+  .census .note { margin-block-start: 10px; }
+  .home-index, .context-links { margin-block-start: var(--section-space); padding-block-start: 20px; border-block-start: 1px solid var(--rule); }
+  .home-section-heading { margin-block-end: 10px; }
+  .category-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+  .category-links li { border-block-start: 1px solid var(--rule); }
+  .category-links a { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-block-size: 48px; color: var(--ink); text-decoration: none; }
+  .category-links a:hover { text-decoration: underline; text-underline-offset: .18em; }
+  .index-arrow { color: var(--text-muted); }
+  .context-links h2 { font-size: 1.125rem; }
+  .context-links h2 a { color: var(--ink); text-decoration-color: transparent; }
+  .context-links > div { min-block-size: 132px; padding: 16px; border: 1px solid var(--rule); background: var(--surface); }
+  .context-links h2 a:hover { text-decoration-color: currentColor; }
+  .context-links p { margin-block-start: 8px; color: var(--text-secondary); }
   @media (min-width: 640px) {
+    .category-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .context-links > * { grid-column: span 4; }
-    .category-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (min-width: 960px) {
-    .home-grid > .search-intro { grid-column: span 7; padding-block-start: 8px; }
-    .home-grid > .census { grid-column: 9 / span 4; margin: 0; }
+    .home-grid > .search-intro { grid-column: 1 / span 7; padding-block-start: 12px; }
+    .home-grid > .census { grid-column: 8 / span 5; margin-block: 0; }
+    .category-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .context-links > * { grid-column: span 6; }
+  }
+  @media (max-width: 500px) {
+    .home-search { display: grid; grid-template-columns: 1fr; }
+    .home-search [data-slot="button"] { width: 100%; }
   }
 </style>

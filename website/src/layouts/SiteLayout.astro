@@ -37,6 +37,7 @@ const themeLabels = {
 const primary = [["nav.explore", "explore/"], ["nav.archive", "archive/"], ["nav.rankings", "rankings/"], ["nav.compare", "compare/"]];
 const reference = [["nav.openData", "open-data/"], ["nav.scoring", "scoring/"], ["nav.policies", "policies/"], ["nav.licenses", "licenses/"], ["nav.about", "about/"]];
 const active = (path: string) => Astro.url.pathname === localizedPath(locale, path);
+const navGroups = [primary, reference];
 ---
 <!doctype html>
 <html lang={locale === "vi" ? "vi" : "en"}>
@@ -61,8 +62,8 @@ const active = (path: string) => Astro.url.pathname === localizedPath(locale, pa
     <link rel="icon" href={sitePath("favicon.ico")} type="image/x-icon" />
     <link rel="apple-touch-icon" sizes="180x180" href={sitePath("apple-touch-icon.png")} />
     <link rel="manifest" href={sitePath("site.webmanifest")} />
-    <meta name="theme-color" content="#f9faf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14191d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     {canonical && <link rel="canonical" href={canonical} />}
     {englishAlternate && <link rel="alternate" hreflang="en" href={englishAlternate} />}
     {vietnameseAlternate && <link rel="alternate" hreflang="vi" href={vietnameseAlternate} />}
@@ -78,24 +79,44 @@ const active = (path: string) => Astro.url.pathname === localizedPath(locale, pa
   </head>
   <body>
     <a class="skip-link" href="#main-content" tabindex="0">{message(locale, "nav.skip")}</a>
-    <header class="masthead">
-      <div class="shell masthead-inner">
+    <header class="topbar">
+      <div class="topbar-inner">
         <a class="brand" href={localizedPath(locale)} aria-current={active("") ? "page" : undefined}>{registry}</a>
-        <nav class="main-nav" aria-label={message(locale, "nav.primary")}>
-          {primary.map(([key, url]) => <a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a>)}
-        </nav>
         <div class="theme-control" data-enhancement><LanguageMenu client:load {locale} labels={languageLabels} /><ThemeMenu client:load labels={themeLabels} /></div>
+        <details class="mobile-navigation">
+          <summary>{message(locale, "nav.menu")}</summary>
+          <div class="mobile-navigation-panel">
+            {navGroups.map((links, index) => <nav aria-label={message(locale, index === 0 ? "nav.primary" : "nav.reference")}>
+              <section class="nav-group">
+                <h2 class="nav-group-title">{message(locale, index === 0 ? "nav.primary" : "nav.reference")}</h2>
+                <ul class="nav-list">{links.map(([key, url]) => <li><a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a></li>)}</ul>
+              </section>
+            </nav>)}
+          </div>
+        </details>
       </div>
     </header>
-    <main class="shell" id="main-content" tabindex="-1"><slot /></main>
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <p>{message(locale, "nav.independent")}</p>
-        <nav aria-label={message(locale, "nav.reference")}>
-          {reference.map(([key, url]) => <a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a>)}
-          {repository && <a href={`${repository}/issues`}>{message(locale, "nav.contribute")}</a>}
-        </nav>
+    <div class="workspace">
+      <aside class="sidebar" aria-label={message(locale, "nav.primary")}>
+        {navGroups.map((links, index) => <nav aria-label={message(locale, index === 0 ? "nav.primary" : "nav.reference")}>
+          <section class="nav-group">
+            <h2 class="nav-group-title">{message(locale, index === 0 ? "nav.primary" : "nav.reference")}</h2>
+            <ul class="nav-list">{links.map(([key, url]) => <li><a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a></li>)}</ul>
+          </section>
+        </nav>)}
+      </aside>
+      <div class="content-column">
+        <main class="page-content" id="main-content" tabindex="-1"><slot /></main>
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <p>{message(locale, "nav.independent")}</p>
+            <nav aria-label={message(locale, "nav.reference")}>
+              {reference.map(([key, url]) => <a href={localizedPath(locale, url)} aria-current={active(url) ? "page" : undefined}>{message(locale, key)}</a>)}
+              {repository && <a href={`${repository}/issues`}>{message(locale, "nav.contribute")}</a>}
+            </nav>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </div>
   </body>
 </html>
