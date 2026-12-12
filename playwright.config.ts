@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "registry-smoke";
-const root = "http://127.0.0.1:4321/";
+const browserPort = process.env.REGISTRY_BROWSER_PORT ?? "4321";
+const root = `http://127.0.0.1:${browserPort}/`;
 const project = `${root}${repoName}/`;
 
 export default defineConfig({
